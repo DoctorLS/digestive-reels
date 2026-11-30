@@ -1,0 +1,180 @@
+{
+ "title": "Refluksi",
+ "scenes": [
+  {
+   "dur": 5.0,
+   "visual": {
+    "type": "hook",
+    "bg": "red",
+    "big": "KUJDES!"
+   },
+   "captions": [
+    {
+     "t0": 0.0,
+     "t1": 2.4,
+     "text": "Ajo !djegie! në gjoks pas darkës?",
+     "y": 1450
+    },
+    {
+     "t0": 2.4,
+     "t1": 5.0,
+     "text": "Mund të jetë më !rrezikshme! se sa mendon",
+     "y": 1450
+    }
+   ]
+  },
+  {
+   "dur": 6.0,
+   "visual": {
+    "type": "organs",
+    "acid": [
+     0.0,
+     0.85
+    ],
+    "zoom": [
+     0.85,
+     0.95
+    ],
+    "label": "Ezofagu",
+    "cy": 760
+   },
+   "captions": [
+    {
+     "t0": 0.0,
+     "t1": 2.0,
+     "text": "Kjo quhet *REFLUKS*",
+     "y": 1560
+    },
+    {
+     "t0": 2.0,
+     "t1": 4.0,
+     "text": "Acidi i stomakut ngjitet *LART*",
+     "y": 1560
+    },
+    {
+     "t0": 4.0,
+     "t1": 6.0,
+     "text": "drejt e në *ezofag*",
+     "y": 1560
+    }
+   ]
+  },
+  {
+   "dur": 6.0,
+   "visual": {
+    "type": "organs",
+    "acid": [
+     0.85,
+     0.85
+    ],
+    "damage": [
+     0.2,
+     1.0
+    ],
+    "zoom": [
+     0.95,
+     1.15
+    ],
+    "cy": 820
+   },
+   "captions": [
+    {
+     "t0": 0.0,
+     "t1": 2.0,
+     "text": "Kur ndodh !SHPESH!",
+     "y": 1560
+    },
+    {
+     "t0": 2.0,
+     "t1": 4.0,
+     "text": "mukoza !digjet! përsëri e përsëri",
+     "y": 1560
+    },
+    {
+     "t0": 4.0,
+     "t1": 6.0,
+     "text": "si një plagë që nuk shërohet kurrë",
+     "y": 1560
+    }
+   ]
+  },
+  {
+   "dur": 6.5,
+   "visual": {
+    "type": "cells",
+    "label": "Ezofagu i Barrett-it"
+   },
+   "captions": [
+    {
+     "t0": 0.0,
+     "t1": 2.2,
+     "text": "Me vite, qelizat mund të *NDRYSHOJNË*"
+    },
+    {
+     "t0": 2.2,
+     "t1": 4.3,
+     "text": "Kjo quhet *ezofagu* *i* *Barrett-it*"
+    },
+    {
+     "t0": 4.3,
+     "t1": 6.5,
+     "text": "dhe rrit rrezikun për !KANCER!"
+    }
+   ]
+  },
+  {
+   "dur": 7.0,
+   "visual": {
+    "type": "list",
+    "title": "Shko te mjeku nëse ke:",
+    "icon": "warn",
+    "items": [
+     "Vështirësi në gëlltitje",
+     "Humbje peshe pa arsye",
+     "Jashtëqitje të zezë ose gjak",
+     "Djegie 2+ herë në javë"
+    ]
+   },
+   "captions": [
+    {
+     "t0": 1.5,
+     "t1": 7.0,
+     "text": "Mos i *injoro* këto shenja!",
+     "y": 1500
+    }
+   ]
+  },
+  {
+   "dur": 7.0,
+   "visual": {
+    "type": "list",
+    "title": "Lajmi i mirë",
+    "icon": "check",
+    "items": [
+     "Mos ha 3 orë para gjumit",
+     "Ngrije kokën e shtratit",
+     "Më pak alkool e duhan",
+     "Më pak ushqime të yndyrshme"
+    ]
+   },
+   "captions": [
+    {
+     "t0": 1.5,
+     "t1": 7.0,
+     "text": "Refluksi +trajtohet+ mirë!",
+     "y": 1500
+    }
+   ]
+  },
+  {
+   "dur": 4.0,
+   "visual": {
+    "type": "outro",
+    "l1": "Ndiqe për më shumë",
+    "l2": "Ruaje dhe ndaje me dikë që ka urth",
+    "disc": "Informacion i përgjithshëm – nuk zëvendëson vizitën te mjeku."
+   },
+   "captions": []
+  }
+ ]
+}
