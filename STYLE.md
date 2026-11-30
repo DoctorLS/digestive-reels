@@ -46,3 +46,6 @@ Skena e parë me sfond të kuq dhe "KUJDES!". Në fund: @digestive.explained + d
 - Informacioni më i vlefshëm brenda 20 sekondave të para; gjatësia 45–60 s.
 - Detajet praktike (testet, terapia, ditët) sjellin ruajtje – mbaji.
 - Në fund dhe në përshkrim: një pyetje për koment.
+
+## Gjuha
+- Përdor fjalë që kuptohen në Kosovë: "djegie stomaku" / "thartirë", jo "urth".
