@@ -18,7 +18,8 @@ def font(p, s):
     if k not in _fc: _fc[k] = ImageFont.truetype(p, s)
     return _fc[k]
 
-YEL, RED, GRN, WHT, CYN = (255, 214, 0), (255, 59, 48), (52, 230, 120), (255, 255, 255), (90, 200, 250)
+YEL, RED, GRN, WHT, CYN = (255, 159, 67), (255, 95, 95), (90, 222, 140), (255, 255, 255), (78, 220, 200)
+BLU = (100, 170, 255)
 ACID = (190, 235, 40)
 
 def ease(t): t = max(0, min(1, t)); return 1 - (1 - t) ** 3
@@ -40,26 +41,26 @@ BG_DARK = None; BG_RED = None
 def bgs():
     global BG_DARK, BG_RED
     if BG_DARK is None:
-        BG_DARK = make_bg((14, 22, 44), (4, 6, 14))
-        BG_RED = make_bg((70, 8, 14), (10, 2, 4))
+        BG_DARK = make_bg((18, 36, 72), (6, 12, 28))
+        BG_RED = Image.blend(make_bg((18, 36, 72), (6, 12, 28)), make_bg((90, 20, 40), (30, 6, 14)), 0.45)
 
 # ---------- caption ----------
 def parse_words(line):
     out = []
     for w in line.split():
         col = WHT
-        for m, c in (("*", YEL), ("!", RED), ("+", GRN)):
+        for m, c in (("*", YEL), ("!", RED), ("+", GRN), ("~", CYN), ("^", BLU)):
             if len(w) > 2 and w.startswith(m) and m in w[1:]:
                 end = w.rfind(m); w = w[1:end] + w[end + 1:]; col = c; break
-        out.append((w.upper(), col))
+        out.append((w, col))
     return out
 
-def draw_caption(img, line, t_in, t, y=1330, size=92):
+def draw_caption(img, line, t_in, t, y=1330, size=68):
     """word-by-word pop caption, stroke, keyword colours"""
     words = parse_words(line)
-    f = font(F_ANTON, size)
+    f = font(F_BOLD, size)
     d = ImageDraw.Draw(img)
-    space = size * 0.28
+    space = size * 0.3
     # wrap
     rows, cur, cw = [], [], 0
     for w, c in words:
@@ -69,23 +70,24 @@ def draw_caption(img, line, t_in, t, y=1330, size=92):
         cur.append((w, c, ww)); cw += (space if len(cur) > 1 else 0) + ww
     if cur: rows.append(cur)
     idx = 0
-    lh = size * 1.18
+    lh = size * 1.3
     y0 = y - (len(rows) * lh) / 2
     for r, row in enumerate(rows):
         tw = sum(x[2] for x in row) + space * (len(row) - 1)
         x = (W - tw) / 2
         for w, c, ww in row:
             st = t_in + idx * 0.13
-            p = (t - st) / 0.22
+            p = (t - st) / 0.22 if st > 0.01 else 1.0
             if p > 0:
                 s = 0.6 + 0.4 * back(p)
                 fs = max(8, int(size * s))
-                ff = font(F_ANTON, fs)
+                ff = font(F_BOLD, fs)
                 wx = x + ww / 2 - d.textlength(w, font=ff) / 2
                 wy = y0 + r * lh + (size - fs) * 0.6
                 if c != WHT:  # highlight box glow
                     pass
-                d.text((wx, wy), w, font=ff, fill=c, stroke_width=max(3, fs // 11), stroke_fill=(0, 0, 0))
+                d.text((wx + 3, wy + 4), w, font=ff, fill=(0, 0, 0))
+                d.text((wx, wy), w, font=ff, fill=c)
             x += ww + space; idx += 1
 
 def brand(img, alpha=1.0):
@@ -93,8 +95,7 @@ def brand(img, alpha=1.0):
     f = font(F_BOLD, 34)
     s = "@digestive.explained"
     tw = d.textlength(s, font=f)
-    d.rounded_rectangle(((W - tw) / 2 - 24, 92, (W + tw) / 2 + 24, 150), 29, fill=(0, 0, 0, 0), outline=(255, 255, 255))
-    d.text(((W - tw) / 2, 100), s, font=f, fill=(230, 230, 240))
+    d.text(((W - tw) / 2, 110), s, font=f, fill=(170, 180, 200))
 
 # ---------- visuals ----------
 def glow_circle(img, cx, cy, r, col, strength=1.0):
@@ -206,8 +207,8 @@ def check_icon(d, cx, cy, s):
 def draw_list(img, t, title, items, kind, title_col, times=None):
     d = ImageDraw.Draw(img)
     p = ease(t / 0.4)
-    ft = font(F_ANTON, 88)
-    d.text((W / 2, 330 - (1 - p) * 60), title.upper(), font=ft, fill=title_col, anchor="mm", stroke_width=6, stroke_fill=(0, 0, 0))
+    ft = font(F_BLACK, 78)
+    d.text((W / 2, 330 - (1 - p) * 60), title, font=ft, fill=title_col, anchor="mm")
     fi = font(F_BOLD, 50)
     for i, it in enumerate(items):
         st = times[i] if times else 0.6 + i * 0.9
@@ -215,7 +216,7 @@ def draw_list(img, t, title, items, kind, title_col, times=None):
         if q <= 0: continue
         y = 500 + i * 170
         x0 = 90 + (1 - q) * 300
-        d.rounded_rectangle((x0, y, x0 + 900, y + 135), 30, fill=(28, 30, 48), outline=title_col, width=4)
+        d.rounded_rectangle((x0, y, x0 + 900, y + 135), 26, fill=(30, 36, 62), outline=title_col, width=3)
         if kind == "warn": warn_icon(d, x0 + 78, y + 64, 38)
         else: check_icon(d, x0 + 78, y + 67, 40)
         # wrap item
@@ -256,10 +257,10 @@ def frame(sc, t):
         d.ellipse((W / 2 - 130, 230, W / 2 + 130, 500), fill=(20, 8, 10))
         flame(d, W / 2, 800, 150 + 10 * math.sin(t * 5), t)
         if v.get("big"):
-            q = back(t / 0.35)
-            fs = int(150 * (0.5 + 0.5 * q))
+            q = 1.0
+            fs = 150
             shake = 6 * math.sin(t * 40) if t < 1.2 else 0
-            d.text((W / 2 + shake, 1060), v["big"], font=font(F_ANTON, fs), fill=RED, anchor="mm", stroke_width=8, stroke_fill=(0, 0, 0))
+            d.text((W / 2 + shake, 1060), v["big"], font=font(F_BLACK, int(fs * 0.8)), fill=RED, anchor="mm")
     elif kind == "organs":
         a = v.get("acid", [0, 0]); dm = v.get("damage", [0, 0]); z = v.get("zoom", [1, 1])
         k = ease(t / dur)
@@ -267,16 +268,16 @@ def frame(sc, t):
                           cy=v.get("cy", 800))
         d = ImageDraw.Draw(img)
         if v.get("label"):
-            d.text((W / 2 - 230, 520), v["label"].upper(), font=font(F_ANTON, 64), fill=v.get("label_col", CYN) if not isinstance(v.get("label_col"), list) else tuple(v["label_col"]), anchor="mm", stroke_width=4, stroke_fill=(0, 0, 0))
+            d.text((W / 2 - 230, 520), v["label"], font=font(F_BLACK, 60), fill=v.get("label_col", CYN) if not isinstance(v.get("label_col"), list) else tuple(v["label_col"]), anchor="mm", stroke_width=0)
     elif kind == "cells":
         draw_cells(img, t, ease(t / (dur * 0.8)))
-        d.text((W / 2, 1230), v.get("label", "").upper(), font=font(F_ANTON, 70), fill=(200, 140, 255), anchor="mm", stroke_width=5, stroke_fill=(0, 0, 0))
+        d.text((W / 2, 1230), v.get("label", ""), font=font(F_BLACK, 64), fill=(190, 140, 255), anchor="mm")
     elif kind == "list":
         draw_list(img, t, v["title"], v["items"], v["icon"], RED if v["icon"] == "warn" else GRN, v.get("item_times"))
     elif kind == "outro":
         q = back(t / 0.4)
-        d.text((W / 2, 620), v["l1"].upper(), font=font(F_ANTON, int(90 * q) + 1), fill=WHT, anchor="mm", stroke_width=5, stroke_fill=(0, 0, 0))
-        d.text((W / 2, 760), "@digestive.explained", font=font(F_BLACK, int(76 * q) + 1), fill=YEL, anchor="mm")
+        d.text((W / 2, 620), v["l1"], font=font(F_BLACK, int(80 * q) + 1), fill=WHT, anchor="mm")
+        d.text((W / 2, 760), "@digestive.explained", font=font(F_BLACK, int(70 * q) + 1), fill=CYN, anchor="mm")
         if t > 0.8:
             d.text((W / 2, 960), v["l2"], font=font(F_BOLD, 50), fill=CYN, anchor="mm")
         d.text((W / 2, 1700), v["disc"], font=font(F_BOLD, 34), fill=(170, 170, 185), anchor="mm")
@@ -286,7 +287,7 @@ def frame(sc, t):
         if c["t0"] <= t < c["t1"]:
             draw_caption(img, c["text"], c["t0"], t, y=c.get("y", 1440), size=c.get("size", 92))
     # fade in/out
-    fi = min(1, t / 0.15, (dur - t) / 0.12) if sc.get("fade", True) else 1
+    fi = min(1, (t / 0.15) if not sc.get("first") else 1, (dur - t) / 0.12) if sc.get("fade", True) else 1
     if fi < 1:
         img = Image.fromarray((np.asarray(img) * max(0, fi)).astype(np.uint8))
     return img
@@ -337,6 +338,7 @@ def main(spec_path, out):
     files = []
     for i, sc in enumerate(spec["scenes"]):
         fp = os.path.join(wd, f"s{i:02d}.mp4"); files.append(fp)
+        if i == 0: sc["first"] = True
         if only is not None and str(i) not in only.split(","): continue
         print("scene", i, flush=True); render_scene(sc, fp)
     lst = os.path.join(wd, "list.txt")

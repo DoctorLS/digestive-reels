@@ -10,22 +10,16 @@
    },
    "captions": [
     {
-     "t0": 0,
-     "t1": 0.9,
-     "text": "!KUJDES!",
-     "y": 1450
-    },
-    {
      "t0": 0.9,
      "t1": 3.0,
      "text": "Ajo !djegie! në gjoks pas darkës?",
-     "y": 1450
+     "y": 1420
     },
     {
      "t0": 3.0,
      "t1": 6.0,
      "text": "Mund të jetë më !rrezikshme! se sa mendon",
-     "y": 1450
+     "y": 1420
     }
    ]
   },
@@ -48,19 +42,19 @@
     {
      "t0": 0.1,
      "t1": 1.9,
-     "text": "Kjo quhet *REFLUKS*",
+     "text": "Kjo quhet *refluks*",
      "y": 1560
     },
     {
      "t0": 1.9,
      "t1": 4.0,
-     "text": "Acidi i stomakut ngjitet *LART*",
+     "text": "Acidi i stomakut ngjitet *lart*",
      "y": 1560
     },
     {
      "t0": 4.0,
      "t1": 6.1,
-     "text": "drejt e në *ezofag*",
+     "text": "drejt e në ~ezofag~",
      "y": 1560
     }
    ]
@@ -87,7 +81,7 @@
     {
      "t0": 0.1,
      "t1": 1.5,
-     "text": "Kur ndodh !SHPESH!",
+     "text": "Kur ndodh !shpesh!",
      "y": 1560
     },
     {
@@ -114,17 +108,20 @@
     {
      "t0": 0.1,
      "t1": 2.6,
-     "text": "Me vite, qelizat mund të *NDRYSHOJNË*"
+     "text": "Me vite, qelizat mund të *ndryshojnë*",
+     "y": 1420
     },
     {
      "t0": 2.6,
      "t1": 4.6,
-     "text": "Kjo quhet *ezofagu* *i* *Barrett-it*"
+     "text": "Kjo quhet ~ezofagu~ ~i~ ~Barrett-it~",
+     "y": 1420
     },
     {
      "t0": 4.6,
      "t1": 7.2,
-     "text": "dhe rrit rrezikun për !KANCER!"
+     "text": "dhe rrit rrezikun për !kancer!",
+     "y": 1420
     }
    ]
   },

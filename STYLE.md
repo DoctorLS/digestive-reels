@@ -32,3 +32,17 @@ Dikush në familjen tënde ankohet shpesh për stomakun? Dërgoja këtë video.
 ## Pamja
 Sfond i errët, titra fjalë për fjalë: e verdhë = fjalë kyçe, e kuqe = rrezik, e gjelbër = zgjidhje.
 Skena e parë me sfond të kuq dhe "KUJDES!". Në fund: @digestive.explained + disclaimer.
+
+## Pamja vizuale (sipas videos H. pylori – shih reference/hpylori_contact_sheet.png)
+- Sfond blu i errët (navy) me vinjetë; skena e hook-ut me nuancë të kuqe.
+- Ilustrime mjekësore të sheshta, të detajuara (organe, shtresat e murit, bakteret, trup njeriu me etiketa), një ilustrim për çdo fjali.
+- Titra Inter Bold, me shkronja normale (jo KAPITALE), pa kontur, me hije të lehtë; fjalët kyçe me ngjyra:
+  *portokalli* = fjalë kyçe, ~bruz~ = emra/terma, !e kuqe! = rrezik, +e gjelbër+ = trajtim/zgjidhje, ^blu^ = teste.
+- Karta (ikonë + tekst) për teste, rregulla ("pa alkool", "mos e ndërprit"), numra të mëdhenj ("10 ditë", "4–6 javë"), orari i ditës.
+- Fundi: ikona e dërgimit + "Dërgoja dikujt" + @digestive.explained.
+
+## Mësime nga statistikat (H. pylori: 12.9k shikime/20h, 93 ruajtje, 41 ndjekës, skip rate 56,7%, shikim mesatar 18 s)
+- Kuadri i parë NUK duhet të jetë i zi: figura dhe teksti duhet të duken që nga sekonda 0 (pa fade-in).
+- Informacioni më i vlefshëm brenda 20 sekondave të para; gjatësia 45–60 s.
+- Detajet praktike (testet, terapia, ditët) sjellin ruajtje – mbaji.
+- Në fund dhe në përshkrim: një pyetje për koment.
