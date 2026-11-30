@@ -1,0 +1,34 @@
+# Stili i videove – @digestive.explained
+
+Shembulli kryesor: videoja për Helikobakter pilorin (shumë shikime në Instagram).
+
+## Struktura e tekstit (voiceover, ElevenLabs George, eleven_v4)
+1. Hook në vetën e dytë: "rrezik i fshehtë" që frikëson pak (2–3 sekonda).
+2. Çka është.
+3. Si e merr / pse ndodh.
+4. Çka bën në trup.
+5. Simptomat, edhe që shumica nuk ndiejnë asgjë.
+6. Çka ndodh nëse nuk trajtohet.
+7. Si zbulohet (teste konkrete).
+8. Si trajtohet (konkret, praktik, sipas udhëzimeve).
+9. Këshilla: çka të shmangësh.
+10. Kontrolli pas trajtimit / kur të shkosh te mjeku.
+11. CTA: "Dikush në familjen tënde …? Dërgoja këtë video."
+
+Paragrafë të shkurtër (1–2 fjali), gjuhë e thjeshtë, flet me "ti". Gjatësia 55–80 s.
+
+## Teksti referencë (H. pylori)
+Ky bakter mund të jetojë në stomakun tënd për vite… dhe ti nuk e di.
+Quhet Helikobakter pilori. Shumë njerëz e marrin që në fëmijëri: nga uji, ushqimi, ose nga goja e dikujt tjetër.
+Fshihet nën shtresën mbrojtëse të stomakut dhe e dëmton ngadalë.
+Shumica nuk ndiejnë asgjë. Të tjerët kanë djegie ose dhimbje në pjesën e sipërme të barkut, fryrje, të përziera.
+Nëse nuk trajtohet, mund të shkaktojë plagë në stomak, plagë që rrjedhin gjak, dhe rrallë, kancer të stomakut.
+Si zbulohet bakteri? Me test fryme, me test të jashtëqitjes, ose gjatë gastroskopisë.
+Terapia: kombinim antibiotikësh me një ilaç për acidin, për 10–14 ditë.
+Mos pi alkool gjatë terapisë. Mos e ndërprit para kohe, dhe mos merr antibiotikë vetë.
+Katër deri gjashtë javë pas trajtimit, testohu përsëri.
+Dikush në familjen tënde ankohet shpesh për stomakun? Dërgoja këtë video.
+
+## Pamja
+Sfond i errët, titra fjalë për fjalë: e verdhë = fjalë kyçe, e kuqe = rrezik, e gjelbër = zgjidhje.
+Skena e parë me sfond të kuq dhe "KUJDES!". Në fund: @digestive.explained + disclaimer.
