@@ -2,7 +2,7 @@
  "title": "Refluksi",
  "scenes": [
   {
-   "dur": 5.0,
+   "dur": 8.0,
    "visual": {
     "type": "hook",
     "bg": "red",
@@ -10,21 +10,27 @@
    },
    "captions": [
     {
-     "t0": 0.0,
-     "t1": 2.4,
+     "t0": 0,
+     "t1": 1.0,
+     "text": "!KUJDES!",
+     "y": 1450
+    },
+    {
+     "t0": 1.0,
+     "t1": 4.3,
      "text": "Ajo !djegie! në gjoks pas darkës?",
      "y": 1450
     },
     {
-     "t0": 2.4,
-     "t1": 5.0,
+     "t0": 4.3,
+     "t1": 8.0,
      "text": "Mund të jetë më !rrezikshme! se sa mendon",
      "y": 1450
     }
    ]
   },
   {
-   "dur": 6.0,
+   "dur": 7.0,
    "visual": {
     "type": "organs",
     "acid": [
@@ -40,27 +46,27 @@
    },
    "captions": [
     {
-     "t0": 0.0,
-     "t1": 2.0,
+     "t0": 0.2,
+     "t1": 2.6,
      "text": "Kjo quhet *REFLUKS*",
      "y": 1560
     },
     {
-     "t0": 2.0,
-     "t1": 4.0,
+     "t0": 2.6,
+     "t1": 4.6,
      "text": "Acidi i stomakut ngjitet *LART*",
      "y": 1560
     },
     {
-     "t0": 4.0,
-     "t1": 6.0,
+     "t0": 4.6,
+     "t1": 7.0,
      "text": "drejt e në *ezofag*",
      "y": 1560
     }
    ]
   },
   {
-   "dur": 6.0,
+   "dur": 6.5,
    "visual": {
     "type": "organs",
     "acid": [
@@ -79,51 +85,51 @@
    },
    "captions": [
     {
-     "t0": 0.0,
-     "t1": 2.0,
+     "t0": 0.1,
+     "t1": 1.7,
      "text": "Kur ndodh !SHPESH!",
      "y": 1560
     },
     {
-     "t0": 2.0,
-     "t1": 4.0,
+     "t0": 1.7,
+     "t1": 3.8,
      "text": "mukoza !digjet! përsëri e përsëri",
      "y": 1560
     },
     {
-     "t0": 4.0,
-     "t1": 6.0,
+     "t0": 3.8,
+     "t1": 6.5,
      "text": "si një plagë që nuk shërohet kurrë",
      "y": 1560
     }
    ]
   },
   {
-   "dur": 6.5,
+   "dur": 8.1,
    "visual": {
     "type": "cells",
     "label": "Ezofagu i Barrett-it"
    },
    "captions": [
     {
-     "t0": 0.0,
-     "t1": 2.2,
+     "t0": 0.2,
+     "t1": 3.1,
      "text": "Me vite, qelizat mund të *NDRYSHOJNË*"
     },
     {
-     "t0": 2.2,
-     "t1": 4.3,
+     "t0": 3.1,
+     "t1": 5.4,
      "text": "Kjo quhet *ezofagu* *i* *Barrett-it*"
     },
     {
-     "t0": 4.3,
-     "t1": 6.5,
+     "t0": 5.4,
+     "t1": 8.1,
      "text": "dhe rrit rrezikun për !KANCER!"
     }
    ]
   },
   {
-   "dur": 7.0,
+   "dur": 10.9,
    "visual": {
     "type": "list",
     "title": "Shko te mjeku nëse ke:",
@@ -133,19 +139,25 @@
      "Humbje peshe pa arsye",
      "Jashtëqitje të zezë ose gjak",
      "Djegie 2+ herë në javë"
+    ],
+    "item_times": [
+     1.6,
+     3.4,
+     5.0,
+     7.0
     ]
    },
    "captions": [
     {
      "t0": 1.5,
-     "t1": 7.0,
+     "t1": 10.9,
      "text": "Mos i *injoro* këto shenja!",
      "y": 1500
     }
    ]
   },
   {
-   "dur": 7.0,
+   "dur": 12.3,
    "visual": {
     "type": "list",
     "title": "Lajmi i mirë",
@@ -155,12 +167,18 @@
      "Ngrije kokën e shtratit",
      "Më pak alkool e duhan",
      "Më pak ushqime të yndyrshme"
+    ],
+    "item_times": [
+     3.8,
+     5.9,
+     7.9,
+     9.6
     ]
    },
    "captions": [
     {
-     "t0": 1.5,
-     "t1": 7.0,
+     "t0": 0.3,
+     "t1": 12.3,
      "text": "Refluksi +trajtohet+ mirë!",
      "y": 1500
     }
@@ -176,5 +194,6 @@
    },
    "captions": []
   }
- ]
+ ],
+ "voiceover": "../audio/01_refluksi_vo.mp3"
 }

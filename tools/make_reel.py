@@ -203,14 +203,14 @@ def check_icon(d, cx, cy, s):
     d.ellipse((cx - s, cy - s, cx + s, cy + s), fill=GRN)
     d.line([(cx - s * 0.5, cy), (cx - s * 0.1, cy + s * 0.4), (cx + s * 0.55, cy - s * 0.4)], fill=(0, 0, 0), width=int(s * 0.28))
 
-def draw_list(img, t, title, items, kind, title_col):
+def draw_list(img, t, title, items, kind, title_col, times=None):
     d = ImageDraw.Draw(img)
     p = ease(t / 0.4)
     ft = font(F_ANTON, 88)
     d.text((W / 2, 330 - (1 - p) * 60), title.upper(), font=ft, fill=title_col, anchor="mm", stroke_width=6, stroke_fill=(0, 0, 0))
     fi = font(F_BOLD, 50)
     for i, it in enumerate(items):
-        st = 0.6 + i * 0.9
+        st = times[i] if times else 0.6 + i * 0.9
         q = ease((t - st) / 0.35)
         if q <= 0: continue
         y = 500 + i * 170
@@ -272,7 +272,7 @@ def frame(sc, t):
         draw_cells(img, t, ease(t / (dur * 0.8)))
         d.text((W / 2, 1230), v.get("label", "").upper(), font=font(F_ANTON, 70), fill=(200, 140, 255), anchor="mm", stroke_width=5, stroke_fill=(0, 0, 0))
     elif kind == "list":
-        draw_list(img, t, v["title"], v["items"], v["icon"], RED if v["icon"] == "warn" else GRN)
+        draw_list(img, t, v["title"], v["items"], v["icon"], RED if v["icon"] == "warn" else GRN, v.get("item_times"))
     elif kind == "outro":
         q = back(t / 0.4)
         d.text((W / 2, 620), v["l1"].upper(), font=font(F_ANTON, int(90 * q) + 1), fill=WHT, anchor="mm", stroke_width=5, stroke_fill=(0, 0, 0))
@@ -343,6 +343,14 @@ def main(spec_path, out):
     open(lst, "w").write("".join(f"file '{f}'\n" for f in files))
     total = sum(s["dur"] for s in spec["scenes"])
     wav = os.path.join(wd, "music.wav"); make_audio(total, spec["scenes"][0]["dur"], wav)
+    vo = spec.get("voiceover")
+    if vo:
+        vo = os.path.join(os.path.dirname(os.path.abspath(spec_path)), vo) if not os.path.isabs(vo) else vo
+        mix = os.path.join(wd, "mix.wav")
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", wav, "-i", vo, "-filter_complex",
+                        f"[0:a]volume={spec.get('music_volume', 0.22)}[m];[1:a]aformat=sample_rates=44100:channel_layouts=mono,volume=1.6,apad[v];[m][v]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.95[a]",
+                        "-map", "[a]", mix], check=True)
+        wav = mix
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", lst, "-i", wav, "-map", "0:v", "-map", "1:a",
                     "-c:v", "copy", "-c:a", "aac", "-b:a", "128k", "-shortest", "-movflags", "+faststart", out], check=True)
     print("done", out)
