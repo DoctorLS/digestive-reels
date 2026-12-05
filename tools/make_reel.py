@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Generic Albanian medical reel generator (1080x1920, 30fps).
 Usage: python3 make_reel.py script.json out.mp4
-Captions: words wrapped in *stars* = yellow keyword, !word! = red danger word, +word+ = green.
+Captions: *word* = orange keyword, ~word~ = teal term, !word! = red danger, +word+ = green treatment, ^word^ = blue test.
+Visual types: hook (art: flame|colon|torso), organs, cells, list, outro (send:true), colon, wall, cards, bignum, cups, torso, gutbrain.
+Still: python3 make_reel.py --still script.json SCENE TIME out.png
 """
 import json, math, os, subprocess, sys, random
 import numpy as np
@@ -230,6 +232,447 @@ def draw_list(img, t, title, items, kind, title_col, times=None):
         for k, ln in enumerate(lines):
             d.text((x0 + 150, ly + k * 60), ln, font=fi, fill=WHT, anchor="lm")
 
+# ---------- extra visual types (colon, wall, cards, bignum, cups, torso, gutbrain) ----------
+PINK, PINK_D, PINK_L = (236, 128, 138), (196, 86, 100), (252, 176, 182)
+SKIN, SKIN_D = (226, 172, 132), (196, 140, 104)
+PANEL, PANEL_L = (28, 40, 70), (40, 56, 92)
+MUTED = (150, 165, 195)
+NAMED = {"red": RED, "green": GRN, "teal": CYN, "orange": YEL, "blue": BLU, "white": WHT, "muted": MUTED}
+def colr(c, default=WHT):
+    if c is None: return default
+    if isinstance(c, (list, tuple)): return tuple(c)
+    return NAMED.get(c, default)
+
+def appear(t, st, d=0.35): return ease((t - st) / d)
+
+def colon_path(cx, cy, s):
+    """anatomical front view: cecum (viewer left, bottom) -> ascending -> transverse -> descending -> sigmoid -> rectum"""
+    key = [(-250, 230), (-262, 60), (-250, -120), (-200, -215), (-80, -190), (40, -235), (180, -225), (250, -150),
+           (262, 20), (255, 170), (200, 255), (90, 245), (40, 300), (10, 380), (0, 440)]
+    pts = []
+    for i in range(len(key) - 1):
+        (x0, y0), (x1, y1) = key[i], key[i + 1]
+        n = int(math.hypot(x1 - x0, y1 - y0) / 4) + 1
+        for k in range(n):
+            u = k / n
+            # catmull-rom
+            p0 = key[max(i - 1, 0)]; p3 = key[min(i + 2, len(key) - 1)]
+            def cr(a, b, c, d_):
+                return 0.5 * ((2 * b) + (-a + c) * u + (2 * a - 5 * b + 4 * c - d_) * u * u + (-a + 3 * b - 3 * c + d_) * u ** 3)
+            pts.append((cx + cr(p0[0], x0, x1, p3[0]) * s, cy + cr(p0[1], y0, y1, p3[1]) * s))
+    pts.append((cx + key[-1][0] * s, cy + key[-1][1] * s))
+    return pts
+
+def draw_colon(img, t, cx=W / 2, cy=800, s=1.0, scope=0.0, polyps=(), polyp_glow=0.0, irritated=0.0, alpha_body=1.0):
+    d = ImageDraw.Draw(img)
+    pts = colon_path(cx, cy, s)
+    n = len(pts)
+    # appendix
+    ax, ay = pts[0]
+    d.line([(ax, ay), (ax + 30 * s, ay + 70 * s), (ax + 20 * s, ay + 95 * s)], fill=PINK_D, width=int(18 * s))
+    def rad(i):
+        frac = i / n
+        base = 62 if frac < 0.82 else 62 - (frac - 0.82) / 0.18 * 22
+        return base * s * (1 + 0.07 * math.sin(i * 0.33))
+    for i in range(0, n, 2):
+        x, y = pts[i]; r = rad(i) + 6 * s
+        d.ellipse((x - r, y - r, x + r, y + r), fill=PINK_D)
+    for i in range(0, n, 2):
+        x, y = pts[i]; r = rad(i)
+        c = PINK
+        if irritated > 0:
+            k = irritated * (0.5 + 0.5 * math.sin(t * 6 + i * 0.05))
+            c = tuple(int(a + (b - a) * k * 0.6) for a, b in zip(PINK, (255, 80, 80)))
+        d.ellipse((x - r, y - r, x + r, y + r), fill=c)
+    # haustral folds
+    for i in range(10, n - 25, 16):
+        x0, y0 = pts[i - 2]; x1, y1 = pts[i + 2]
+        dx, dy = x1 - x0, y1 - y0; L = math.hypot(dx, dy) or 1
+        nx, ny = -dy / L, dx / L; r = rad(i) * 0.85
+        x, y = pts[i]
+        d.arc((x - r, y - r, x + r, y + r), 0, 360, fill=PINK_D, width=1)
+        d.line([(x - nx * r, y - ny * r), (x + nx * r * 0.3 - dx / L * 8 * s, y + ny * r * 0.3 - dy / L * 8 * s), (x + nx * r, y + ny * r)], fill=PINK_D, width=max(2, int(5 * s)))
+    # highlight
+    for i in range(0, n, 3):
+        x, y = pts[i]; r = rad(i) * 0.22
+        d.ellipse((x - r - 18 * s, y - r - 18 * s, x + r - 18 * s, y + r - 18 * s), fill=PINK_L)
+    # polyps
+    for (frac, col) in polyps:
+        i = int(frac * (n - 1)); x, y = pts[i]
+        if polyp_glow > 0:
+            img.paste(glow_circle(img, x, y, int(60 * s), RED, polyp_glow * (0.6 + 0.4 * math.sin(t * 7))))
+            d = ImageDraw.Draw(img)
+        r = 20 * s
+        d.ellipse((x - r, y - r, x + r, y + r), fill=colr(col, RED), outline=(120, 20, 30), width=3)
+    # endoscope: enters at rectum, travels backwards along path
+    if scope > 0:
+        k = int((n - 1) * (1 - scope))
+        tube = pts[k:][::-1]
+        tube = [(pts[-1][0], pts[-1][1] + 60 * s)] + tube
+        d.line(tube, fill=(40, 44, 56), width=int(22 * s), joint="curve")
+        d.line(tube, fill=(90, 96, 112), width=int(10 * s), joint="curve")
+        tx, ty = pts[k]
+        img.paste(glow_circle(img, tx, ty, int(55 * s), (255, 255, 190), 0.8))
+        d = ImageDraw.Draw(img)
+        d.ellipse((tx - 16 * s, ty - 16 * s, tx + 16 * s, ty + 16 * s), fill=(30, 34, 44), outline=(255, 255, 210), width=4)
+        d.ellipse((tx - 6 * s, ty - 6 * s, tx + 6 * s, ty + 6 * s), fill=(255, 255, 220))
+    return img
+
+def draw_wall(img, t, v, dur):
+    """close-up of the bowel wall: lumen, mucosa cells, submucosa; polyp grows, snare removes it"""
+    d = ImageDraw.Draw(img)
+    x0, x1, top = 110, 970, v.get("top", 330)
+    title = v.get("title", "Muri i zorrës")
+    d.text((W / 2, top - 40), title, font=font(F_BOLD, 44), fill=WHT, anchor="mm")
+    d.rounded_rectangle((x0, top, x1, top + 620), 28, fill=(24, 30, 48))
+    lumen_b = top + 280
+    d.text((x0 + 30, top + 30), v.get("lumen", "brenda zorrës"), font=font(F_BOLD, 30), fill=YEL)
+    # mucosa cells
+    cw = (x1 - x0) / 11
+    for i in range(11):
+        cxx = x0 + cw * i + cw / 2
+        d.rounded_rectangle((cxx - cw / 2 + 5, lumen_b, cxx + cw / 2 - 5, lumen_b + 120), 20, fill=PINK)
+        d.ellipse((cxx - 12, lumen_b + 70, cxx + 12, lumen_b + 94), fill=(120, 30, 50))
+    d.rectangle((x0, lumen_b + 130, x1, top + 620 - 1), fill=(200, 150, 145))
+    d.rounded_rectangle((x0, lumen_b + 130, x1, top + 620), 28, fill=(200, 150, 145))
+    d.text((x1 - 20, lumen_b + 160), v.get("layer", "shtresa e brendshme"), font=font(F_BOLD, 28), fill=(90, 50, 60), anchor="ra")
+    g0, g1 = v.get("grow", [0.3, 2.5])
+    g = ease((t - g0) / max(0.1, g1 - g0))
+    sn = v.get("snare")
+    removed = 0.0
+    if sn is not None:
+        removed = ease((t - sn - 1.0) / 0.5)
+    px, base = W / 2, lumen_b + 8
+    if g > 0 and removed < 1:
+        hh = 190 * g; rr = 95 * g
+        sc = 1 - removed
+        d.rounded_rectangle((px - 26 * g, base - hh * 0.75, px + 26 * g, base + 10), 12, fill=PINK_D)
+        d.ellipse((px - rr * sc, base - hh - rr * 0.8 * sc + (1 - sc) * 60, px + rr * sc, base - hh + rr * 0.8 * sc + (1 - sc) * 60), fill=(222, 80, 96), outline=(150, 30, 50), width=4)
+        for k in range(5):
+            a = k * 1.2 + 0.4
+            d.ellipse((px + math.cos(a) * rr * 0.5 * sc - 8, base - hh + math.sin(a) * rr * 0.4 * sc - 8, px + math.cos(a) * rr * 0.5 * sc + 8, base - hh + math.sin(a) * rr * 0.4 * sc + 8), fill=(250, 140, 150))
+        if g > 0.6 and v.get("label"):
+            d.text((px + 150, base - hh - 40), v["label"], font=font(F_BLACK, 50), fill=colr(v.get("label_col"), RED), anchor="lm")
+            d.line([(px + 140, base - hh - 30), (px + rr * 0.9, base - hh)], fill=colr(v.get("label_col"), RED), width=4)
+    if sn is not None and t > sn:
+        q = ease((t - sn) / 0.8)
+        # snare wire coming from top-left
+        sx, sy = x0 + 20, top + 120
+        ex, ey = px, base - 120 * q - 40
+        d.line([(sx, sy), (ex - 60, ey - 30)], fill=(200, 205, 220), width=8)
+        loop = 110 * (1 - 0.7 * ease((t - sn - 0.7) / 0.4))
+        d.ellipse((ex - loop, ey - loop * 0.35, ex + loop, ey + loop * 0.35), outline=(225, 230, 240), width=6)
+        if removed > 0.5:
+            check_icon(d, px, base - 110, 48)
+            d.text((px + 80, base - 110), v.get("done", "u hoq"), font=font(F_BLACK, 52), fill=GRN, anchor="lm")
+
+# --- icons for cards ---
+def icon(img, name, cx, cy, s, t=0):
+    d = ImageDraw.Draw(img)
+    if name == "seeds":
+        for k, (ox, oy, a) in enumerate(((-0.4, -0.2, 20), (0.25, -0.35, -30), (0.0, 0.25, 60), (0.45, 0.3, 10), (-0.45, 0.4, -50))):
+            x, y = cx + ox * s, cy + oy * s
+            pts = [(x + math.cos(math.radians(a)) * s * 0.28 * math.cos(u) - math.sin(math.radians(a)) * s * 0.14 * math.sin(u),
+                    y + math.sin(math.radians(a)) * s * 0.28 * math.cos(u) + math.cos(math.radians(a)) * s * 0.14 * math.sin(u)) for u in np.linspace(0, 2 * math.pi, 20)]
+            d.polygon(pts, fill=(230, 190, 110), outline=(150, 110, 50))
+    elif name == "leaf":
+        pts = [(cx + s * 0.75 * math.cos(u) * 0.95 - s * 0.1, cy - s * 0.42 * math.sin(u) * abs(math.sin(u)) ** 0.2 * (1 if math.cos(u) < 0.8 else 1)) for u in np.linspace(0, 2 * math.pi, 40)]
+        lay = [(cx + (x - cx) * 0.8 - (y - cy) * 0.55, cy + (x - cx) * 0.55 + (y - cy) * 0.8) for x, y in pts]
+        d.polygon(lay, fill=(90, 200, 110))
+        d.line([(cx - s * 0.5, cy - s * 0.35), (cx + s * 0.5, cy + s * 0.35)], fill=(40, 120, 60), width=max(2, int(s * 0.07)))
+    elif name == "bottle":
+        d.rounded_rectangle((cx - s * 0.35, cy - s * 0.35, cx + s * 0.35, cy + s * 0.85), int(s * 0.15), fill=(220, 230, 245))
+        d.rectangle((cx - s * 0.14, cy - s * 0.75, cx + s * 0.14, cy - s * 0.3), fill=(220, 230, 245))
+        d.rectangle((cx - s * 0.18, cy - s * 0.9, cx + s * 0.18, cy - s * 0.72), fill=BLU)
+        d.rounded_rectangle((cx - s * 0.3, cy + s * 0.05, cx + s * 0.3, cy + s * 0.8), int(s * 0.12), fill=(150, 200, 255))
+    elif name == "fizz":
+        d.polygon([(cx - s * 0.45, cy - s * 0.6), (cx + s * 0.45, cy - s * 0.6), (cx + s * 0.32, cy + s * 0.8), (cx - s * 0.32, cy + s * 0.8)], fill=(120, 80, 60))
+        for k in range(7):
+            ph = (t * 0.8 + k * 0.17) % 1
+            bx = cx + (k % 3 - 1) * s * 0.2; by = cy + s * 0.7 - ph * s * 1.5
+            r = s * 0.07
+            d.ellipse((bx - r, by - r, bx + r, by + r), outline=(255, 255, 255), width=2)
+    elif name == "clock":
+        d.ellipse((cx - s * 0.8, cy - s * 0.8, cx + s * 0.8, cy + s * 0.8), fill=(230, 236, 248))
+        d.line([(cx, cy), (cx, cy - s * 0.55)], fill=(30, 40, 70), width=max(3, int(s * 0.12)))
+        d.line([(cx, cy), (cx + s * 0.4, cy + s * 0.1)], fill=(30, 40, 70), width=max(3, int(s * 0.12)))
+    elif name == "moon":
+        d.ellipse((cx - s * 0.75, cy - s * 0.75, cx + s * 0.75, cy + s * 0.75), fill=(255, 210, 90))
+        d.ellipse((cx - s * 0.4, cy - s * 0.95, cx + s * 1.0, cy + s * 0.45), fill=PANEL)
+    elif name == "pill":
+        d.rounded_rectangle((cx - s * 0.85, cy - s * 0.32, cx + s * 0.85, cy + s * 0.32), int(s * 0.32), fill=(240, 244, 250))
+        d.rounded_rectangle((cx, cy - s * 0.32, cx + s * 0.85, cy + s * 0.32), int(s * 0.32), fill=GRN)
+        d.rectangle((cx, cy - s * 0.32, cx + s * 0.3, cy + s * 0.32), fill=GRN)
+    elif name == "car":
+        d.rounded_rectangle((cx - s * 0.9, cy - s * 0.1, cx + s * 0.9, cy + s * 0.45), int(s * 0.15), fill=BLU)
+        d.polygon([(cx - s * 0.5, cy - s * 0.1), (cx - s * 0.3, cy - s * 0.5), (cx + s * 0.35, cy - s * 0.5), (cx + s * 0.6, cy - s * 0.1)], fill=BLU)
+        d.polygon([(cx - s * 0.38, cy - s * 0.13), (cx - s * 0.24, cy - s * 0.4), (cx + s * 0.3, cy - s * 0.4), (cx + s * 0.47, cy - s * 0.13)], fill=(200, 225, 255))
+        for ox in (-0.5, 0.5):
+            d.ellipse((cx + ox * s - s * 0.2, cy + s * 0.3, cx + ox * s + s * 0.2, cy + s * 0.7), fill=(30, 30, 40))
+    elif name == "blood":
+        d.rounded_rectangle((cx - s * 0.22, cy - s * 0.85, cx + s * 0.22, cy + s * 0.85), int(s * 0.2), fill=(220, 230, 245))
+        d.rounded_rectangle((cx - s * 0.18, cy - s * 0.1, cx + s * 0.18, cy + s * 0.8), int(s * 0.17), fill=(210, 40, 60))
+        d.rectangle((cx - s * 0.26, cy - s * 0.95, cx + s * 0.26, cy - s * 0.7), fill=(150, 80, 220))
+    elif name == "drop":
+        pts = [(cx + s * 0.55 * math.sin(u) * (1 - math.cos(u)) / 2 * 1.6, cy - s * 0.85 * math.cos(u) * 0.95) for u in np.linspace(0, 2 * math.pi, 40)]
+        d.polygon([(cx, cy - s * 0.9), (cx + s * 0.5, cy + s * 0.05), (cx - s * 0.5, cy + s * 0.05)], fill=(225, 50, 70))
+        d.ellipse((cx - s * 0.52, cy - s * 0.25, cx + s * 0.52, cy + s * 0.8), fill=(225, 50, 70))
+    elif name == "stool":
+        d.rounded_rectangle((cx - s * 0.45, cy - s * 0.4, cx + s * 0.45, cy + s * 0.85), int(s * 0.12), fill=(220, 230, 245))
+        d.rectangle((cx - s * 0.52, cy - s * 0.7, cx + s * 0.52, cy - s * 0.4), fill=(70, 110, 190))
+        d.rounded_rectangle((cx - s * 0.33, cy + s * 0.25, cx + s * 0.33, cy + s * 0.75), int(s * 0.1), fill=(140, 95, 60))
+    elif name == "wheat":
+        d.line([(cx, cy + s * 0.9), (cx, cy - s * 0.8)], fill=(230, 190, 100), width=max(3, int(s * 0.08)))
+        for k in range(4):
+            y = cy - s * 0.6 + k * s * 0.32
+            for sd in (-1, 1):
+                d.ellipse((cx + sd * s * 0.05 - (s * 0.32 if sd < 0 else 0), y - s * 0.12, cx + sd * s * 0.05 + (s * 0.32 if sd > 0 else 0), y + s * 0.12), fill=(240, 200, 110))
+    elif name == "walk":
+        c = (230, 236, 248); w = max(4, int(s * 0.14))
+        d.ellipse((cx - s * 0.16 + s * 0.1, cy - s * 0.95, cx + s * 0.16 + s * 0.1, cy - s * 0.63), fill=c)
+        d.line([(cx + s * 0.05, cy - s * 0.55), (cx - s * 0.05, cy + s * 0.15)], fill=c, width=w)
+        d.line([(cx - s * 0.05, cy + s * 0.15), (cx - s * 0.4, cy + s * 0.85)], fill=c, width=w)
+        d.line([(cx - s * 0.05, cy + s * 0.15), (cx + s * 0.35, cy + s * 0.5), (cx + s * 0.3, cy + s * 0.9)], fill=c, width=w)
+        d.line([(cx + s * 0.02, cy - s * 0.4), (cx - s * 0.4, cy - s * 0.05)], fill=c, width=w)
+        d.line([(cx + s * 0.02, cy - s * 0.4), (cx + s * 0.45, cy - s * 0.15)], fill=c, width=w)
+    elif name == "plate":
+        d.ellipse((cx - s * 0.85, cy - s * 0.85, cx + s * 0.85, cy + s * 0.85), fill=(230, 236, 248))
+        d.ellipse((cx - s * 0.55, cy - s * 0.55, cx + s * 0.55, cy + s * 0.55), outline=(180, 190, 210), width=3)
+        d.ellipse((cx - s * 0.3, cy - s * 0.25, cx + s * 0.05, cy + s * 0.1), fill=GRN)
+        d.ellipse((cx - s * 0.05, cy - s * 0.05, cx + s * 0.3, cy + s * 0.3), fill=(255, 170, 80))
+    elif name == "family":
+        for ox, sc_ in ((-0.5, 0.8), (0.0, 1.0), (0.5, 0.65)):
+            x = cx + ox * s; r = s * 0.2 * sc_
+            d.ellipse((x - r, cy - s * 0.55 * sc_ - r, x + r, cy - s * 0.55 * sc_ + r), fill=(230, 236, 248))
+            d.pieslice((x - s * 0.33 * sc_, cy - s * 0.25 * sc_, x + s * 0.33 * sc_, cy + s * 0.45), 180, 360, fill=(230, 236, 248))
+            d.rectangle((x - s * 0.33 * sc_, cy + s * 0.1, x + s * 0.33 * sc_, cy + s * 0.75), fill=(230, 236, 248))
+    elif name == "scale":
+        d.rounded_rectangle((cx - s * 0.8, cy - s * 0.6, cx + s * 0.8, cy + s * 0.8), int(s * 0.2), fill=(230, 236, 248))
+        d.ellipse((cx - s * 0.45, cy - s * 0.4, cx + s * 0.45, cy + s * 0.3), fill=(40, 56, 92))
+        d.line([(cx, cy - s * 0.05), (cx - s * 0.25, cy - s * 0.25)], fill=RED, width=max(3, int(s * 0.1)))
+    elif name == "thermo":
+        d.rounded_rectangle((cx - s * 0.17, cy - s * 0.9, cx + s * 0.17, cy + s * 0.4), int(s * 0.17), fill=(230, 236, 248))
+        d.ellipse((cx - s * 0.33, cy + s * 0.2, cx + s * 0.33, cy + s * 0.86), fill=RED)
+        d.rectangle((cx - s * 0.07, cy - s * 0.45, cx + s * 0.07, cy + s * 0.4), fill=RED)
+    elif name == "toilet":
+        d.rounded_rectangle((cx - s * 0.2, cy - s * 0.9, cx + s * 0.55, cy - s * 0.2), int(s * 0.1), fill=(230, 236, 248))
+        d.pieslice((cx - s * 0.7, cy - s * 0.55, cx + s * 0.55, cy + s * 0.55), 0, 180, fill=(230, 236, 248))
+        d.rectangle((cx - s * 0.75, cy - s * 0.15, cx + s * 0.6, cy + s * 0.02), fill=(200, 210, 230))
+        d.rectangle((cx - s * 0.3, cy + s * 0.5, cx + s * 0.15, cy + s * 0.85), fill=(230, 236, 248))
+    elif name == "doctor":
+        d.ellipse((cx - s * 0.8, cy - s * 0.8, cx + s * 0.8, cy + s * 0.8), fill=(230, 236, 248))
+        d.rectangle((cx - s * 0.15, cy - s * 0.5, cx + s * 0.15, cy + s * 0.5), fill=RED)
+        d.rectangle((cx - s * 0.5, cy - s * 0.15, cx + s * 0.5, cy + s * 0.15), fill=RED)
+    elif name == "warn": warn_icon(d, cx, cy, s * 0.75)
+    elif name == "check": check_icon(d, cx, cy, s * 0.75)
+    elif name == "send":
+        d.polygon([(cx - s * 0.75, cy - s * 0.05), (cx + s * 0.8, cy - s * 0.7), (cx + s * 0.1, cy + s * 0.8), (cx - s * 0.05, cy + s * 0.1)], fill=CYN)
+        d.line([(cx - s * 0.05, cy + s * 0.1), (cx + s * 0.8, cy - s * 0.7)], fill=(20, 110, 110), width=max(2, int(s * 0.07)))
+    elif name == "brain":
+        draw_brain(d, cx, cy, s)
+    else:
+        d.ellipse((cx - s * 0.6, cy - s * 0.6, cx + s * 0.6, cy + s * 0.6), fill=MUTED)
+
+def cross(d, cx, cy, s):
+    d.line([(cx - s * 0.9, cy - s * 0.9), (cx + s * 0.9, cy + s * 0.9)], fill=(255, 70, 80), width=max(5, int(s * 0.16)))
+
+def draw_cards(img, t, v, y0=None):
+    """rule / test cards: items [{text, icon, cross, col, t, sub}]"""
+    d = ImageDraw.Draw(img)
+    items = v["items"]
+    y = y0 if y0 is not None else v.get("y", 420)
+    if v.get("title") and y0 is None:
+        p = appear(t, 0, 0.4)
+        d.text((W / 2, y - 90 - (1 - p) * 40), v["title"], font=font(F_BLACK, 70), fill=colr(v.get("title_col"), WHT), anchor="mm")
+    h, gap = v.get("h", 150), v.get("gap", 30)
+    fi = font(F_BOLD, v.get("fs", 52))
+    for i, it in enumerate(items):
+        q = appear(t, it.get("t", 0.3 + i * 0.8))
+        if q <= 0: continue
+        col = colr(it.get("col"), CYN)
+        yy = y + i * (h + gap)
+        x0 = 90 + (1 - q) * 260
+        lay = img.copy(); ld = ImageDraw.Draw(lay)
+        ld.rounded_rectangle((x0, yy, x0 + 900, yy + h), 30, fill=PANEL, outline=col, width=4)
+        ld.rounded_rectangle((x0 + 22, yy + 18, x0 + 22 + h - 36, yy + h - 18), 22, fill=PANEL_L)
+        icon(lay, it.get("icon", "check"), x0 + 22 + (h - 36) / 2, yy + h / 2, (h - 36) * 0.38, t)
+        ld = ImageDraw.Draw(lay)
+        if it.get("cross"): cross(ld, x0 + 22 + (h - 36) / 2, yy + h / 2, (h - 36) * 0.4)
+        tx = x0 + h + 20
+        words, lines, cur = it["text"].split(), [], ""
+        for w_ in words:
+            tst = (cur + " " + w_).strip()
+            if ld.textlength(tst, font=fi) > 900 - h - 50: lines.append(cur); cur = w_
+            else: cur = tst
+        lines.append(cur)
+        sub = it.get("sub")
+        nl = len(lines) + (1 if sub else 0)
+        ly = yy + h / 2 - (nl - 1) * 31
+        for k, ln in enumerate(lines):
+            ld.text((tx, ly + k * 62), ln, font=fi, fill=WHT, anchor="lm")
+        if sub:
+            ld.text((tx, ly + len(lines) * 62 - 6), sub, font=font(F_BOLD, 36), fill=col, anchor="lm")
+        img.paste(Image.blend(img, lay, min(1, q * 1.5)))
+        d = ImageDraw.Draw(img)
+
+def draw_bignum(img, t, v):
+    d = ImageDraw.Draw(img)
+    p = back(t / 0.5)
+    col = colr(v.get("col"), GRN)
+    cy = v.get("cy", 520)
+    if v.get("calendar", True):
+        bw, bh = 560, 340
+        d.rounded_rectangle((W / 2 - bw / 2, cy - bh / 2, W / 2 + bw / 2, cy + bh / 2), 36, fill=PANEL, outline=col, width=5)
+        d.rounded_rectangle((W / 2 - bw / 2, cy - bh / 2, W / 2 + bw / 2, cy - bh / 2 + 70), 36, fill=col)
+        d.rectangle((W / 2 - bw / 2, cy - bh / 2 + 40, W / 2 + bw / 2, cy - bh / 2 + 70), fill=col)
+        for ox in (-150, 150):
+            d.rounded_rectangle((W / 2 + ox - 14, cy - bh / 2 - 30, W / 2 + ox + 14, cy - bh / 2 + 30), 10, fill=WHT)
+    d.text((W / 2, cy + 10), v["num"], font=font(F_BLACK, max(1, int(170 * p))), fill=col if not v.get("calendar", True) else WHT, anchor="mm")
+    d.text((W / 2, cy + 125), v.get("unit", ""), font=font(F_BLACK, 56), fill=col, anchor="mm")
+    if v.get("items"):
+        draw_cards(img, t, v, y0=v.get("cards_y", cy + 260))
+
+def draw_cups(img, t, v):
+    d = ImageDraw.Draw(img)
+    cols = [(110, 70, 40), (170, 110, 50), (220, 170, 70), (245, 225, 120)]
+    labels = v.get("labels", ["", "", "", ""])
+    d.text((W / 2, 330), v.get("title", ""), font=font(F_BLACK, 62), fill=WHT, anchor="mm")
+    for i, c in enumerate(cols):
+        q = appear(t, v.get("times", [0.2, 0.6, 1.0, 1.4])[i])
+        if q <= 0: continue
+        cx = 180 + i * 240; top = 520 + (1 - q) * 80; bot = 900 + (1 - q) * 80
+        d.polygon([(cx - 90, top), (cx + 90, top), (cx + 70, bot), (cx - 70, bot)], fill=(215, 225, 240))
+        lv = top + 90
+        lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ld = ImageDraw.Draw(lay)
+        ld.polygon([(cx - 82 + 4, lv), (cx + 82 - 4, lv), (cx + 64, bot - 8), (cx - 64, bot - 8)], fill=c + ((150 + (3 - i) * 35),))
+        img.paste(Image.alpha_composite(img.convert("RGBA"), lay).convert("RGB"))
+        d = ImageDraw.Draw(img)
+        ok = i == 3
+        if q > 0.8:
+            if ok: check_icon(d, cx, 990, 42)
+            else:
+                d.ellipse((cx - 42, 948, cx + 42, 1032), fill=RED)
+                d.line([(cx - 18, 972), (cx + 18, 1008)], fill=(0, 0, 0), width=10); d.line([(cx + 18, 972), (cx - 18, 1008)], fill=(0, 0, 0), width=10)
+            d.text((cx, 1080), labels[i], font=font(F_BOLD, 34), fill=GRN if ok else MUTED, anchor="mm")
+    if v.get("sub") and t > v.get("sub_t", 2.0):
+        d.text((W / 2, 1170), v["sub"], font=font(F_BOLD, 44), fill=GRN, anchor="mm")
+
+def draw_torso(img, t, v):
+    cx, cy, s = W / 2, v.get("cy", 720), v.get("scale", 1.0)
+    d = ImageDraw.Draw(img)
+    def P(x, y): return (cx + x * s, cy + y * s)
+    # arms
+    for sd in (-1, 1):
+        d.polygon([P(sd * 250, -180), P(sd * 320, -120), P(sd * 330, 330), P(sd * 255, 330), P(sd * 230, -60)], fill=SKIN_D)
+    # body
+    d.polygon([P(-250, -175), P(250, -175), P(225, 90), P(200, 360), P(-200, 360), P(-225, 90)], fill=SKIN)
+    d.ellipse((*P(-300, -220), *P(-170, -100)), fill=SKIN); d.ellipse((*P(170, -220), *P(300, -100)), fill=SKIN)
+    d.rectangle((*P(-200, -230), *P(200, -170)), fill=SKIN)
+    d.rectangle((*P(-48, -290), *P(48, -200)), fill=SKIN_D)
+    # chest/abs lines
+    for sd in (-1, 1):
+        d.arc((*P(sd * 120 - 110, -150), *P(sd * 120 + 110, -20)), 20 if sd < 0 else 40, 150 if sd < 0 else 160, fill=SKIN_D, width=4)
+    d.line([P(0, -60), P(0, 300)], fill=SKIN_D, width=3)
+    d.ellipse((*P(-8, 170), *P(8, 190)), fill=SKIN_D)
+    # pants
+    d.rectangle((*P(-205, 340), *P(205, 420)), fill=(40, 60, 110))
+    # head
+    d.ellipse((*P(-95, -470), *P(95, -265)), fill=SKIN)
+    for sd in (-1, 1): d.ellipse((*P(sd * 95 - 18, -385), *P(sd * 95 + 18, -335)), fill=SKIN_D)
+    # pained face
+    for sd in (-1, 1):
+        d.line([P(sd * 22, -395), P(sd * 62, -410)], fill=(80, 50, 40), width=6)
+        d.line([P(sd * 30, -372), P(sd * 55, -372)], fill=(60, 40, 30), width=6)
+    d.arc((*P(-35, -320), *P(35, -285)), 200, 340, fill=(90, 50, 40), width=6)
+    # belly organs
+    lay = img.copy()
+    lay = draw_colon(lay, t, cx=cx, cy=cy + 140 * s, s=0.42 * s, irritated=v.get("irritated", 0.0))
+    img.paste(Image.blend(img, lay, 0.85))
+    glow = v.get("glow")
+    if glow:
+        g = glow.get("strength", 0.7) * appear(t, glow.get("t", 0)) * (0.6 + 0.4 * math.sin(t * 6))
+        img.paste(glow_circle(img, *P(glow.get("x", 0), glow.get("y", 150)), int(glow.get("r", 120) * s), RED, g))
+    if v.get("bloat"):
+        b = 0.5 + 0.5 * math.sin(t * 3)
+        d2 = ImageDraw.Draw(img)
+        for sd in (-1, 1):
+            x = sd * (230 + 20 * b)
+            d2.arc((*P(x - 40, 80), *P(x + 40, 260)), 270 if sd > 0 else 90, 90 if sd > 0 else 270, fill=YEL, width=6)
+    d = ImageDraw.Draw(img)
+    for lb in v.get("labels", []):
+        q = appear(t, lb.get("t", 0))
+        if q <= 0: continue
+        col = colr(lb.get("col"), RED)
+        x, y = lb["x"], lb["y"]
+        px, py = P(*lb["pt"])
+        d.line([(x + (0 if x < W / 2 else 0), y + 30), (px, py)], fill=col, width=4)
+        d.ellipse((px - 10, py - 10, px + 10, py + 10), fill=col)
+        f = font(F_BLACK, 50)
+        tw = d.textlength(lb["text"], font=f)
+        d.rounded_rectangle((x - tw / 2 - 18, y - 4, x + tw / 2 + 18, y + 62), 18, fill=PANEL, outline=col, width=3)
+        d.text((x, y + 29), lb["text"], font=f, fill=col, anchor="mm")
+    if v.get("tag"):
+        f = font(F_BOLD, 40); tw = d.textlength(v["tag"], font=f)
+        ty = cy + 450 * s
+        d.rounded_rectangle((W / 2 - tw / 2 - 24, ty - 32, W / 2 + tw / 2 + 24, ty + 32), 30, fill=PANEL_L)
+        d.text((W / 2, ty), v["tag"], font=f, fill=WHT, anchor="mm")
+    return img
+
+def draw_brain(d, cx, cy, s):
+    base = (240, 160, 190); dark = (200, 110, 150)
+    for ox, oy, r in ((-0.45, 0.05, 0.5), (0.45, 0.05, 0.5), (-0.15, -0.3, 0.55), (0.25, -0.3, 0.5), (0, 0.15, 0.55)):
+        d.ellipse((cx + (ox - r) * s, cy + (oy - r * 0.8) * s, cx + (ox + r) * s, cy + (oy + r * 0.8) * s), fill=base)
+    d.line([(cx, cy - 0.7 * s), (cx, cy + 0.5 * s)], fill=dark, width=max(3, int(s * 0.05)))
+    for k in range(6):
+        a = k * 1.05
+        x = cx + math.cos(a) * 0.45 * s; y = cy + math.sin(a) * 0.3 * s
+        d.arc((x - 0.2 * s, y - 0.12 * s, x + 0.2 * s, y + 0.12 * s), 180, 360, fill=dark, width=max(3, int(s * 0.04)))
+    d.ellipse((cx + 0.35 * s, cy + 0.35 * s, cx + 0.75 * s, cy + 0.65 * s), fill=dark)
+
+def bolt(d, cx, cy, s, col=YEL):
+    d.polygon([(cx + 0.1 * s, cy - s), (cx - 0.45 * s, cy + 0.1 * s), (cx - 0.05 * s, cy + 0.1 * s), (cx - 0.2 * s, cy + s), (cx + 0.45 * s, cy - 0.15 * s), (cx + 0.05 * s, cy - 0.15 * s)], fill=col)
+
+def draw_gutbrain(img, t, v):
+    d = ImageDraw.Draw(img)
+    bx, by = W / 2, 380
+    draw_brain(d, bx, by, 170)
+    d.text((bx + 260, by - 40), v.get("brain_label", "truri"), font=font(F_BLACK, 48), fill=CYN, anchor="lm")
+    img = draw_colon(img, t, cx=W / 2, cy=1000, s=0.62, irritated=v.get("irritated", 0.5))
+    d = ImageDraw.Draw(img)
+    d.text((W / 2 + 230, 1240), v.get("gut_label", "zorra"), font=font(F_BLACK, 48), fill=CYN, anchor="lm")
+    # nerve axis
+    ys, ye = by + 150, 830
+    pts = [(W / 2 + 40 * math.sin(u * 6 + 0.5), ys + (ye - ys) * u) for u in np.linspace(0, 1, 60)]
+    d.line(pts, fill=(255, 210, 120), width=8)
+    for k in range(4):
+        u = (t * 0.6 + k * 0.25) % 1
+        x, y = pts[int(u * 59)]
+        r = 14
+        d.ellipse((x - r, y - r, x + r, y + r), fill=WHT)
+    st = v.get("stress_t")
+    if st is not None and t > st:
+        q = appear(t, st)
+        img.paste(glow_circle(img, W / 2, 1000, 260, RED, 0.45 * q * (0.6 + 0.4 * math.sin(t * 8))))
+        d = ImageDraw.Draw(img)
+        for (x, y) in ((W / 2 - 300, 640), (W / 2 + 300, 700), (W / 2 - 330, 1050), (W / 2 + 330, 980)):
+            bolt(d, x, y, 55 * q)
+        f = font(F_BLACK, 62)
+        d.rounded_rectangle((W / 2 - 190, 590 - 45, W / 2 + 190, 590 + 45), 26, fill=(90, 20, 30), outline=RED, width=4)
+        d.text((W / 2, 590), v.get("stress_label", "stresi"), font=f, fill=RED, anchor="mm")
+    sens = v.get("sens_t")
+    if sens is not None and t > sens:
+        q = appear(t, sens)
+        for k, (x, y) in enumerate(((W / 2 - 180, 860), (W / 2 + 190, 880), (W / 2 - 180, 1130), (W / 2 + 160, 1140))):
+            bolt(d, x, y, 34 * q, col=(255, 230, 90))
+    return img
+
+def draw_send(img, t, cy=700):
+    d = ImageDraw.Draw(img)
+    q = back(t / 0.5)
+    r = 130 * q
+    d.ellipse((W / 2 - r, cy - r, W / 2 + r, cy + r), fill=(20, 60, 75), outline=CYN, width=5)
+    if q > 0.2: icon(img, "send", W / 2 - 5, cy + 5, 85 * q)
+
 # ---------- scenes ----------
 def render_scene(sc, path):
     dur = sc["dur"]; n = int(round(dur * FPS))
@@ -252,15 +695,22 @@ def frame(sc, t):
     if kind == "hook":
         img = glow_circle(img, W / 2, 760, 260, (255, 60, 20), 0.55 + 0.25 * math.sin(t * 6))
         d = ImageDraw.Draw(img)
-        # chest silhouette
-        d.ellipse((W / 2 - 330, 420, W / 2 + 330, 1150), fill=(20, 8, 10))
-        d.ellipse((W / 2 - 130, 230, W / 2 + 130, 500), fill=(20, 8, 10))
-        flame(d, W / 2, 800, 150 + 10 * math.sin(t * 5), t)
+        art = v.get("art", "flame")
+        if art == "colon":
+            img = draw_colon(img, t, cy=600, s=0.88, polyps=[tuple(p) for p in v.get("polyps", [[0.45, "red"], [0.7, "red"]])], polyp_glow=0.9)
+        elif art == "torso":
+            img = draw_torso(img, t, {"cy": 600, "scale": 0.82, "glow": {"y": 150, "r": 150, "strength": 0.9}, "bloat": True, "irritated": 0.6})
+        else:
+            # chest silhouette
+            d.ellipse((W / 2 - 330, 420, W / 2 + 330, 1150), fill=(20, 8, 10))
+            d.ellipse((W / 2 - 130, 230, W / 2 + 130, 500), fill=(20, 8, 10))
+            flame(d, W / 2, 800, 150 + 10 * math.sin(t * 5), t)
+        d = ImageDraw.Draw(img)
         if v.get("big"):
             q = 1.0
             fs = 150
             shake = 6 * math.sin(t * 40) if t < 1.2 else 0
-            d.text((W / 2 + shake, 1060), v["big"], font=font(F_BLACK, int(fs * 0.8)), fill=RED, anchor="mm")
+            d.text((W / 2 + shake, v.get("big_y", 1060)), v["big"], font=font(F_BLACK, int(fs * 0.8)), fill=RED, anchor="mm")
     elif kind == "organs":
         a = v.get("acid", [0, 0]); dm = v.get("damage", [0, 0]); z = v.get("zoom", [1, 1])
         k = ease(t / dur)
@@ -274,6 +724,16 @@ def frame(sc, t):
         d.text((W / 2, 1230), v.get("label", ""), font=font(F_BLACK, 64), fill=(190, 140, 255), anchor="mm")
     elif kind == "list":
         draw_list(img, t, v["title"], v["items"], v["icon"], RED if v["icon"] == "warn" else GRN, v.get("item_times"))
+    elif kind == "outro" and v.get("send"):
+        draw_send(img, t, 620)
+        d = ImageDraw.Draw(img)
+        q = appear(t, v.get("l2_t", 0.6))
+        if q > 0:
+            d.text((W / 2, 860), v.get("l2", "Dërgoja dikujt"), font=font(F_BLACK, 66), fill=WHT, anchor="mm")
+        q = appear(t, v.get("l1_t", 1.2))
+        if q > 0:
+            d.text((W / 2, 960), v.get("l1", "Ndiqe @digestive.explained"), font=font(F_BLACK, 58), fill=CYN, anchor="mm")
+        d.text((W / 2, 1720), v["disc"], font=font(F_BOLD, 34), fill=(170, 170, 185), anchor="mm")
     elif kind == "outro":
         q = back(t / 0.4)
         d.text((W / 2, 620), v["l1"], font=font(F_BLACK, int(80 * q) + 1), fill=WHT, anchor="mm")
@@ -281,6 +741,28 @@ def frame(sc, t):
         if t > 0.8:
             d.text((W / 2, 960), v["l2"], font=font(F_BOLD, 50), fill=CYN, anchor="mm")
         d.text((W / 2, 1700), v["disc"], font=font(F_BOLD, 34), fill=(170, 170, 185), anchor="mm")
+    elif kind == "colon":
+        k = ease(t / dur)
+        sc_ = v.get("scope", [0, 0]); pg = v.get("polyp_glow", 0)
+        img = draw_colon(img, t, cy=v.get("cy", 780), s=v.get("s", 0.88), scope=sc_[0] + (sc_[1] - sc_[0]) * k,
+                         polyps=[tuple(p) for p in v.get("polyps", [])], polyp_glow=pg, irritated=v.get("irritated", 0))
+        d = ImageDraw.Draw(img)
+        if v.get("label"):
+            d.text((W / 2, v.get("label_y", 300)), v["label"], font=font(F_BLACK, 70), fill=colr(v.get("label_col"), CYN), anchor="mm")
+        if v.get("sub"):
+            d.text((W / 2, v.get("label_y", 300) + 75), v["sub"], font=font(F_BOLD, 40), fill=MUTED, anchor="mm")
+    elif kind == "wall":
+        draw_wall(img, t, v, dur)
+    elif kind == "cards":
+        draw_cards(img, t, v)
+    elif kind == "bignum":
+        draw_bignum(img, t, v)
+    elif kind == "cups":
+        draw_cups(img, t, v)
+    elif kind == "torso":
+        img = draw_torso(img, t, v)
+    elif kind == "gutbrain":
+        img = draw_gutbrain(img, t, v)
     brand(img)
     # captions
     for c in sc.get("captions", []):
@@ -360,6 +842,7 @@ def main(spec_path, out):
 if __name__ == "__main__":
     if sys.argv[1] == "--still":
         spec = json.load(open(sys.argv[2])); i = int(sys.argv[3]); t = float(sys.argv[4])
+        if i == 0: spec["scenes"][0]["first"] = True
         frame(spec["scenes"][i], t).save(sys.argv[5])
     else:
         main(sys.argv[1], sys.argv[2])

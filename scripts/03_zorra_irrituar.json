@@ -1,0 +1,457 @@
+{
+ "title": "Zorra e irrituar (IBS)",
+ "scenes": [
+  {
+   "dur": 5.79,
+   "visual": {
+    "type": "hook",
+    "bg": "red",
+    "big": "KUJDES!",
+    "art": "torso",
+    "big_y": 1110
+   },
+   "captions": [
+    {
+     "t0": 0.0,
+     "t1": 2.17,
+     "text": "Barku të *fryhet*, të !dhemb!…",
+     "y": 1380
+    },
+    {
+     "t0": 2.17,
+     "t1": 4.5,
+     "text": "dhe analizat dalin *normale*?",
+     "y": 1380
+    },
+    {
+     "t0": 4.5,
+     "t1": 5.79,
+     "text": "Nuk e ke në kokë.",
+     "y": 1380
+    }
+   ]
+  },
+  {
+   "dur": 4.11,
+   "visual": {
+    "type": "colon",
+    "label": "Zorra e irrituar",
+    "sub": "IBS – sindroma e zorrës së irrituar",
+    "irritated": 0.5
+   },
+   "captions": [
+    {
+     "t0": 0.2,
+     "t1": 1.85,
+     "text": "Mund të jetë ~zorra~ ~e~ ~irrituar~",
+     "y": 1380
+    },
+    {
+     "t0": 1.85,
+     "t1": 4.11,
+     "text": "një nga problemet më të *shpeshta*",
+     "y": 1380
+    }
+   ]
+  },
+  {
+   "dur": 6.99,
+   "visual": {
+    "type": "gutbrain",
+    "sens_t": 0.6,
+    "stress_t": 5.2,
+    "irritated": 0.5
+   },
+   "captions": [
+    {
+     "t0": 0.2,
+     "t1": 2.53,
+     "text": "Nervat e zorrës bëhen *të* *ndjeshme*",
+     "y": 1380
+    },
+    {
+     "t0": 2.53,
+     "t1": 5.23,
+     "text": "lidhja ~zorrë–tru~ çrregullohet",
+     "y": 1380
+    },
+    {
+     "t0": 5.23,
+     "t1": 6.99,
+     "text": "!Stresi! e përkeqëson",
+     "y": 1380
+    }
+   ]
+  },
+  {
+   "dur": 7.0,
+   "visual": {
+    "type": "torso",
+    "cy": 680,
+    "scale": 0.9,
+    "bloat": true,
+    "irritated": 0.4,
+    "glow": {
+     "t": 1.1,
+     "y": 200,
+     "r": 120,
+     "strength": 0.7
+    },
+    "labels": [
+     {
+      "text": "dhimbje",
+      "x": 190,
+      "y": 760,
+      "pt": [
+       -110,
+       190
+      ],
+      "t": 1.1,
+      "col": "red"
+     },
+     {
+      "text": "fryrje",
+      "x": 890,
+      "y": 720,
+      "pt": [
+       150,
+       110
+      ],
+      "t": 3.39,
+      "col": "orange"
+     },
+     {
+      "text": "diarre",
+      "x": 190,
+      "y": 960,
+      "pt": [
+       -70,
+       270
+      ],
+      "t": 4.1,
+      "col": "orange"
+     },
+     {
+      "text": "kapsllëk",
+      "x": 880,
+      "y": 940,
+      "pt": [
+       100,
+       280
+      ],
+      "t": 4.84,
+      "col": "orange"
+     }
+    ]
+   },
+   "captions": [
+    {
+     "t0": 0.2,
+     "t1": 1.1,
+     "text": "Shenjat:",
+     "y": 1380
+    },
+    {
+     "t0": 1.1,
+     "t1": 3.39,
+     "text": "dhimbje që lehtësohet pas *tualetit*",
+     "y": 1380
+    },
+    {
+     "t0": 3.39,
+     "t1": 5.53,
+     "text": "fryrje, diarre, kapsllëk",
+     "y": 1380
+    },
+    {
+     "t0": 5.53,
+     "t1": 7.0,
+     "text": "ose *të* *dyja* me radhë",
+     "y": 1380
+    }
+   ]
+  },
+  {
+   "dur": 7.69,
+   "visual": {
+    "type": "cards",
+    "title": "Shenja alarmi",
+    "title_col": "red",
+    "y": 450,
+    "h": 140,
+    "gap": 28,
+    "items": [
+     {
+      "text": "Gjak në jashtëqitje",
+      "icon": "drop",
+      "col": "red",
+      "t": 0.3
+     },
+     {
+      "text": "Humbje peshe",
+      "icon": "scale",
+      "col": "red",
+      "t": 1.9
+     },
+     {
+      "text": "Temperaturë",
+      "icon": "thermo",
+      "col": "red",
+      "t": 3.0
+     },
+     {
+      "text": "Diarre natën",
+      "icon": "moon",
+      "col": "red",
+      "t": 3.9
+     }
+    ]
+   },
+   "captions": [
+    {
+     "t0": 0.2,
+     "t1": 1.8,
+     "text": "Por !gjaku! në jashtëqitje",
+     "y": 1380
+    },
+    {
+     "t0": 1.8,
+     "t1": 3.8,
+     "text": "humbja e *peshës*, temperatura",
+     "y": 1380
+    },
+    {
+     "t0": 3.8,
+     "t1": 4.9,
+     "text": "ose diarreja *natën*",
+     "y": 1380
+    },
+    {
+     "t0": 4.9,
+     "t1": 6.55,
+     "text": "nuk janë zorrë e irrituar",
+     "y": 1380
+    },
+    {
+     "t0": 6.55,
+     "t1": 7.69,
+     "text": "Shko te *mjeku*!",
+     "y": 1380
+    }
+   ]
+  },
+  {
+   "dur": 6.83,
+   "visual": {
+    "type": "cards",
+    "title": "Si zbulohet?",
+    "title_col": "blue",
+    "y": 470,
+    "h": 170,
+    "items": [
+     {
+      "text": "Analiza gjaku",
+      "icon": "blood",
+      "col": "blue",
+      "t": 2.2
+     },
+     {
+      "text": "Test i jashtëqitjes",
+      "sub": "kalprotektina – inflamacion",
+      "icon": "stool",
+      "col": "blue",
+      "t": 3.36
+     },
+     {
+      "text": "Test për celiaki",
+      "icon": "wheat",
+      "col": "blue",
+      "t": 5.2
+     }
+    ]
+   },
+   "captions": [
+    {
+     "t0": 0.2,
+     "t1": 2.22,
+     "text": "Mjeku *përjashton* sëmundjet tjera",
+     "y": 1380
+    },
+    {
+     "t0": 2.22,
+     "t1": 3.36,
+     "text": "^analiza^ ^gjaku^",
+     "y": 1380
+    },
+    {
+     "t0": 3.36,
+     "t1": 5.2,
+     "text": "^test^ i jashtëqitjes",
+     "y": 1380
+    },
+    {
+     "t0": 5.2,
+     "t1": 6.83,
+     "text": "^test^ për celiaki",
+     "y": 1380
+    }
+   ]
+  },
+  {
+   "dur": 7.43,
+   "visual": {
+    "type": "cards",
+    "title": "Ushqimi",
+    "title_col": "green",
+    "y": 470,
+    "h": 170,
+    "items": [
+     {
+      "text": "Ha rregullisht",
+      "icon": "clock",
+      "col": "green",
+      "t": 1.98
+     },
+     {
+      "text": "Pa pije me gaz",
+      "icon": "fizz",
+      "cross": true,
+      "col": "red",
+      "t": 2.95
+     },
+     {
+      "text": "Dietë me pak FODMAP",
+      "sub": "me ndihmën e mjekut",
+      "icon": "plate",
+      "col": "green",
+      "t": 4.2
+     }
+    ]
+   },
+   "captions": [
+    {
+     "t0": 0.2,
+     "t1": 1.98,
+     "text": "Trajtimi fillon me *ushqimin*",
+     "y": 1380
+    },
+    {
+     "t0": 1.98,
+     "t1": 2.95,
+     "text": "+ha+ +rregullisht+",
+     "y": 1380
+    },
+    {
+     "t0": 2.95,
+     "t1": 4.2,
+     "text": "shmang pijet me !gaz!",
+     "y": 1380
+    },
+    {
+     "t0": 4.2,
+     "t1": 6.2,
+     "text": "dietë me pak ~FODMAP~",
+     "y": 1380
+    },
+    {
+     "t0": 6.2,
+     "t1": 7.43,
+     "text": "me ndihmën e mjekut",
+     "y": 1380
+    }
+   ]
+  },
+  {
+   "dur": 7.34,
+   "visual": {
+    "type": "cards",
+    "title": "Çka ndihmon",
+    "title_col": "green",
+    "y": 470,
+    "h": 170,
+    "items": [
+     {
+      "text": "Psilium",
+      "sub": "fibra të tretshme – kapsllëk",
+      "icon": "leaf",
+      "col": "green",
+      "t": 0.3
+     },
+     {
+      "text": "Lëvizje çdo ditë",
+      "sub": "kundër stresit",
+      "icon": "walk",
+      "col": "green",
+      "t": 2.1
+     },
+     {
+      "text": "Ilaçe sipas simptomës",
+      "sub": "vetëm nga mjeku",
+      "icon": "pill",
+      "col": "teal",
+      "t": 5.0
+     }
+    ]
+   },
+   "captions": [
+    {
+     "t0": 0.2,
+     "t1": 2.1,
+     "text": "+Psiliumi+ ndihmon te kapsllëku",
+     "y": 1380
+    },
+    {
+     "t0": 2.1,
+     "t1": 4.09,
+     "text": "+lëvizja+ çdo ditë te stresi",
+     "y": 1380
+    },
+    {
+     "t0": 4.09,
+     "t1": 5.3,
+     "text": "Nëse nuk mjafton",
+     "y": 1380
+    },
+    {
+     "t0": 5.3,
+     "t1": 7.34,
+     "text": "mjeku jep +ilaçe+ sipas simptomës",
+     "y": 1380
+    }
+   ]
+  },
+  {
+   "dur": 5.62,
+   "visual": {
+    "type": "outro",
+    "send": true,
+    "l2": "Dërgoja dikujt",
+    "l1": "Ndiqe @digestive.explained",
+    "l2_t": 0.4,
+    "l1_t": 1.0,
+    "disc": "Informacion i përgjithshëm – nuk zëvendëson vizitën te mjeku."
+   },
+   "captions": [
+    {
+     "t0": 0.2,
+     "t1": 1.4,
+     "text": "Dikush në familjen tënde",
+     "y": 1380
+    },
+    {
+     "t0": 1.4,
+     "t1": 2.9,
+     "text": "vuan nga *barku* për vite?",
+     "y": 1380
+    },
+    {
+     "t0": 2.9,
+     "t1": 5.62,
+     "text": "Dërgoja këtë video.",
+     "y": 1380
+    }
+   ]
+  }
+ ],
+ "voiceover": "../audio/03_zorra_irrituar_vo.mp3"
+}

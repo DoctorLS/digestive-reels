@@ -1,0 +1,441 @@
+{
+ "title": "Kolonoskopia – çka ndodh vërtet",
+ "scenes": [
+  {
+   "dur": 5.02,
+   "visual": {
+    "type": "hook",
+    "bg": "red",
+    "big": "KUJDES!",
+    "art": "colon",
+    "big_y": 1110
+   },
+   "captions": [
+    {
+     "t0": 0.0,
+     "t1": 1.5,
+     "text": "Kanceri i zorrës mund të rritet",
+     "y": 1380
+    },
+    {
+     "t0": 1.5,
+     "t1": 2.95,
+     "text": "në !heshtje! për vite…",
+     "y": 1380
+    },
+    {
+     "t0": 2.95,
+     "t1": 5.02,
+     "text": "dhe ti nuk ndien *asgjë*",
+     "y": 1380
+    }
+   ]
+  },
+  {
+   "dur": 4.61,
+   "visual": {
+    "type": "colon",
+    "scope": [
+     0.0,
+     0.97
+    ],
+    "label": "Kolonoskopia",
+    "sub": "kamera brenda zorrës së trashë"
+   },
+   "captions": [
+    {
+     "t0": 0.2,
+     "t1": 2.4,
+     "text": "Një *kamerë* *e* *hollë*",
+     "y": 1380
+    },
+    {
+     "t0": 2.4,
+     "t1": 4.61,
+     "text": "kontrollon ~zorrën~ ~e~ ~trashë~",
+     "y": 1380
+    }
+   ]
+  },
+  {
+   "dur": 7.02,
+   "visual": {
+    "type": "wall",
+    "title": "Muri i zorrës",
+    "grow": [
+     0.2,
+     2.4
+    ],
+    "snare": 4.4,
+    "label": "polip",
+    "done": "u hoq"
+   },
+   "captions": [
+    {
+     "t0": 0.2,
+     "t1": 1.47,
+     "text": "Ajo gjen *polipe*",
+     "y": 1380
+    },
+    {
+     "t0": 1.47,
+     "t1": 2.9,
+     "text": "rritje të vogla",
+     "y": 1380
+    },
+    {
+     "t0": 2.9,
+     "t1": 4.47,
+     "text": "që mund të bëhen !kancer!",
+     "y": 1380
+    },
+    {
+     "t0": 4.47,
+     "t1": 5.9,
+     "text": "Mjeku i +heq+ menjëherë",
+     "y": 1380
+    },
+    {
+     "t0": 5.9,
+     "t1": 7.02,
+     "text": "+pa+ +operacion+",
+     "y": 1380
+    }
+   ]
+  },
+  {
+   "dur": 5.59,
+   "visual": {
+    "type": "cards",
+    "title": "Shenja alarmi",
+    "title_col": "red",
+    "y": 470,
+    "items": [
+     {
+      "text": "Gjak në jashtëqitje",
+      "icon": "drop",
+      "col": "red",
+      "t": 1.3
+     },
+     {
+      "text": "Humbje peshe",
+      "icon": "scale",
+      "col": "red",
+      "t": 2.55
+     },
+     {
+      "text": "Ndryshim i jashtëqitjes për javë",
+      "icon": "toilet",
+      "col": "red",
+      "t": 3.6
+     }
+    ]
+   },
+   "captions": [
+    {
+     "t0": 0.2,
+     "t1": 1.3,
+     "text": "Shko te ~mjeku~ nëse ke:",
+     "y": 1380
+    },
+    {
+     "t0": 1.3,
+     "t1": 2.55,
+     "text": "!gjak! në jashtëqitje",
+     "y": 1380
+    },
+    {
+     "t0": 2.55,
+     "t1": 3.6,
+     "text": "humbje *peshe*",
+     "y": 1380
+    },
+    {
+     "t0": 3.6,
+     "t1": 5.59,
+     "text": "ndryshim për *javë*",
+     "y": 1380
+    }
+   ]
+  },
+  {
+   "dur": 8.05,
+   "visual": {
+    "type": "cards",
+    "title": "Përgatitja",
+    "title_col": "orange",
+    "y": 470,
+    "items": [
+     {
+      "text": "Pa fara",
+      "sub": "disa ditë para",
+      "icon": "seeds",
+      "cross": true,
+      "col": "orange",
+      "t": 2.7
+     },
+     {
+      "text": "Pa fibra",
+      "sub": "sallatë, drithëra, lëkurë frutash",
+      "icon": "leaf",
+      "cross": true,
+      "col": "orange",
+      "t": 3.8
+     },
+     {
+      "text": "Lëngu pastrues",
+      "sub": "i ndarë në 2 doza",
+      "icon": "bottle",
+      "col": "green",
+      "t": 4.9
+     }
+    ]
+   },
+   "captions": [
+    {
+     "t0": 0.2,
+     "t1": 1.86,
+     "text": "Përgatitja është *çelësi*",
+     "y": 1380
+    },
+    {
+     "t0": 1.86,
+     "t1": 2.9,
+     "text": "disa ditë para:",
+     "y": 1380
+    },
+    {
+     "t0": 2.9,
+     "t1": 4.83,
+     "text": "pa ~fara~ e pa ~fibra~",
+     "y": 1380
+    },
+    {
+     "t0": 4.83,
+     "t1": 6.5,
+     "text": "pastaj lëngu +pastrues+",
+     "y": 1380
+    },
+    {
+     "t0": 6.5,
+     "t1": 8.05,
+     "text": "në *dy* *doza*",
+     "y": 1380
+    }
+   ]
+  },
+  {
+   "dur": 5.72,
+   "visual": {
+    "type": "cups",
+    "title": "Jashtëqitja në fund",
+    "times": [
+     0.3,
+     0.7,
+     1.1,
+     1.6
+    ],
+    "labels": [
+     "jo",
+     "jo ende",
+     "pothuajse",
+     "gati"
+    ],
+    "sub": "e verdhë e qartë = gati",
+    "sub_t": 2.2
+   },
+   "captions": [
+    {
+     "t0": 0.2,
+     "t1": 1.6,
+     "text": "Jashtëqitja duhet të dalë",
+     "y": 1380
+    },
+    {
+     "t0": 1.6,
+     "t1": 3.97,
+     "text": "*e* *verdhë* *e* *qartë*, si ujë",
+     "y": 1380
+    },
+    {
+     "t0": 3.97,
+     "t1": 5.72,
+     "text": "vetëm kështu shihen ~polipet~",
+     "y": 1380
+    }
+   ]
+  },
+  {
+   "dur": 5.62,
+   "visual": {
+    "type": "bignum",
+    "num": "20",
+    "unit": "minuta",
+    "col": "teal",
+    "cy": 520,
+    "cards_y": 800,
+    "items": [
+     {
+      "text": "Me qetësues",
+      "sub": "shumica flenë",
+      "icon": "moon",
+      "col": "green",
+      "t": 2.5
+     },
+     {
+      "text": "Pa dhimbje",
+      "icon": "check",
+      "col": "green",
+      "t": 3.7
+     }
+    ]
+   },
+   "captions": [
+    {
+     "t0": 0.2,
+     "t1": 2.48,
+     "text": "Ekzaminimi zgjat rreth *20* *minuta*",
+     "y": 1380
+    },
+    {
+     "t0": 2.48,
+     "t1": 3.6,
+     "text": "Me +qetësues+",
+     "y": 1380
+    },
+    {
+     "t0": 3.6,
+     "t1": 5.62,
+     "text": "shumica flenë, pa dhimbje",
+     "y": 1380
+    }
+   ]
+  },
+  {
+   "dur": 5.81,
+   "visual": {
+    "type": "cards",
+    "title": "Para dhe pas",
+    "title_col": "orange",
+    "y": 520,
+    "h": 170,
+    "items": [
+     {
+      "text": "Ilaçe për hollimin e gjakut?",
+      "sub": "thuaji mjekut paraprakisht",
+      "icon": "pill",
+      "col": "orange",
+      "t": 0.4
+     },
+     {
+      "text": "Mos e drejto veturën",
+      "sub": "atë ditë, pas qetësuesit",
+      "icon": "car",
+      "cross": true,
+      "col": "red",
+      "t": 3.0
+     }
+    ]
+   },
+   "captions": [
+    {
+     "t0": 0.2,
+     "t1": 1.6,
+     "text": "Thuaji ~mjekut~ nëse merr ilaçe",
+     "y": 1380
+    },
+    {
+     "t0": 1.6,
+     "t1": 2.97,
+     "text": "për hollimin e !gjakut!",
+     "y": 1380
+    },
+    {
+     "t0": 2.97,
+     "t1": 4.12,
+     "text": "Pas qetësuesit",
+     "y": 1380
+    },
+    {
+     "t0": 4.12,
+     "t1": 5.81,
+     "text": "mos e drejto *veturën* atë ditë",
+     "y": 1380
+    }
+   ]
+  },
+  {
+   "dur": 5.88,
+   "visual": {
+    "type": "bignum",
+    "num": "50+",
+    "unit": "vjeç",
+    "col": "blue",
+    "cy": 520,
+    "cards_y": 820,
+    "items": [
+     {
+      "text": "Kancer i zorrës në familje?",
+      "sub": "kontroll më herët",
+      "icon": "family",
+      "col": "orange",
+      "t": 1.9
+     }
+    ]
+   },
+   "captions": [
+    {
+     "t0": 0.2,
+     "t1": 1.8,
+     "text": "Nga mosha *50* *vjeç*",
+     "y": 1380
+    },
+    {
+     "t0": 1.8,
+     "t1": 4.27,
+     "text": "ose më herët me !kancer! në familje",
+     "y": 1380
+    },
+    {
+     "t0": 4.27,
+     "t1": 5.88,
+     "text": "pyete ~mjekun~ për +kontroll+",
+     "y": 1380
+    }
+   ]
+  },
+  {
+   "dur": 5.38,
+   "visual": {
+    "type": "outro",
+    "send": true,
+    "l2": "Dërgoja dikujt",
+    "l1": "Ndiqe @digestive.explained",
+    "l2_t": 0.4,
+    "l1_t": 1.0,
+    "disc": "Informacion i përgjithshëm – nuk zëvendëson vizitën te mjeku."
+   },
+   "captions": [
+    {
+     "t0": 0.2,
+     "t1": 1.4,
+     "text": "Dikush në familjen tënde",
+     "y": 1380
+    },
+    {
+     "t0": 1.4,
+     "t1": 2.94,
+     "text": "ka frikë nga ~kolonoskopia~?",
+     "y": 1380
+    },
+    {
+     "t0": 2.94,
+     "t1": 5.38,
+     "text": "Dërgoja këtë video.",
+     "y": 1380
+    }
+   ]
+  }
+ ],
+ "voiceover": "../audio/02_kolonoskopia_vo.mp3"
+}
