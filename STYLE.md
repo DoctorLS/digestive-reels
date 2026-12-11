@@ -58,3 +58,9 @@ Skena e parë me sfond të kuq dhe "KUJDES!". Në fund: @digestive.explained + d
 - tools/make_reel.py tani i ngre ilustrimet nga sfondi automatikisht: hije e butë, shkëlqim i lehtë, hyrje e butë (zoom + ngritje), lëvizje e ngadaltë e kamerës dhe drita/bokeh që lëvizin në sfond. Vendos "flat": true në një skenë vetëm nëse kjo prish diçka.
 - Lloje të reja: "liver" (mëlçi me hije, pika yndyre të animuara, stage healthy|fat|inflamed|cirrhosis, labels) dhe "people" (ikona njerëzish, p.sh. 1 në 3). Hook-u pranon art "liver".
 - Ilustrimet duhet të jenë të mëdha (zënë 50–60% të gjerësisë), me etiketa dhe me diçka që lëviz në çdo skenë.
+
+## Ilaçet (dhjetor 2026)
+- Çdo video shpjegon edhe ilaçet që përdoren për këtë sëmundje: grupi i ilaçit dhe substanca aktive (emri gjenerik, p.sh. "pantoprazol", "omeprazol"), çfarë bën, sa zgjat zakonisht terapia, efektet anësore më të rëndësishme dhe çka duhet shmangur gjatë terapisë.
+- Vetëm sipas udhëzimeve aktuale (guidelines). Pa reklama për marka; një emër tregtar vetëm kur është i vetmi preparat i njohur (si te H. pylori).
+- Gjithmonë: "vetëm me rekomandim të mjekut" – mos merr ilaçe vetë, mos e ndërprit terapinë vetë.
+- Nëse nuk ka ilaç standard (p.sh. mëlçia e yndyrshme në fazë të hershme), thuaje ndershëm: trajtimi kryesor është ndryshimi i stilit të jetesës, dhe ilaçet jepen vetëm në raste të caktuara nga specialisti.
