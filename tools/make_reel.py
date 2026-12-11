@@ -673,6 +673,179 @@ def draw_send(img, t, cy=700):
     d.ellipse((W / 2 - r, cy - r, W / 2 + r, cy + r), fill=(20, 60, 75), outline=CYN, width=5)
     if q > 0.2: icon(img, "send", W / 2 - 5, cy + 5, 85 * q)
 
+# ---------- motion polish ----------
+_BOKEH = None
+def _bokeh():
+    global _BOKEH
+    if _BOKEH is None:
+        rnd = random.Random(11)
+        _BOKEH = [(rnd.uniform(0, W), rnd.uniform(0, H), rnd.uniform(6, 26), rnd.uniform(0.2, 0.7), rnd.uniform(0, 6.28), rnd.uniform(8, 22)) for _ in range(26)]
+    return _BOKEH
+
+def _ease_io(x):
+    x = max(0.0, min(1.0, x)); return x * x * (3 - 2 * x)
+
+def polish(img, base, t, dur, sc):
+    """Lift the illustration off the background: soft shadow, gentle glow, smooth entrance,
+    slow camera push and float, drifting bokeh behind. Captions/brand are drawn afterwards."""
+    import cv2
+    a_img = np.asarray(img); a_bg = np.asarray(base)
+    diff = cv2.absdiff(a_img, a_bg).max(axis=2)
+    alpha = cv2.GaussianBlur(np.clip(diff.astype(np.uint16) * 10, 0, 255).astype(np.uint8), (3, 3), 0)
+    # camera: entrance (scale 0.93 -> 1, rise 50px), then slow push and float
+    tg = sc.get("gtime", 0) + t
+    ent = 1.0 if sc.get("first") else _ease_io(t / 0.45)
+    s = (0.93 + 0.07 * ent) * (1.0 + 0.035 * _ease_io(t / max(dur, 0.1)))
+    dy = (1 - ent) * 50 + 7 * math.sin(tg * 1.1)
+    dx = 4 * math.sin(tg * 0.7)
+    cx, cy = W / 2, 820
+    M = np.float32([[s, 0, cx - s * cx + dx], [0, s, cy - s * cy + dy]])
+    fg = cv2.warpAffine(a_img, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+    al = cv2.warpAffine(alpha, M, (W, H), flags=cv2.INTER_LINEAR, borderValue=0)
+    # background: base + drifting bokeh + slow light sweep (quarter size)
+    q = (W // 4, H // 4)
+    lay = np.zeros((q[1], q[0], 3), np.uint8)
+    for (bx, by, r, b, ph, sp) in _bokeh():
+        yy = (by - tg * sp) % H
+        xx = bx + 20 * math.sin(tg * 0.3 + ph)
+        lv = int(255 * b * (0.6 + 0.4 * math.sin(tg * 0.8 + ph)) * 0.18)
+        cv2.circle(lay, (int(xx / 4), int(yy / 4)), max(1, int(r / 4)), (lv // 2, lv, lv), -1, cv2.LINE_AA)
+    sweep_x = int(((tg * 60) % (W + 600) - 300) / 4)
+    cv2.circle(lay, (sweep_x, int(500 / 4)), 70, (10, 16, 26), -1, cv2.LINE_AA)
+    lay = cv2.GaussianBlur(lay, (0, 0), 6)
+    bg = cv2.add(a_bg, cv2.resize(lay, (W, H), interpolation=cv2.INTER_LINEAR))
+    # soft shadow + faint glow from the illustration's own shape
+    solid = cv2.warpAffine(np.where(diff > 55, 255, 0).astype(np.uint8), M, (W, H), flags=cv2.INTER_LINEAR, borderValue=0)
+    small = cv2.resize(solid, q, interpolation=cv2.INTER_AREA)
+    sh = cv2.GaussianBlur(small, (0, 0), 7)
+    sh = cv2.resize(sh, (W, H), interpolation=cv2.INTER_LINEAR)
+    sh = np.roll(sh, 22, axis=0)
+    bg = cv2.subtract(bg, cv2.merge([(sh * 0.55).astype(np.uint8)] * 3))
+    gl = cv2.resize(cv2.GaussianBlur(small, (0, 0), 14), (W, H), interpolation=cv2.INTER_LINEAR)
+    bg = cv2.add(bg, cv2.merge([(gl * 0.05).astype(np.uint8), (gl * 0.09).astype(np.uint8), (gl * 0.10).astype(np.uint8)]))
+    a3 = cv2.merge([al] * 3)
+    out = cv2.add(cv2.multiply(fg, a3, scale=1 / 255.0), cv2.multiply(bg, cv2.bitwise_not(a3), scale=1 / 255.0))
+    return Image.fromarray(out)
+
+# ---------- liver ----------
+_LIVER_CACHE = {}
+def _catmull(pts, n=12):
+    out = []
+    P = pts + pts[:3]
+    for i in range(len(pts)):
+        p0, p1, p2, p3 = P[i], P[i + 1], P[i + 2], P[i + 3]
+        for k in range(n):
+            u = k / n
+            out.append(tuple(0.5 * ((2 * p1[j]) + (-p0[j] + p2[j]) * u + (2 * p0[j] - 5 * p1[j] + 4 * p2[j] - p3[j]) * u * u + (-p0[j] + 3 * p1[j] - 3 * p2[j] + p3[j]) * u ** 3) for j in range(2)))
+    return out
+
+LIVER_CTRL = [(-330, -60), (-250, -175), (-60, -205), (140, -190), (330, -150), (400, -110), (300, -40), (130, 40), (-40, 120), (-190, 170), (-300, 120), (-345, 30)]
+
+def _liver_base(s, tint):
+    key = (round(s, 3), tint)
+    if key in _LIVER_CACHE: return _LIVER_CACHE[key]
+    pts = [(W / 2 + x * s, 0 + y * s) for x, y in _catmull(LIVER_CTRL)]
+    hgt = int(420 * s) + 40
+    off = hgt // 2
+    mask = Image.new("L", (W, hgt), 0)
+    ImageDraw.Draw(mask).polygon([(x, y + off) for x, y in pts], fill=255)
+    yy, xx = np.mgrid[0:hgt, 0:W]
+    lx, ly = W / 2 - 120 * s, off - 110 * s
+    dist = np.sqrt(((xx - lx) / (420 * s)) ** 2 + ((yy - ly) / (260 * s)) ** 2)
+    hi = np.array({"healthy": (196, 92, 92), "fat": (214, 150, 104), "inflamed": (210, 92, 78), "cirrhosis": (150, 96, 70)}[tint], float)
+    lo = hi * 0.5
+    k = np.clip(dist, 0, 1)[..., None]
+    col = hi * (1 - k) + lo * k
+    rgb = Image.fromarray(col.clip(0, 255).astype(np.uint8))
+    m = mask.filter(ImageFilter.GaussianBlur(1.2))
+    _LIVER_CACHE[key] = (rgb, m, off, pts)
+    return _LIVER_CACHE[key]
+
+def draw_liver(img, t, v, dur=1.0):
+    """Stylised shaded liver. v: cy, scale, fat (0..1 or [a,b] over the scene), stage healthy|fat|inflamed|cirrhosis,
+    gallbladder (bool), labels [[text, x, y, colour]], glow"""
+    s = v.get("scale", 1.15); cy = v.get("cy", 760)
+    fat = v.get("fat", 0.0)
+    if isinstance(fat, list): fat = fat[0] + (fat[1] - fat[0]) * ease(t / max(dur * 0.8, 0.1))
+    stage = v.get("stage", "fat" if fat > 0.3 else "healthy")
+    rgb, m, off, pts = _liver_base(s, stage)
+    top = int(cy - off)
+    if v.get("glow"):
+        img.paste(glow_circle(img, W / 2 - 40 * s, cy, int(260 * s), RED if stage in ("inflamed", "cirrhosis") else (255, 170, 60), 0.35 + 0.15 * math.sin(t * 4)))
+    if v.get("gallbladder", True):
+        d = ImageDraw.Draw(img)
+        gx, gy = W / 2 - 40 * s, cy + 70 * s
+        d.ellipse((gx - 45 * s, gy - 20 * s, gx + 45 * s, gy + 75 * s), fill=(70, 150, 90))
+        d.ellipse((gx - 25 * s, gy - 5 * s, gx + 5 * s, gy + 25 * s), fill=(120, 200, 140))
+    img.paste(rgb, (0, top), m)
+    d = ImageDraw.Draw(img)
+    # lobe line + vessels
+    d.line([(W / 2 + 120 * s, cy - 190 * s), (W / 2 + 60 * s, cy + 10 * s)], fill=(120, 50, 50), width=max(2, int(5 * s)))
+    d.line([(W / 2 + 10 * s, cy + 100 * s), (W / 2 + 10 * s, cy + 200 * s)], fill=(90, 120, 200), width=max(3, int(16 * s)))
+    # highlight
+    hl = Image.new("L", img.size, 0)
+    ImageDraw.Draw(hl).ellipse((W / 2 - 260 * s, cy - 170 * s, W / 2 - 20 * s, cy - 110 * s), fill=70)
+    hl = hl.filter(ImageFilter.GaussianBlur(18 * s))
+    img.paste(Image.new("RGB", img.size, (255, 235, 225)), (0, 0), hl)
+    d = ImageDraw.Draw(img)
+    # fat droplets
+    if fat > 0:
+        rnd = random.Random(5)
+        n = int(70 * fat)
+        poly = [(x, y + cy) for x, y in pts]
+        from matplotlib.path import Path as _P  # point-in-polygon
+        path = _P(poly)
+        placed = 0; tries = 0
+        while placed < n and tries < 2000:
+            tries += 1
+            x = W / 2 + rnd.uniform(-330, 380) * s; y = cy + rnd.uniform(-190, 160) * s
+            r = rnd.uniform(9, 24) * s
+            if not path.contains_point((x, y)): continue
+            pop = back((t * 2.2 - placed * 0.03)) if v.get("animate_fat", True) else 1
+            if pop <= 0: placed += 1; continue
+            rr = r * min(pop, 1.15)
+            d.ellipse((x - rr, y - rr, x + rr, y + rr), fill=(250, 214, 110), outline=(200, 150, 60), width=max(1, int(2 * s)))
+            d.ellipse((x - rr * 0.45, y - rr * 0.6, x - rr * 0.05, y - rr * 0.2), fill=(255, 244, 200))
+            placed += 1
+    if stage == "inflamed":
+        for k in range(6):
+            a = k * 1.1 + t * 0.5
+            x = W / 2 + math.cos(a) * 200 * s - 40 * s; y = cy + math.sin(a) * 90 * s - 40 * s
+            img.paste(glow_circle(img, x, y, int(40 * s), RED, 0.5 + 0.3 * math.sin(t * 5 + k)))
+        d = ImageDraw.Draw(img)
+    if stage == "cirrhosis":
+        rnd = random.Random(9)
+        for _ in range(22):
+            x = W / 2 + rnd.uniform(-300, 340) * s; y = cy + rnd.uniform(-170, 120) * s
+            r = rnd.uniform(18, 34) * s
+            d.ellipse((x - r, y - r, x + r, y + r), outline=(90, 60, 45), width=max(2, int(4 * s)))
+    for lab in v.get("labels", []):
+        txt, lx, ly = lab[0], lab[1], lab[2]
+        col = colr(lab[3] if len(lab) > 3 else None, CYN)
+        f = font(F_BLACK, 46)
+        tw = d.textlength(txt, font=f)
+        d.rounded_rectangle((lx - tw / 2 - 18, ly - 34, lx + tw / 2 + 18, ly + 34), 18, fill=PANEL, outline=col, width=3)
+        d.text((lx, ly), txt, font=f, fill=col, anchor="mm")
+    return img
+
+# ---------- people (1 in 3) ----------
+def draw_people(img, t, v):
+    d = ImageDraw.Draw(img)
+    n = v.get("n", 9); hit = set(v.get("hit", [1, 4, 7])); cols = v.get("cols", 3)
+    cy0 = v.get("cy", 420); sp = 230
+    for i in range(n):
+        r, c = divmod(i, cols)
+        x = W / 2 + (c - (cols - 1) / 2) * sp; y = cy0 + r * 250
+        p = back(t * 2.5 - i * 0.12)
+        if p <= 0: continue
+        on = i in hit and t > 0.9
+        col = colr(v.get("col"), YEL) if on else (90, 110, 150)
+        k = min(p, 1.1)
+        d.ellipse((x - 38 * k, y - 100 * k, x + 38 * k, y - 24 * k), fill=col)
+        d.rounded_rectangle((x - 70 * k, y - 10 * k, x + 70 * k, y + 110 * k), int(50 * k), fill=col)
+    if v.get("num"):
+        d.text((W / 2, cy0 + ((n - 1) // cols + 1) * 250 + 20), v["num"], font=font(F_BLACK, 110), fill=colr(v.get("col"), YEL), anchor="mm")
+
 # ---------- scenes ----------
 def render_scene(sc, path):
     dur = sc["dur"]; n = int(round(dur * FPS))
@@ -689,7 +862,8 @@ def render_scene(sc, path):
 def frame(sc, t):
     bgs()
     v = sc["visual"]; dur = sc["dur"]
-    img = (BG_RED if v.get("bg") == "red" else BG_DARK).copy()
+    base = BG_RED if v.get("bg") == "red" else BG_DARK
+    img = base.copy()
     d = ImageDraw.Draw(img)
     kind = v["type"]
     if kind == "hook":
@@ -698,6 +872,8 @@ def frame(sc, t):
         art = v.get("art", "flame")
         if art == "colon":
             img = draw_colon(img, t, cy=600, s=0.88, polyps=[tuple(p) for p in v.get("polyps", [[0.45, "red"], [0.7, "red"]])], polyp_glow=0.9)
+        elif art == "liver":
+            img = draw_liver(img, t, {"cy": 640, "scale": 1.1, "fat": 0.8, "stage": "fat", "animate_fat": False, "glow": True})
         elif art == "torso":
             img = draw_torso(img, t, {"cy": 600, "scale": 0.82, "glow": {"y": 150, "r": 150, "strength": 0.9}, "bloat": True, "irritated": 0.6})
         else:
@@ -761,8 +937,14 @@ def frame(sc, t):
         draw_cups(img, t, v)
     elif kind == "torso":
         img = draw_torso(img, t, v)
+    elif kind == "liver":
+        img = draw_liver(img, t, v, dur)
+    elif kind == "people":
+        draw_people(img, t, v)
     elif kind == "gutbrain":
         img = draw_gutbrain(img, t, v)
+    if not v.get("flat"):
+        img = polish(img, base, t, dur, sc)
     brand(img)
     # captions
     for c in sc.get("captions", []):
@@ -821,6 +1003,7 @@ def main(spec_path, out):
     for i, sc in enumerate(spec["scenes"]):
         fp = os.path.join(wd, f"s{i:02d}.mp4"); files.append(fp)
         if i == 0: sc["first"] = True
+        sc["gtime"] = sum(x["dur"] for x in spec["scenes"][:i])
         if only is not None and str(i) not in only.split(","): continue
         print("scene", i, flush=True); render_scene(sc, fp)
     lst = os.path.join(wd, "list.txt")

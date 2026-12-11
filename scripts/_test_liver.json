@@ -1,0 +1,6 @@
+{"scenes":[
+{"dur":4,"visual":{"type":"hook","bg":"red","art":"liver","big":"1 NË 3"},"captions":[{"t0":0,"t1":4,"text":"Mëlçia jote mund të jetë *e* *mbushur* *me* *yndyrë*"}]},
+{"dur":5,"visual":{"type":"liver","fat":[0,1],"labels":[["yndyrë",820,560,"orange"]]},"captions":[{"t0":0,"t1":5,"text":"Quhet ~mëlçia~ ~e~ ~yndyrshme~"}]},
+{"dur":5,"visual":{"type":"people","num":"1 në 3"},"captions":[{"t0":0,"t1":5,"text":"Afërsisht *një* *në* *tre* të rritur"}]},
+{"dur":5,"visual":{"type":"liver","stage":"cirrhosis","fat":0.3,"glow":true,"labels":[["ciroza",820,560,"red"]]},"captions":[{"t0":0,"t1":5,"text":"dhe në fund !ciroza!"}]}
+]}
