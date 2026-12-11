@@ -49,12 +49,3 @@ Skena e parë me sfond të kuq dhe "KUJDES!". Në fund: @digestive.explained + d
 
 ## Gjuha
 - Përdor fjalë që kuptohen në Kosovë: "djegie stomaku" / "thartirë", jo "urth".
-
-## Hook-u (dhjetor 2026)
-- "KUJDES!" vetëm për tema vërtet të rrezikshme (kancer, gjakderdhje, urgjenca).
-- Për temat tjera fjala e madhe në ekran ndryshon sipas temës: një numër ("1 NË 3"), ose një pyetje që zgjon kureshtje ("ANALIZAT NORMALE?", "PA SIMPTOMA?").
-
-## Animacionet (dhjetor 2026)
-- tools/make_reel.py tani i ngre ilustrimet nga sfondi automatikisht: hije e butë, shkëlqim i lehtë, hyrje e butë (zoom + ngritje), lëvizje e ngadaltë e kamerës dhe drita/bokeh që lëvizin në sfond. Vendos "flat": true në një skenë vetëm nëse kjo prish diçka.
-- Lloje të reja: "liver" (mëlçi me hije, pika yndyre të animuara, stage healthy|fat|inflamed|cirrhosis, labels) dhe "people" (ikona njerëzish, p.sh. 1 në 3). Hook-u pranon art "liver".
-- Ilustrimet duhet të jenë të mëdha (zënë 50–60% të gjerësisë), me etiketa dhe me diçka që lëviz në çdo skenë.
