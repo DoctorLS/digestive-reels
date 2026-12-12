@@ -1,0 +1,761 @@
+{
+ "title": "Celiakia vs. intoleranca ndaj glutenit",
+ "scenes": [
+  {
+   "dur": 3.55,
+   "visual": {
+    "type": "hook",
+    "bg": "red",
+    "art": "bread",
+    "big": "1 NË 100",
+    "big_y": 1080
+   },
+   "captions": [
+    {
+     "t0": 0.0,
+     "t1": 1.17,
+     "text": "*Buka* mund ta !dëmtojë!",
+     "y": 1400
+    },
+    {
+     "t0": 1.17,
+     "t1": 2.1,
+     "text": "*zorrën* tënde…",
+     "y": 1400
+    },
+    {
+     "t0": 2.1,
+     "t1": 3.55,
+     "text": "dhe ti mund të mos e dish",
+     "y": 1400
+    }
+   ]
+  },
+  {
+   "dur": 6.716,
+   "visual": {
+    "type": "villi",
+    "top": 380,
+    "height": 640,
+    "gluten": true,
+    "immune": true,
+    "atrophy": [
+     0.0,
+     0.25
+    ],
+    "a_t0": 3.53,
+    "label": "zorra e hollë",
+    "labels": [
+     [
+      "Celiakia",
+      540,
+      300,
+      "teal",
+      0.1
+     ],
+     [
+      "gruri · elbi · thekra",
+      540,
+      1100,
+      "orange",
+      1.78
+     ],
+     [
+      "imuniteti sulmon",
+      540,
+      1200,
+      "red",
+      3.53
+     ]
+    ]
+   },
+   "captions": [
+    {
+     "t0": 0.2,
+     "t1": 1.36,
+     "text": "Quhet ~celiaki~",
+     "y": 1440
+    },
+    {
+     "t0": 1.36,
+     "t1": 3.53,
+     "text": "~Gluteni~ nga *gruri*, *elbi* dhe *thekra*",
+     "y": 1440
+    },
+    {
+     "t0": 3.53,
+     "t1": 4.85,
+     "text": "e !sulmon! zorrën e hollë",
+     "y": 1440
+    },
+    {
+     "t0": 4.85,
+     "t1": 6.72,
+     "text": "E ka rreth *një* *në* *njëqind* njerëz",
+     "y": 1440
+    }
+   ]
+  },
+  {
+   "dur": 3.882,
+   "visual": {
+    "type": "villi",
+    "top": 380,
+    "height": 640,
+    "immune": true,
+    "nutrients": true,
+    "atrophy": [
+     0.2,
+     0.92
+    ],
+    "a_t0": 0.55,
+    "a_dur": 1.8,
+    "label": "zorra e hollë",
+    "labels": [
+     [
+      "vilet",
+      540,
+      300,
+      "teal",
+      0.1
+     ],
+     [
+      "pa hekur",
+      330,
+      1100,
+      "red",
+      2.9
+     ],
+     [
+      "pa vitamina",
+      760,
+      1100,
+      "red",
+      3.32
+     ]
+    ]
+   },
+   "captions": [
+    {
+     "t0": 0.2,
+     "t1": 1.7,
+     "text": "~Vilet~ e zorrës !rrafshohen!",
+     "y": 1440
+    },
+    {
+     "t0": 1.7,
+     "t1": 2.76,
+     "text": "dhe trupi nuk thith",
+     "y": 1440
+    },
+    {
+     "t0": 2.76,
+     "t1": 3.88,
+     "text": "më *hekur* e *vitamina*",
+     "y": 1440
+    }
+   ]
+  },
+  {
+   "dur": 5.334,
+   "visual": {
+    "type": "torso",
+    "cy": 680,
+    "scale": 0.9,
+    "bloat": true,
+    "irritated": 0.4,
+    "labels": [
+     {
+      "text": "diarre",
+      "x": 190,
+      "y": 760,
+      "pt": [
+       -110,
+       190
+      ],
+      "t": 0.75,
+      "col": "orange"
+     },
+     {
+      "text": "fryrje",
+      "x": 890,
+      "y": 720,
+      "pt": [
+       150,
+       110
+      ],
+      "t": 1.37,
+      "col": "orange"
+     },
+     {
+      "text": "humbje peshe",
+      "x": 240,
+      "y": 980,
+      "pt": [
+       -70,
+       270
+      ],
+      "t": 1.89,
+      "col": "orange"
+     },
+     {
+      "text": "lodhje",
+      "x": 880,
+      "y": 960,
+      "pt": [
+       100,
+       280
+      ],
+      "t": 2.76,
+      "col": "orange"
+     },
+     {
+      "text": "anemi",
+      "x": 870,
+      "y": 360,
+      "pt": [
+       80,
+       -380
+      ],
+      "t": 4.05,
+      "col": "red"
+     }
+    ]
+   },
+   "captions": [
+    {
+     "t0": 0.2,
+     "t1": 0.75,
+     "text": "Shenjat:",
+     "y": 1440
+    },
+    {
+     "t0": 0.75,
+     "t1": 1.89,
+     "text": "*diarre*, *fryrje*",
+     "y": 1440
+    },
+    {
+     "t0": 1.89,
+     "t1": 3.35,
+     "text": "*humbje* *peshe*, *lodhje*",
+     "y": 1440
+    },
+    {
+     "t0": 3.35,
+     "t1": 4.57,
+     "text": "Shumë kanë vetëm !anemi!",
+     "y": 1440
+    },
+    {
+     "t0": 4.57,
+     "t1": 5.33,
+     "text": "ose *asgjë*",
+     "y": 1440
+    }
+   ]
+  },
+  {
+   "dur": 4.022,
+   "visual": {
+    "type": "artcards",
+    "title": "Pa trajtim",
+    "title_col": "red",
+    "title_y": 250,
+    "art": {
+     "type": "villi",
+     "top": 330,
+     "height": 470,
+     "atrophy": 0.9,
+     "immune": true
+    },
+    "y": 880,
+    "h": 130,
+    "gap": 22,
+    "fs": 50,
+    "items": [
+     {
+      "text": "Anemi",
+      "icon": "drop",
+      "col": "red",
+      "t": 0.92
+     },
+     {
+      "text": "Kocka të dobëta",
+      "sub": "osteoporozë",
+      "icon": "bone",
+      "col": "red",
+      "t": 1.45
+     },
+     {
+      "text": "Rrallë: limfomë e zorrës",
+      "icon": "warn",
+      "col": "red",
+      "t": 2.95
+     }
+    ]
+   },
+   "captions": [
+    {
+     "t0": 0.2,
+     "t1": 0.92,
+     "text": "!Pa! !trajtim!:",
+     "y": 1500
+    },
+    {
+     "t0": 0.92,
+     "t1": 1.45,
+     "text": "*anemi*",
+     "y": 1500
+    },
+    {
+     "t0": 1.45,
+     "t1": 2.39,
+     "text": "*kocka* *të* *dobëta*",
+     "y": 1500
+    },
+    {
+     "t0": 2.39,
+     "t1": 4.02,
+     "text": "dhe rrallë !limfomë! e zorrës",
+     "y": 1500
+    }
+   ]
+  },
+  {
+   "dur": 6.123,
+   "visual": {
+    "type": "artcards",
+    "title": "Si zbulohet?",
+    "title_col": "blue",
+    "title_y": 260,
+    "art": {
+     "type": "bigicons",
+     "cy": 540,
+     "size": 270,
+     "gap": 190,
+     "items": [
+      {
+       "icon": "blood",
+       "label": "Analizë gjaku",
+       "sub": "antitrupat tTG-IgA",
+       "col": "blue",
+       "t": 0.76
+      },
+      {
+       "icon": "scope",
+       "label": "Biopsi",
+       "sub": "gjatë gastroskopisë",
+       "col": "blue",
+       "t": 3.16
+      }
+     ]
+    },
+    "y": 960,
+    "h": 150,
+    "fs": 46,
+    "items": [
+     {
+      "text": "Mos e hiq glutenin para testit!",
+      "icon": "wheat",
+      "col": "red",
+      "t": 4.38
+     }
+    ]
+   },
+   "captions": [
+    {
+     "t0": 0.2,
+     "t1": 1.58,
+     "text": "Zbulohet me ^analizë^ ^gjaku^",
+     "y": 1500
+    },
+    {
+     "t0": 1.58,
+     "t1": 2.46,
+     "text": "për ^antitrupa^",
+     "y": 1500
+    },
+    {
+     "t0": 2.46,
+     "t1": 3.16,
+     "text": "dhe me ^biopsi^",
+     "y": 1500
+    },
+    {
+     "t0": 3.16,
+     "t1": 4.38,
+     "text": "gjatë ^gastroskopisë^",
+     "y": 1500
+    },
+    {
+     "t0": 4.38,
+     "t1": 6.12,
+     "text": "!Mos! !e! !hiq! glutenin para testit",
+     "y": 1500
+    }
+   ]
+  },
+  {
+   "dur": 4.469,
+   "visual": {
+    "type": "versus",
+    "top": 280,
+    "vs": true,
+    "sides": [
+     {
+      "title": "Celiakia",
+      "col": "red",
+      "atrophy": 0.85,
+      "t": 0.1,
+      "lines": [
+       {
+        "text": "antitrupa pozitivë",
+        "icon": "warn",
+        "col": "red",
+        "t": 0.5
+       },
+       {
+        "text": "zorra dëmtohet",
+        "icon": "warn",
+        "col": "red",
+        "t": 0.9
+       }
+      ]
+     },
+     {
+      "title": "Intoleranca",
+      "col": "orange",
+      "atrophy": 0.0,
+      "t": 0.2,
+      "lines": [
+       {
+        "text": "ke shqetësime",
+        "icon": "warn",
+        "col": "orange",
+        "t": 2.25
+       },
+       {
+        "text": "testet normale",
+        "icon": "check",
+        "col": "green",
+        "t": 3.34
+       }
+      ]
+     }
+    ]
+   },
+   "captions": [
+    {
+     "t0": 0.2,
+     "t1": 1.53,
+     "text": "~Intoleranca~ ~ndaj~ ~glutenit~",
+     "y": 1440
+    },
+    {
+     "t0": 1.53,
+     "t1": 2.25,
+     "text": "është *ndryshe*:",
+     "y": 1440
+    },
+    {
+     "t0": 2.25,
+     "t1": 3.16,
+     "text": "ke *shqetësime*,",
+     "y": 1440
+    },
+    {
+     "t0": 3.16,
+     "t1": 4.47,
+     "text": "por testet dalin +normale+",
+     "y": 1440
+    }
+   ]
+  },
+  {
+   "dur": 5.21,
+   "visual": {
+    "type": "artcards",
+    "art": {
+     "type": "villi",
+     "top": 300,
+     "height": 520,
+     "atrophy": [
+      0.9,
+      0.05
+     ],
+     "a_t0": 1.25,
+     "a_dur": 3.0,
+     "regrow": true,
+     "labels": [
+      [
+       "vilet rriten përsëri",
+       540,
+       380,
+       "green",
+       1.71
+      ]
+     ]
+    },
+    "y": 900,
+    "h": 140,
+    "gap": 24,
+    "fs": 48,
+    "items": [
+     {
+      "text": "Dietë pa gluten",
+      "sub": "gjithë jetën",
+      "icon": "wheat",
+      "cross": true,
+      "col": "green",
+      "t": 1.25
+     },
+     {
+      "text": "Asnjë ilaç s'e zëvendëson dietën",
+      "icon": "pill",
+      "col": "orange",
+      "t": 3.21
+     }
+    ]
+   },
+   "captions": [
+    {
+     "t0": 0.2,
+     "t1": 1.25,
+     "text": "~Celiakia~ trajtohet",
+     "y": 1500
+    },
+    {
+     "t0": 1.25,
+     "t1": 2.47,
+     "text": "me +dietë+ +pa+ +gluten+",
+     "y": 1500
+    },
+    {
+     "t0": 2.47,
+     "t1": 3.21,
+     "text": "+gjithë+ +jetën+",
+     "y": 1500
+    },
+    {
+     "t0": 3.21,
+     "t1": 5.21,
+     "text": "Asnjë *ilaç* nuk e zëvendëson dietën",
+     "y": 1500
+    }
+   ]
+  },
+  {
+   "dur": 10.393,
+   "visual": {
+    "type": "pills",
+    "title": "Ilaçet për mungesat",
+    "top": 280,
+    "rowh": 205,
+    "name_fs": 60,
+    "items": [
+     {
+      "kind": "tablet",
+      "name": "hekur",
+      "sub": "kapsllëk, jashtëqitje e zezë",
+      "sub2": "mos e merr me çaj a kafe",
+      "col": "green",
+      "pill_col": [
+       200,
+       90,
+       80
+      ],
+      "t": 1.74,
+      "sub2_t": 6.08
+     },
+     {
+      "kind": "capsule",
+      "name": "vitaminë D",
+      "sub": "sipas nivelit në gjak",
+      "col": "green",
+      "pill_col": [
+       255,
+       200,
+       70
+      ],
+      "t": 2.24
+     },
+     {
+      "kind": "tablet",
+      "name": "kalcium",
+      "sub": "për kockat",
+      "col": "green",
+      "pill_col": [
+       235,
+       238,
+       245
+      ],
+      "t": 3.18
+     }
+    ],
+    "chips": [
+     {
+      "text": "disa muaj · kontroll me analiza",
+      "col": "teal",
+      "t": 3.72
+     },
+     {
+      "text": "vetëm me rekomandim të mjekut",
+      "col": "green",
+      "t": 7.13
+     }
+    ]
+   },
+   "captions": [
+    {
+     "t0": 0.2,
+     "t1": 1.74,
+     "text": "Mungesat i plotëson mjeku:",
+     "y": 1440
+    },
+    {
+     "t0": 1.74,
+     "t1": 2.24,
+     "text": "+hekur+",
+     "y": 1440
+    },
+    {
+     "t0": 2.24,
+     "t1": 3.05,
+     "text": "+vitaminë+ +D+",
+     "y": 1440
+    },
+    {
+     "t0": 3.05,
+     "t1": 3.72,
+     "text": "dhe +kalcium+",
+     "y": 1440
+    },
+    {
+     "t0": 3.72,
+     "t1": 4.53,
+     "text": "për *disa* *muaj*",
+     "y": 1440
+    },
+    {
+     "t0": 4.53,
+     "t1": 6.08,
+     "text": "~Hekuri~ shpesh jep !kapsllëk!",
+     "y": 1440
+    },
+    {
+     "t0": 6.08,
+     "t1": 7.13,
+     "text": "mos e merr me !çaj!",
+     "y": 1440
+    },
+    {
+     "t0": 7.13,
+     "t1": 8.61,
+     "text": "Vetëm me rekomandim të mjekut",
+     "y": 1440
+    },
+    {
+     "t0": 8.61,
+     "t1": 10.39,
+     "text": "mos !fillo! e mos !ndërprit! vetë",
+     "y": 1440
+    }
+   ]
+  },
+  {
+   "dur": 4.096,
+   "visual": {
+    "type": "artcards",
+    "title": "Gluten i fshehur",
+    "title_col": "orange",
+    "title_y": 250,
+    "art": {
+     "type": "bread",
+     "cy": 545,
+     "scale": 0.72
+    },
+    "y": 880,
+    "h": 125,
+    "gap": 20,
+    "fs": 48,
+    "items": [
+     {
+      "text": "Salca të gatshme",
+      "icon": "bottle",
+      "cross": true,
+      "col": "red",
+      "t": 1.88
+     },
+     {
+      "text": "Supa të gatshme",
+      "icon": "soup",
+      "cross": true,
+      "col": "red",
+      "t": 2.38
+     },
+     {
+      "text": "Kontroll pas 1 viti",
+      "sub": "antitrupat tTG-IgA",
+      "icon": "clock",
+      "col": "green",
+      "t": 2.8
+     }
+    ]
+   },
+   "captions": [
+    {
+     "t0": 0.2,
+     "t1": 1.65,
+     "text": "Kujdes nga ~gluteni~ !i! !fshehur!",
+     "y": 1500
+    },
+    {
+     "t0": 1.65,
+     "t1": 2.8,
+     "text": "në *salca* e *supa*",
+     "y": 1500
+    },
+    {
+     "t0": 2.8,
+     "t1": 4.1,
+     "text": "+Kontrollohu+ pas *një* *viti*",
+     "y": 1500
+    }
+   ]
+  },
+  {
+   "dur": 5.705,
+   "visual": {
+    "type": "outro",
+    "send": true,
+    "l2": "Dërgoja dikujt",
+    "l1": "Ndiqe @digestive.explained",
+    "l2_t": 0.4,
+    "l1_t": 1.0,
+    "disc": "Informacion i përgjithshëm – nuk zëvendëson vizitën te mjeku."
+   },
+   "captions": [
+    {
+     "t0": 0.2,
+     "t1": 1.39,
+     "text": "Dikush në familjen tënde",
+     "y": 1380
+    },
+    {
+     "t0": 1.39,
+     "t1": 3.21,
+     "text": "ka *fryrje* ose *anemi* pa shkak?",
+     "y": 1380
+    },
+    {
+     "t0": 3.21,
+     "t1": 5.71,
+     "text": "Dërgoja këtë video.",
+     "y": 1380
+    }
+   ]
+  }
+ ],
+ "voiceover": "../audio/05_celiakia_vo.mp3"
+}

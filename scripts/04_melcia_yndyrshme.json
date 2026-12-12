@@ -1,0 +1,639 @@
+{
+ "title": "Mëlçia e yndyrshme",
+ "scenes": [
+  {
+   "dur": 4.611,
+   "visual": {
+    "type": "hook",
+    "bg": "red",
+    "art": "liver",
+    "big": "1 NË 3",
+    "big_y": 1080
+   },
+   "captions": [
+    {
+     "t0": 0.0,
+     "t1": 1.47,
+     "text": "Mëlçia jote mund të jetë",
+     "y": 1400
+    },
+    {
+     "t0": 1.47,
+     "t1": 2.74,
+     "text": "e *mbushur* *me* *yndyrë*…",
+     "y": 1400
+    },
+    {
+     "t0": 2.74,
+     "t1": 4.61,
+     "text": "dhe ti nuk ndien !asgjë!",
+     "y": 1400
+    }
+   ]
+  },
+  {
+   "dur": 4.22,
+   "visual": {
+    "type": "people",
+    "title": "Mëlçia e yndyrshme",
+    "title_col": "teal",
+    "num": "1 në 3",
+    "cy": 470
+   },
+   "captions": [
+    {
+     "t0": 0.2,
+     "t1": 1.9,
+     "text": "Quhet ~mëlçia~ ~e~ ~yndyrshme~",
+     "y": 1440
+    },
+    {
+     "t0": 1.9,
+     "t1": 4.22,
+     "text": "e ka afërsisht *një* *në* *tre* të rritur",
+     "y": 1440
+    }
+   ]
+  },
+  {
+   "dur": 4.346,
+   "visual": {
+    "type": "artcards",
+    "title": "Shkaqet",
+    "title_col": "orange",
+    "title_y": 250,
+    "art": {
+     "type": "liver",
+     "cy": 540,
+     "scale": 0.8,
+     "fat": [
+      0.2,
+      0.9
+     ],
+     "gallbladder": true
+    },
+    "y": 860,
+    "h": 112,
+    "gap": 18,
+    "fs": 48,
+    "items": [
+     {
+      "text": "Pesha e tepërt",
+      "icon": "scale",
+      "col": "orange",
+      "t": 0.83
+     },
+     {
+      "text": "Diabeti",
+      "icon": "sugar",
+      "col": "orange",
+      "t": 1.75
+     },
+     {
+      "text": "Kolesteroli i lartë",
+      "icon": "blood",
+      "col": "orange",
+      "t": 2.42
+     },
+     {
+      "text": "Alkooli",
+      "icon": "glass",
+      "col": "red",
+      "t": 3.68
+     }
+    ]
+   },
+   "captions": [
+    {
+     "t0": 0.2,
+     "t1": 0.83,
+     "text": "Shkaqet:",
+     "y": 1500
+    },
+    {
+     "t0": 0.83,
+     "t1": 1.75,
+     "text": "*pesha* *e* *tepërt*",
+     "y": 1500
+    },
+    {
+     "t0": 1.75,
+     "t1": 2.42,
+     "text": "*diabeti*",
+     "y": 1500
+    },
+    {
+     "t0": 2.42,
+     "t1": 3.57,
+     "text": "*kolesteroli* i lartë",
+     "y": 1500
+    },
+    {
+     "t0": 3.57,
+     "t1": 4.35,
+     "text": "dhe !alkooli!",
+     "y": 1500
+    }
+   ]
+  },
+  {
+   "dur": 5.105,
+   "visual": {
+    "type": "liver",
+    "cy": 760,
+    "scale": 1.15,
+    "fat": 0.7,
+    "glow": true,
+    "animate_fat": false,
+    "stages": [
+     [
+      0,
+      "fat"
+     ],
+     [
+      1.21,
+      "inflamed"
+     ],
+     [
+      4.48,
+      "cirrhosis"
+     ]
+    ],
+    "labels": [
+     [
+      "inflamacion",
+      760,
+      440,
+      "orange",
+      1.21
+     ],
+     [
+      "fibrozë",
+      300,
+      1080,
+      "red",
+      3.26
+     ],
+     [
+      "cirozë",
+      780,
+      1080,
+      "red",
+      4.48
+     ]
+    ]
+   },
+   "captions": [
+    {
+     "t0": 0.2,
+     "t1": 2.16,
+     "text": "Me vite, yndyra e !ndez! mëlçinë",
+     "y": 1440
+    },
+    {
+     "t0": 2.16,
+     "t1": 3.88,
+     "text": "dhe krijon plagë: !fibrozë!",
+     "y": 1440
+    },
+    {
+     "t0": 3.88,
+     "t1": 5.11,
+     "text": "e në fund !cirozë!",
+     "y": 1440
+    }
+   ]
+  },
+  {
+   "dur": 5.173,
+   "visual": {
+    "type": "torso",
+    "cy": 680,
+    "scale": 0.9,
+    "tag": "shumica: asgjë",
+    "glow": {
+     "t": 3.58,
+     "x": -120,
+     "y": 40,
+     "r": 120,
+     "strength": 0.8
+    },
+    "labels": [
+     {
+      "text": "lodhje",
+      "x": 870,
+      "y": 360,
+      "pt": [
+       80,
+       -380
+      ],
+      "t": 2.73,
+      "col": "orange"
+     },
+     {
+      "text": "rëndesë djathtas",
+      "x": 290,
+      "y": 1170,
+      "pt": [
+       -120,
+       40
+      ],
+      "t": 3.58,
+      "col": "red"
+     }
+    ]
+   },
+   "captions": [
+    {
+     "t0": 0.2,
+     "t1": 1.86,
+     "text": "Shumica nuk ndiejnë *asgjë*",
+     "y": 1440
+    },
+    {
+     "t0": 1.86,
+     "t1": 3.36,
+     "text": "Ndonjëherë vetëm *lodhje*",
+     "y": 1440
+    },
+    {
+     "t0": 3.36,
+     "t1": 5.17,
+     "text": "ose *rëndesë* djathtas nën brinjë",
+     "y": 1440
+    }
+   ]
+  },
+  {
+   "dur": 5.209,
+   "visual": {
+    "type": "artcards",
+    "art": {
+     "type": "liver",
+     "cy": 600,
+     "scale": 0.82,
+     "fat": 0.6,
+     "animate_fat": false,
+     "probe": true,
+     "probe_s": 0.75
+    },
+    "y": 900,
+    "h": 125,
+    "gap": 22,
+    "fs": 50,
+    "items": [
+     {
+      "text": "Ekografi",
+      "icon": "probe",
+      "col": "blue",
+      "t": 0.85
+     },
+     {
+      "text": "Analiza gjaku",
+      "sub": "enzimat e mëlçisë",
+      "icon": "blood",
+      "col": "blue",
+      "t": 1.72
+     },
+     {
+      "text": "Fibroskan",
+      "sub": "mat ngurtësinë",
+      "icon": "liver",
+      "col": "blue",
+      "t": 2.77
+     }
+    ]
+   },
+   "captions": [
+    {
+     "t0": 0.2,
+     "t1": 1.72,
+     "text": "Zbulohet me ^ekografi^",
+     "y": 1500
+    },
+    {
+     "t0": 1.72,
+     "t1": 2.77,
+     "text": "^analiza^ ^gjaku^ dhe",
+     "y": 1500
+    },
+    {
+     "t0": 2.77,
+     "t1": 3.53,
+     "text": "^fibroskan^",
+     "y": 1500
+    },
+    {
+     "t0": 3.53,
+     "t1": 5.21,
+     "text": "që mat *ngurtësinë* e mëlçisë",
+     "y": 1500
+    }
+   ]
+  },
+  {
+   "dur": 5.064,
+   "visual": {
+    "type": "bignum",
+    "num": "7–10%",
+    "unit": "e peshës",
+    "calendar": false,
+    "col": "green",
+    "cy": 470,
+    "cards_y": 760,
+    "h": 150,
+    "items": [
+     {
+      "text": "Humb peshë ngadalë",
+      "icon": "scale",
+      "col": "green",
+      "t": 1.23
+     },
+     {
+      "text": "Lëviz çdo ditë",
+      "icon": "walk",
+      "col": "green",
+      "t": 3.96
+     }
+    ]
+   },
+   "captions": [
+    {
+     "t0": 0.2,
+     "t1": 1.23,
+     "text": "Trajtimi kryesor:",
+     "y": 1440
+    },
+    {
+     "t0": 1.23,
+     "t1": 3.82,
+     "text": "humb +7–10%+ të peshës",
+     "y": 1440
+    },
+    {
+     "t0": 3.82,
+     "t1": 5.06,
+     "text": "dhe +lëviz+ +çdo+ +ditë+",
+     "y": 1440
+    }
+   ]
+  },
+  {
+   "dur": 7.661,
+   "visual": {
+    "type": "pills",
+    "title": "Ilaçet",
+    "top": 290,
+    "note": {
+     "text": "Faza e hershme: pa ilaç standard",
+     "col": "orange",
+     "t": 1.23
+    },
+    "items": [
+     {
+      "kind": "pen",
+      "name": "semaglutid",
+      "sub": "injeksion, 1× në javë",
+      "col": "green",
+      "t": 4.75
+     },
+     {
+      "kind": "tablet",
+      "name": "resmetirom",
+      "sub": "tabletë, 1× në ditë",
+      "col": "green",
+      "t": 5.87
+     }
+    ],
+    "chips": [
+     {
+      "text": "vetëm kur ka fibrozë",
+      "col": "red",
+      "t": 2.54
+     },
+     {
+      "text": "afatgjatë – muaj e vite",
+      "col": "teal",
+      "t": 6.67
+     }
+    ]
+   },
+   "captions": [
+    {
+     "t0": 0.2,
+     "t1": 1.23,
+     "text": "Për fazën e hershme",
+     "y": 1440
+    },
+    {
+     "t0": 1.23,
+     "t1": 2.54,
+     "text": "nuk ka *ilaç* *standard*",
+     "y": 1440
+    },
+    {
+     "t0": 2.54,
+     "t1": 3.48,
+     "text": "Kur ka !fibrozë!",
+     "y": 1440
+    },
+    {
+     "t0": 3.48,
+     "t1": 4.75,
+     "text": "specialisti mund të japë",
+     "y": 1440
+    },
+    {
+     "t0": 4.75,
+     "t1": 6.67,
+     "text": "+semaglutid+ ose +resmetirom+",
+     "y": 1440
+    },
+    {
+     "t0": 6.67,
+     "t1": 7.66,
+     "text": "për *kohë* *të* *gjatë*",
+     "y": 1440
+    }
+   ]
+  },
+  {
+   "dur": 6.312,
+   "visual": {
+    "type": "artcards",
+    "art": {
+     "type": "pills",
+     "top": 250,
+     "rowh": 230,
+     "items": [
+      {
+       "kind": "pen",
+       "name": "semaglutid",
+       "sub": "efekti anësor:",
+       "sub2": "të përziera",
+       "col": "green",
+       "t": 0.0,
+       "sub2_t": 1.5
+      }
+     ]
+    },
+    "y": 680,
+    "h": 140,
+    "gap": 26,
+    "fs": 48,
+    "items": [
+     {
+      "text": "Të përziera, sidomos në fillim",
+      "icon": "warn",
+      "col": "orange",
+      "t": 1.5
+     },
+     {
+      "text": "Vetëm me rekomandim të mjekut",
+      "icon": "doctor",
+      "col": "teal",
+      "t": 2.35
+     },
+     {
+      "text": "Mos fillo, mos ndërprit vetë",
+      "icon": "pill",
+      "cross": true,
+      "col": "red",
+      "t": 4.02
+     }
+    ]
+   },
+   "captions": [
+    {
+     "t0": 0.2,
+     "t1": 2.35,
+     "text": "~Semaglutidi~ shpesh jep !të! !përziera!",
+     "y": 1440
+    },
+    {
+     "t0": 2.35,
+     "t1": 4.02,
+     "text": "Vetëm me rekomandim të mjekut",
+     "y": 1440
+    },
+    {
+     "t0": 4.02,
+     "t1": 4.63,
+     "text": "mos !fillo!",
+     "y": 1440
+    },
+    {
+     "t0": 4.63,
+     "t1": 6.31,
+     "text": "e mos !ndërprit! ilaçe vetë",
+     "y": 1440
+    }
+   ]
+  },
+  {
+   "dur": 6.06,
+   "visual": {
+    "type": "artcards",
+    "art": {
+     "type": "liver",
+     "cy": 520,
+     "scale": 0.8,
+     "fat": 0.0,
+     "stage": "healthy"
+    },
+    "y": 840,
+    "h": 118,
+    "gap": 16,
+    "fs": 48,
+    "items": [
+     {
+      "text": "Pa alkool",
+      "icon": "glass",
+      "cross": true,
+      "col": "red",
+      "t": 0.2
+     },
+     {
+      "text": "Pa pije me sheqer",
+      "icon": "fizz",
+      "cross": true,
+      "col": "red",
+      "t": 1.17
+     },
+     {
+      "text": "Pa çajra “detoks”",
+      "icon": "tea",
+      "cross": true,
+      "col": "red",
+      "t": 2.26
+     },
+     {
+      "text": "Kontroll çdo vit",
+      "icon": "clock",
+      "col": "green",
+      "t": 4.42
+     }
+    ]
+   },
+   "captions": [
+    {
+     "t0": 0.2,
+     "t1": 1.17,
+     "text": "Shmang !alkoolin!",
+     "y": 1500
+    },
+    {
+     "t0": 1.17,
+     "t1": 2.26,
+     "text": "!pijet! !me! !sheqer! dhe",
+     "y": 1500
+    },
+    {
+     "t0": 2.26,
+     "t1": 4.42,
+     "text": "çajrat për “pastrimin” e mëlçisë",
+     "y": 1500
+    },
+    {
+     "t0": 4.42,
+     "t1": 6.06,
+     "text": "+Kontrollo+ mëlçinë +çdo+ +vit+",
+     "y": 1500
+    }
+   ]
+  },
+  {
+   "dur": 5.739,
+   "visual": {
+    "type": "outro",
+    "send": true,
+    "l2": "Dërgoja dikujt",
+    "l1": "Ndiqe @digestive.explained",
+    "l2_t": 0.4,
+    "l1_t": 1.0,
+    "disc": "Informacion i përgjithshëm – nuk zëvendëson vizitën te mjeku."
+   },
+   "captions": [
+    {
+     "t0": 0.2,
+     "t1": 1.43,
+     "text": "Dikush në familjen tënde",
+     "y": 1380
+    },
+    {
+     "t0": 1.43,
+     "t1": 3.1,
+     "text": "ka *diabet* ose *bark* *të* *madh*?",
+     "y": 1380
+    },
+    {
+     "t0": 3.1,
+     "t1": 5.74,
+     "text": "Dërgoja këtë video.",
+     "y": 1380
+    }
+   ]
+  }
+ ],
+ "voiceover": "../audio/04_melcia_yndyrshme_vo.mp3"
+}

@@ -57,6 +57,8 @@ Skena e parë me sfond të kuq dhe "KUJDES!". Në fund: @digestive.explained + d
 ## Animacionet (dhjetor 2026)
 - tools/make_reel.py tani i ngre ilustrimet nga sfondi automatikisht: hije e butë, shkëlqim i lehtë, hyrje e butë (zoom + ngritje), lëvizje e ngadaltë e kamerës dhe drita/bokeh që lëvizin në sfond. Vendos "flat": true në një skenë vetëm nëse kjo prish diçka.
 - Lloje të reja: "liver" (mëlçi me hije, pika yndyre të animuara, stage healthy|fat|inflamed|cirrhosis, labels) dhe "people" (ikona njerëzish, p.sh. 1 në 3). Hook-u pranon art "liver".
+- Lloje të reja (tools/visuals_extra.py): "pills" (karta ilaçesh: kapsulë/tabletë/pen/qese me emrin gjenerik në të gjelbër), "villi" (vilet e zorrës së hollë, atrophy 0..1, gluten, qeliza imune, rigjenerim), "artcards" (ilustrim sipër + karta poshtë), "bigicons", "versus" (krahasim në dy kolona), liver me "stages" dhe "probe" (ekografi); hook art "bread" dhe "villi".
+- Voiceover: tools/process_vo.py shkurton pauzat dhe e përshtat zërin në ≤58 s (pa ndryshuar zërin); tools/build_script.py ndërton skriptin nga plani (scripts/plans/) me kohët e fjalëve.
 - Ilustrimet duhet të jenë të mëdha (zënë 50–60% të gjerësisë), me etiketa dhe me diçka që lëviz në çdo skenë.
 
 ## Ilaçet (dhjetor 2026)

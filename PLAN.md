@@ -8,7 +8,7 @@ Stili: hook që frikëson në fillim, titra me ngjyra, zgjidhje/lajm i mirë në
 | 1 | Refluksi – kur bëhet i rrezikshëm? | i krijuar |
 | 2 | Kolonoskopia – çka ndodh vërtet | i krijuar – planifikuar 06.12.2026 18:00 |
 | 3 | Zorra e irrituar (IBS) | i krijuar – planifikuar 09.12.2026 18:00 |
-| 4 | Mëlçia e yndyrshme | në pritje |
-| 5 | Celiakia vs. intoleranca ndaj glutenit | në pritje |
+| 4 | Mëlçia e yndyrshme | i krijuar – planifikuar 13.12.2026 18:00 |
+| 5 | Celiakia vs. intoleranca ndaj glutenit | i krijuar – planifikuar 16.12.2026 18:00 |
 | 6 | Gjak në jashtëqitje – hemorroide apo më shumë? | në pritje |
 | 7 | Kontrolli për kancerin e zorrës | në pritje |

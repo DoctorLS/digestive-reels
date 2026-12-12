@@ -2,10 +2,15 @@
 """Generic Albanian medical reel generator (1080x1920, 30fps).
 Usage: python3 make_reel.py script.json out.mp4
 Captions: *word* = orange keyword, ~word~ = teal term, !word! = red danger, +word+ = green treatment, ^word^ = blue test.
-Visual types: hook (art: flame|colon|torso), organs, cells, list, outro (send:true), colon, wall, cards, bignum, cups, torso, gutbrain.
+Visual types: hook (art: flame|colon|torso|liver|bread), organs, cells, list, outro (send:true), colon, wall, cards, bignum, cups, torso,
+gutbrain, liver (stages/probe), people, pills (medication), villi, artcards (art + cards), bigicons, versus  (new ones in visuals_extra.py).
 Still: python3 make_reel.py --still script.json SCENE TIME out.png
 """
 import json, math, os, subprocess, sys, random
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+def _vx():
+    import visuals_extra
+    return visuals_extra
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
@@ -470,6 +475,8 @@ def icon(img, name, cx, cy, s, t=0):
         d.line([(cx - s * 0.05, cy + s * 0.1), (cx + s * 0.8, cy - s * 0.7)], fill=(20, 110, 110), width=max(2, int(s * 0.07)))
     elif name == "brain":
         draw_brain(d, cx, cy, s)
+    elif _vx().extra_icon(img, name, cx, cy, s, t):
+        pass
     else:
         d.ellipse((cx - s * 0.6, cy - s * 0.6, cx + s * 0.6, cy + s * 0.6), fill=MUTED)
 
@@ -768,6 +775,8 @@ def draw_liver(img, t, v, dur=1.0):
     fat = v.get("fat", 0.0)
     if isinstance(fat, list): fat = fat[0] + (fat[1] - fat[0]) * ease(t / max(dur * 0.8, 0.1))
     stage = v.get("stage", "fat" if fat > 0.3 else "healthy")
+    for st_t, st_name in v.get("stages", []):
+        if t >= st_t: stage = st_name
     rgb, m, off, pts = _liver_base(s, stage)
     top = int(cy - off)
     if v.get("glow"):
@@ -821,6 +830,9 @@ def draw_liver(img, t, v, dur=1.0):
             d.ellipse((x - r, y - r, x + r, y + r), outline=(90, 60, 45), width=max(2, int(4 * s)))
     for lab in v.get("labels", []):
         txt, lx, ly = lab[0], lab[1], lab[2]
+        if len(lab) > 4:
+            if t < lab[4]: continue
+            ly += (1 - appear(t, lab[4])) * 20
         col = colr(lab[3] if len(lab) > 3 else None, CYN)
         f = font(F_BLACK, 46)
         tw = d.textlength(txt, font=f)
@@ -843,6 +855,8 @@ def draw_people(img, t, v):
         k = min(p, 1.1)
         d.ellipse((x - 38 * k, y - 100 * k, x + 38 * k, y - 24 * k), fill=col)
         d.rounded_rectangle((x - 70 * k, y - 10 * k, x + 70 * k, y + 110 * k), int(50 * k), fill=col)
+    if v.get("title"):
+        d.text((W / 2, cy0 - 210), v["title"], font=font(F_BLACK, 66), fill=colr(v.get("title_col"), CYN), anchor="mm")
     if v.get("num"):
         d.text((W / 2, cy0 + ((n - 1) // cols + 1) * 250 + 20), v["num"], font=font(F_BLACK, 110), fill=colr(v.get("col"), YEL), anchor="mm")
 
@@ -874,6 +888,10 @@ def frame(sc, t):
             img = draw_colon(img, t, cy=600, s=0.88, polyps=[tuple(p) for p in v.get("polyps", [[0.45, "red"], [0.7, "red"]])], polyp_glow=0.9)
         elif art == "liver":
             img = draw_liver(img, t, {"cy": 640, "scale": 1.1, "fat": 0.8, "stage": "fat", "animate_fat": False, "glow": True})
+        elif art == "bread":
+            img = _vx().draw_bread(img, t, {"cy": 600, "scale": 1.0})
+        elif art == "villi":
+            img = _vx().draw_villi(img, t, {"atrophy": 0.7, "immune": True, "gluten": True, "top": 330, "height": 600}, dur)
         elif art == "torso":
             img = draw_torso(img, t, {"cy": 600, "scale": 0.82, "glow": {"y": 150, "r": 150, "strength": 0.9}, "bloat": True, "irritated": 0.6})
         else:
@@ -943,6 +961,18 @@ def frame(sc, t):
         draw_people(img, t, v)
     elif kind == "gutbrain":
         img = draw_gutbrain(img, t, v)
+    elif kind == "pills":
+        img = _vx().draw_pills(img, t, v)
+    elif kind == "villi":
+        img = _vx().draw_villi(img, t, v, dur)
+    elif kind == "artcards":
+        img = _vx().draw_artcards(img, t, v, dur)
+    elif kind == "bigicons":
+        img = _vx().draw_bigicons(img, t, v)
+    elif kind == "versus":
+        img = _vx().draw_versus(img, t, v)
+    elif kind == "bread":
+        img = _vx().draw_bread(img, t, v)
     if not v.get("flat"):
         img = polish(img, base, t, dur, sc)
     brand(img)
