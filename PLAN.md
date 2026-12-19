@@ -10,5 +10,5 @@ Stili: hook që frikëson në fillim, titra me ngjyra, zgjidhje/lajm i mirë në
 | 3 | Zorra e irrituar (IBS) | i krijuar – planifikuar 09.12.2026 18:00 |
 | 4 | Mëlçia e yndyrshme | i krijuar – planifikuar 13.12.2026 18:00 |
 | 5 | Celiakia vs. intoleranca ndaj glutenit | i krijuar – planifikuar 16.12.2026 18:00 |
-| 6 | Gjak në jashtëqitje – hemorroide apo më shumë? | në pritje |
-| 7 | Kontrolli për kancerin e zorrës | në pritje |
+| 6 | Gjak në jashtëqitje – hemorroide apo më shumë? | i krijuar – planifikuar 20.12.2026 18:00 |
+| 7 | Kontrolli për kancerin e zorrës | i krijuar – planifikuar 23.12.2026 18:00 |

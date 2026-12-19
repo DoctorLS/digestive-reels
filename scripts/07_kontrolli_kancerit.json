@@ -1,0 +1,645 @@
+{
+ "title": "Kontrolli për kancerin e zorrës",
+ "scenes": [
+  {
+   "dur": 4.253,
+   "visual": {
+    "type": "hook",
+    "bg": "red",
+    "art": "colon",
+    "big": "10 VJET",
+    "big_y": 1120,
+    "polyps": [
+     [
+      0.35,
+      "red"
+     ],
+     [
+      0.62,
+      "red"
+     ],
+     [
+      0.8,
+      "red"
+     ]
+    ]
+   },
+   "captions": [
+    {
+     "t0": 0.0,
+     "t1": 0.99,
+     "text": "*Kanceri* *i* *zorrës*",
+     "y": 1420
+    },
+    {
+     "t0": 0.99,
+     "t1": 2.11,
+     "text": "mund të rritet në trupin",
+     "y": 1420
+    },
+    {
+     "t0": 2.11,
+     "t1": 3.08,
+     "text": "tënd për *vite…*",
+     "y": 1420
+    },
+    {
+     "t0": 3.08,
+     "t1": 4.25,
+     "text": "pa !asnjë! !simptomë.!",
+     "y": 1420
+    }
+   ]
+  },
+  {
+   "dur": 4.972,
+   "visual": {
+    "type": "polypseq",
+    "top": 400,
+    "lumen": "zorra e trashë",
+    "stages": [
+     {
+      "kind": "small",
+      "label": "polip i vogël",
+      "col": "orange",
+      "t": 0.75
+     },
+     {
+      "kind": "large",
+      "label": "polip i madh",
+      "col": "orange",
+      "t": 2.95
+     },
+     {
+      "kind": "cancer",
+      "label": "kancer",
+      "col": "red",
+      "t": 4.13
+     }
+    ],
+    "timeline": {
+     "text": "≈ 10 vjet",
+     "t": 3.19
+    }
+   },
+   "captions": [
+    {
+     "t0": 0.2,
+     "t1": 1.46,
+     "text": "Fillon si një *polip* *i* *vogël*",
+     "y": 1480
+    },
+    {
+     "t0": 1.46,
+     "t1": 2.66,
+     "text": "në murin e zorrës.",
+     "y": 1480
+    },
+    {
+     "t0": 2.66,
+     "t1": 3.95,
+     "text": "Duhen rreth *dhjetë* *vjet*",
+     "y": 1480
+    },
+    {
+     "t0": 3.95,
+     "t1": 4.97,
+     "text": "që të bëhet !kancer.!",
+     "y": 1480
+    }
+   ]
+  },
+  {
+   "dur": 6.882,
+   "visual": {
+    "type": "icongrid",
+    "title": "Rreziku rritet",
+    "title_col": "orange",
+    "top": 290,
+    "cols": 3,
+    "size": 230,
+    "gap_y": 150,
+    "items": [
+     {
+      "num": "50+",
+      "label": "mosha",
+      "col": "orange",
+      "t": 0.94
+     },
+     {
+      "icon": "cig",
+      "label": "duhan",
+      "col": "red",
+      "t": 2.71
+     },
+     {
+      "icon": "glass",
+      "label": "alkool",
+      "col": "red",
+      "t": 3.28
+     },
+     {
+      "icon": "sausage",
+      "label": "mish",
+      "sub": "i përpunuar",
+      "col": "red",
+      "t": 3.79
+     },
+     {
+      "icon": "family",
+      "label": "familja",
+      "sub": "e ka pasur",
+      "col": "orange",
+      "t": 5.15
+     }
+    ]
+   },
+   "captions": [
+    {
+     "t0": 0.2,
+     "t1": 2.57,
+     "text": "*Rreziku* rritet pas moshës *pesëdhjetë* *vjeç,*",
+     "y": 1500
+    },
+    {
+     "t0": 2.57,
+     "t1": 3.79,
+     "text": "me !duhan,! !alkool,!",
+     "y": 1500
+    },
+    {
+     "t0": 3.79,
+     "t1": 4.94,
+     "text": "!mish! !të! !përpunuar,!",
+     "y": 1500
+    },
+    {
+     "t0": 4.94,
+     "t1": 5.64,
+     "text": "dhe kur dikush në",
+     "y": 1500
+    },
+    {
+     "t0": 5.64,
+     "t1": 6.88,
+     "text": "*familje* e ka pasur.",
+     "y": 1500
+    }
+   ]
+  },
+  {
+   "dur": 4.84,
+   "visual": {
+    "type": "torso",
+    "cy": 690,
+    "scale": 0.9,
+    "irritated": 0.3,
+    "glow": {
+     "t": 1.47,
+     "y": 170,
+     "r": 130,
+     "strength": 0.8
+    },
+    "labels": [
+     {
+      "text": "gjak",
+      "x": 190,
+      "y": 760,
+      "pt": [
+       -110,
+       190
+      ],
+      "t": 1.47,
+      "col": "red"
+     },
+     {
+      "text": "anemi",
+      "x": 870,
+      "y": 340,
+      "pt": [
+       80,
+       -380
+      ],
+      "t": 2.92,
+      "col": "red"
+     },
+     {
+      "text": "shpesh vonë",
+      "x": 540,
+      "y": 1160,
+      "pt": [
+       0,
+       330
+      ],
+      "t": 3.72,
+      "col": "red"
+     }
+    ]
+   },
+   "captions": [
+    {
+     "t0": 0.2,
+     "t1": 1.17,
+     "text": "Kur shfaqen *shenjat,*",
+     "y": 1470
+    },
+    {
+     "t0": 1.17,
+     "t1": 3.72,
+     "text": "si !gjaku! në jashtëqitje ose !anemia,!",
+     "y": 1470
+    },
+    {
+     "t0": 3.72,
+     "t1": 4.84,
+     "text": "shpesh është !vonë.!",
+     "y": 1470
+    }
+   ]
+  },
+  {
+   "dur": 7.168,
+   "visual": {
+    "type": "artcards",
+    "art": {
+     "type": "icongrid",
+     "title": "Kontrolli",
+     "title_col": "blue",
+     "top": 270,
+     "cols": 2,
+     "size": 340,
+     "gap_x": 90,
+     "label_fs": 50,
+     "items": [
+      {
+       "icon": "fit",
+       "label": "Testi FIT",
+       "sub": "çdo 2 vjet",
+       "col": "blue",
+       "t": 1.64
+      },
+      {
+       "icon": "scope",
+       "label": "Kolonoskopia",
+       "sub": "çdo 10 vjet",
+       "col": "blue",
+       "t": 5.22
+      }
+     ]
+    },
+    "y": 1010,
+    "h": 150,
+    "gap": 20,
+    "fs": 48,
+    "items": [
+     {
+      "text": "Zakonisht nga 50 vjeç",
+      "sub": "kancer në familje: më herët",
+      "icon": "family",
+      "col": "orange",
+      "t": 3.27
+     }
+    ]
+   },
+   "captions": [
+    {
+     "t0": 0.2,
+     "t1": 1.64,
+     "text": "Prandaj ekziston ^kontrolli:^",
+     "y": 1500
+    },
+    {
+     "t0": 1.64,
+     "t1": 3.05,
+     "text": "^testi^ ^i^ ^gjakut^ ^të^ ^fshehtë^",
+     "y": 1500
+    },
+    {
+     "t0": 3.05,
+     "t1": 4.0,
+     "text": "në jashtëqitje,",
+     "y": 1500
+    },
+    {
+     "t0": 4.0,
+     "t1": 4.93,
+     "text": "çdo *dy* *vjet,*",
+     "y": 1500
+    },
+    {
+     "t0": 4.93,
+     "t1": 6.14,
+     "text": "ose ^kolonoskopia,^",
+     "y": 1500
+    },
+    {
+     "t0": 6.14,
+     "t1": 7.17,
+     "text": "çdo *dhjetë* *vjet.*",
+     "y": 1500
+    }
+   ]
+  },
+  {
+   "dur": 3.604,
+   "visual": {
+    "type": "artcards",
+    "art": {
+     "type": "fit",
+     "cy": 620,
+     "tube_x": 320,
+     "mag_t": 0.1,
+     "label": "gjak i fshehtë",
+     "positive": 0.94
+    },
+    "y": 1060,
+    "h": 140,
+    "gap": 20,
+    "fs": 50,
+    "items": [
+     {
+      "text": "Kolonoskopia",
+      "sub": "e domosdoshme",
+      "icon": "scope",
+      "col": "blue",
+      "t": 1.65
+     }
+    ]
+   },
+   "captions": [
+    {
+     "t0": 0.2,
+     "t1": 1.65,
+     "text": "Nëse testi del !pozitiv,!",
+     "y": 1500
+    },
+    {
+     "t0": 1.65,
+     "t1": 3.6,
+     "text": "^kolonoskopia^ është e *domosdoshme.*",
+     "y": 1500
+    }
+   ]
+  },
+  {
+   "dur": 4.927,
+   "visual": {
+    "type": "wall",
+    "title": "Gjatë kolonoskopisë",
+    "grow": [
+     0.0,
+     0.7
+    ],
+    "snare": 1.38,
+    "label": "polip",
+    "done": "u hoq"
+   },
+   "captions": [
+    {
+     "t0": 0.2,
+     "t1": 1.38,
+     "text": "Gjatë ^kolonoskopisë,^",
+     "y": 1500
+    },
+    {
+     "t0": 1.38,
+     "t1": 2.91,
+     "text": "polipet +hiqen+ +menjëherë,+",
+     "y": 1500
+    },
+    {
+     "t0": 2.91,
+     "t1": 4.93,
+     "text": "para se të bëhen !kancer.!",
+     "y": 1500
+    }
+   ]
+  },
+  {
+   "dur": 11.525,
+   "visual": {
+    "type": "pills",
+    "title": "Ilaçet",
+    "top": 280,
+    "rowh": 210,
+    "name_fs": 58,
+    "items": [
+     {
+      "kind": "sachet",
+      "name": "makrogol",
+      "sub": "tretësirë për pastrimin e zorrës",
+      "sub2": "pije sipas udhëzimit",
+      "col": "green",
+      "pill_col": [
+       150,
+       200,
+       240
+      ],
+      "t": 2.1,
+      "sub2_t": 2.91
+     },
+     {
+      "kind": "tablet",
+      "name": "aspirinë",
+      "sub": "jo vetë për parandalim",
+      "sub2": "rrit gjakderdhjen",
+      "sub2_col": "red",
+      "col": "orange",
+      "pill_col": [
+       240,
+       242,
+       248
+      ],
+      "t": 4.08,
+      "sub2_t": 6.29
+     },
+     {
+      "kind": "capsule",
+      "name": "hollues gjaku",
+      "sub": "p.sh. klopidogrel, apiksaban",
+      "sub2": "tregoji mjekut para kontrollit",
+      "col": "teal",
+      "pill_col": [
+       240,
+       160,
+       90
+      ],
+      "t": 9.57,
+      "sub2_t": 9.93
+     }
+    ],
+    "chips": [
+     {
+      "text": "vetëm me rekomandim të mjekut",
+      "col": "green",
+      "t": 7.55
+     }
+    ]
+   },
+   "captions": [
+    {
+     "t0": 0.2,
+     "t1": 1.2,
+     "text": "Ilaçet: para ^kolonoskopisë^",
+     "y": 1500
+    },
+    {
+     "t0": 1.2,
+     "t1": 2.86,
+     "text": "pi *tretësirë* me +makrogol+",
+     "y": 1500
+    },
+    {
+     "t0": 2.86,
+     "t1": 4.08,
+     "text": "për pastrimin e zorrës.",
+     "y": 1500
+    },
+    {
+     "t0": 4.08,
+     "t1": 5.51,
+     "text": "~Aspirina~ nuk merret vetë",
+     "y": 1500
+    },
+    {
+     "t0": 5.51,
+     "t1": 6.53,
+     "text": "për parandalim, sepse",
+     "y": 1500
+    },
+    {
+     "t0": 6.53,
+     "t1": 7.55,
+     "text": "rrit !gjakderdhjen.!",
+     "y": 1500
+    },
+    {
+     "t0": 7.55,
+     "t1": 9.37,
+     "text": "Vetëm me rekomandim të mjekut,",
+     "y": 1500
+    },
+    {
+     "t0": 9.37,
+     "t1": 10.49,
+     "text": "dhe tregoji për ilaçet",
+     "y": 1500
+    },
+    {
+     "t0": 10.49,
+     "t1": 11.53,
+     "text": "e ~hollimit~ ~të~ ~gjakut.~",
+     "y": 1500
+    }
+   ]
+  },
+  {
+   "dur": 4.857,
+   "visual": {
+    "type": "icongrid",
+    "title": "Çka ndihmon",
+    "title_col": "green",
+    "top": 290,
+    "cols": 2,
+    "size": 250,
+    "gap_x": 110,
+    "gap_y": 160,
+    "items": [
+     {
+      "icon": "cig",
+      "cross": true,
+      "label": "pa duhan",
+      "col": "red",
+      "t": 0.2
+     },
+     {
+      "icon": "sausage",
+      "cross": true,
+      "label": "më pak mish",
+      "sub": "të përpunuar",
+      "col": "red",
+      "t": 1.15
+     },
+     {
+      "icon": "leaf",
+      "label": "fibra",
+      "col": "green",
+      "t": 2.8
+     },
+     {
+      "icon": "walk",
+      "label": "lëviz",
+      "sub": "çdo ditë",
+      "col": "green",
+      "t": 3.84
+     }
+    ]
+   },
+   "captions": [
+    {
+     "t0": 0.2,
+     "t1": 1.15,
+     "text": "Mos pi !duhan,!",
+     "y": 1500
+    },
+    {
+     "t0": 1.15,
+     "t1": 2.8,
+     "text": "ha më pak !mish! !të! !përpunuar,!",
+     "y": 1500
+    },
+    {
+     "t0": 2.8,
+     "t1": 3.73,
+     "text": "më shumë +fibra,+",
+     "y": 1500
+    },
+    {
+     "t0": 3.73,
+     "t1": 4.86,
+     "text": "dhe +lëviz+ +çdo+ +ditë.+",
+     "y": 1500
+    }
+   ]
+  },
+  {
+   "dur": 6.472,
+   "visual": {
+    "type": "outro",
+    "send": true,
+    "l2": "Dërgoja dikujt",
+    "l1": "Ndiqe @digestive.explained",
+    "l2_t": 0.4,
+    "l1_t": 1.0,
+    "disc": "Informacion i përgjithshëm – nuk zëvendëson vizitën te mjeku."
+   },
+   "captions": [
+    {
+     "t0": 0.2,
+     "t1": 1.44,
+     "text": "Dikush në familjen tënde",
+     "y": 1380
+    },
+    {
+     "t0": 1.44,
+     "t1": 2.54,
+     "text": "është *mbi* *pesëdhjetë*",
+     "y": 1380
+    },
+    {
+     "t0": 2.54,
+     "t1": 3.92,
+     "text": "dhe s'është kontrolluar *kurrë?*",
+     "y": 1380
+    },
+    {
+     "t0": 3.92,
+     "t1": 6.47,
+     "text": "Dërgoja këtë video.",
+     "y": 1380
+    }
+   ]
+  }
+ ],
+ "voiceover": "../audio/07_kontrolli_kancerit_vo.mp3"
+}

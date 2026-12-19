@@ -66,3 +66,6 @@ Skena e parë me sfond të kuq dhe "KUJDES!". Në fund: @digestive.explained + d
 - Vetëm sipas udhëzimeve aktuale (guidelines). Pa reklama për marka; një emër tregtar vetëm kur është i vetmi preparat i njohur (si te H. pylori).
 - Gjithmonë: "vetëm me rekomandim të mjekut" – mos merr ilaçe vetë, mos e ndërprit terapinë vetë.
 - Nëse nuk ka ilaç standard (p.sh. mëlçia e yndyrshme në fazë të hershme), thuaje ndershëm: trajtimi kryesor është ndryshimi i stilit të jetesës, dhe ilaçet jepen vetëm në raste të caktuara nga specialisti.
+- Lloje të reja (tools/visuals_gi.py, reels 06–07): "rectum" (rektumi + kanali anal: hemorroide që fryhen, pika gjaku, lidhje me gomë, polip me gjak të errët; hook art "rectum"), "bloodtypes" (tri pika gjaku: e kuqe / e errët / e zezë si katran + shenjë URGJENCA), "polypseq" (polip i vogël → polip i madh → kancer, ≈ 10 vjet), "fit" (testi FIT me xhamin zmadhues dhe rezultat pozitiv), "icongrid" (rrjetë me ikona të mëdha); ilaç "cream" (tub kremi); ikona cig, sausage, glove, fit, alarm.
+- Kur ElevenLabs nuk jep kohët e fjalëve: tools/align_vo.py (faster-whisper + teksti i skriptit, kufijtë e paragrafëve te pauzat) → pastaj tools/process_vo.py.
+- Kontrollo voiceover-in me transkriptim para renderit: eleven_v4 ndonjëherë përsërit fjali ose humb paragrafë (ndodhi te 07).

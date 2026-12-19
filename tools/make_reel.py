@@ -3,7 +3,8 @@
 Usage: python3 make_reel.py script.json out.mp4
 Captions: *word* = orange keyword, ~word~ = teal term, !word! = red danger, +word+ = green treatment, ^word^ = blue test.
 Visual types: hook (art: flame|colon|torso|liver|bread), organs, cells, list, outro (send:true), colon, wall, cards, bignum, cups, torso,
-gutbrain, liver (stages/probe), people, pills (medication), villi, artcards (art + cards), bigicons, versus  (new ones in visuals_extra.py).
+gutbrain, liver (stages/probe), people, pills (medication), villi, artcards (art + cards), bigicons, versus  (new ones in visuals_extra.py),
+rectum, bloodtypes, polypseq, fit, icongrid (visuals_gi.py); hook art also rectum.
 Still: python3 make_reel.py --still script.json SCENE TIME out.png
 """
 import json, math, os, subprocess, sys, random
@@ -892,6 +893,9 @@ def frame(sc, t):
             img = _vx().draw_bread(img, t, {"cy": 600, "scale": 1.0})
         elif art == "villi":
             img = _vx().draw_villi(img, t, {"atrophy": 0.7, "immune": True, "gluten": True, "top": 330, "height": 600}, dur)
+        elif art == "rectum":
+            import visuals_gi
+            img = visuals_gi.draw_rectum(img, t, {"cy": 560, "scale": 0.8, "swell": 0.9, "bleed": 0.0, "pulse": 0.1}, dur)
         elif art == "torso":
             img = draw_torso(img, t, {"cy": 600, "scale": 0.82, "glow": {"y": 150, "r": 150, "strength": 0.9}, "bloat": True, "irritated": 0.6})
         else:
@@ -973,6 +977,8 @@ def frame(sc, t):
         img = _vx().draw_versus(img, t, v)
     elif kind == "bread":
         img = _vx().draw_bread(img, t, v)
+    elif kind in ("rectum", "bloodtypes", "polypseq", "fit", "icongrid"):
+        img = _vx().draw_art(img, t, v, dur)
     if not v.get("flat"):
         img = polish(img, base, t, dur, sc)
     brand(img)

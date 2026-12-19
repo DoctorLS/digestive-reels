@@ -121,6 +121,9 @@ def draw_med(img, kind, cx, cy, size, t, col=M.GRN, ph=0.0):
         paste_sprite(img, tablet_sprite(int(size * 0.8), col), cx + size * 0.55, cy + size * 0.42 + fl * 0.6)
     elif kind == "pen":
         paste_sprite(img, pen_sprite(int(size * 2.0), int(size * 0.42)), cx, cy + fl, angle=-32 + 4 * math.sin(t * 1.3 + ph))
+    elif kind == "cream":
+        import visuals_gi
+        visuals_gi.draw_cream(img, cx, cy, size, t, ph)
     elif kind == "sachet":
         paste_sprite(img, sachet_sprite(int(size * 0.95), int(size * 1.25), col), cx, cy + fl, angle=8 * math.sin(t + ph))
     else:
@@ -409,6 +412,8 @@ def draw_probe(img, t, cx, cy, s=1.0):
 
 # ---------- new card icons ----------
 def extra_icon(img, name, cx, cy, s, t=0):
+    import visuals_gi
+    if visuals_gi.gi_icon(img, name, cx, cy, s, t): return True
     d = ImageDraw.Draw(img)
     if name == "glass":
         d.polygon([(cx - s * 0.5, cy - s * 0.75), (cx + s * 0.5, cy - s * 0.75), (cx + s * 0.1, cy + s * 0.05), (cx - s * 0.1, cy + s * 0.05)], fill=(230, 236, 248))
@@ -482,4 +487,11 @@ def draw_art(img, t, art, dur):
     elif kind == "bigicons": img = draw_bigicons(img, t, art)
     elif kind == "torso": img = M.draw_torso(img, t, art)
     elif kind == "people": M.draw_people(img, t, art)
+    elif kind == "colon":
+        img = M.draw_colon(img, t, cx=art.get("cx", W / 2), cy=art.get("cy", 560), s=art.get("s", 0.6), polyps=[tuple(p) for p in art.get("polyps", [])],
+                           polyp_glow=art.get("polyp_glow", 0), irritated=art.get("irritated", 0), scope=art.get("scope", 0))
+    elif kind in ("rectum", "bloodtypes", "polypseq", "fit", "icongrid"):
+        import visuals_gi
+        fn = getattr(visuals_gi, "draw_" + kind)
+        img = fn(img, t, art, dur) if kind == "rectum" else fn(img, t, art)
     return img
