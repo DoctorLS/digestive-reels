@@ -113,6 +113,23 @@
      "text": "*nuk* *jep* *asnjë* *shenjë.*",
      "y": 1440
     }
+   ],
+   "photos": [
+    {
+     "src": "assets/photos/gc_polyp.jpg",
+     "crop": [
+      45,
+      40,
+      560,
+      500
+     ],
+     "t": 2.9,
+     "cy": 770,
+     "h": 700,
+     "label": "Tumor – pamje reale",
+     "col": "red",
+     "tag": "gastroskopi"
+    }
    ]
   },
   {
@@ -337,6 +354,18 @@
      "text": "e vogël *indi* për analizë.",
      "y": 1470
     }
+   ],
+   "photos": [
+    {
+     "src": "assets/photos/gc_advanced.jpg",
+     "t": 1.0,
+     "cy": 780,
+     "h": 720,
+     "label": "Kështu duket në gastroskopi",
+     "col": "blue",
+     "fs": 46,
+     "tag": "kancer i avancuar"
+    }
    ]
   },
   {
@@ -389,6 +418,17 @@
      "t1": 4.08,
      "text": "+pa+ +operacion.+",
      "y": 1470
+    }
+   ],
+   "photos": [
+    {
+     "src": "assets/photos/gc_early.jpg",
+     "t": 0.25,
+     "cy": 780,
+     "h": 640,
+     "label": "Kancer i hershëm",
+     "col": "green",
+     "tag": "zonë e sheshtë, e zbehtë"
     }
    ]
   },

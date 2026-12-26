@@ -863,6 +863,71 @@ def draw_people(img, t, v):
         d.text((W / 2, cy0 + ((n - 1) // cols + 1) * 250 + 20), v["num"], font=font(F_BLACK, 110), fill=colr(v.get("col"), YEL), anchor="mm")
 
 # ---------- scenes ----------
+_PHOTO_CACHE = {}
+def _photo(src, crop, pw, ph):
+    key = (src, tuple(crop or ()), pw, ph)
+    if key not in _PHOTO_CACHE:
+        p = src if os.path.isabs(src) else os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", src)
+        im = Image.open(p).convert("RGB")
+        if crop: im = im.crop(tuple(crop))
+        # cover-fit into a slightly larger canvas (room for slow zoom)
+        bw, bh = int(pw * 1.08), int(ph * 1.08)
+        s = max(bw / im.width, bh / im.height)
+        im = im.resize((int(im.width * s) + 1, int(im.height * s) + 1), Image.LANCZOS)
+        l = (im.width - bw) // 2; tp = (im.height - bh) // 2
+        _PHOTO_CACHE[key] = im.crop((l, tp, l + bw, tp + bh))
+    return _PHOTO_CACHE[key]
+
+def draw_photo(img, t, ph, dur):
+    """Real photo panel: rounded corners, shadow, label pill, slow Ken Burns zoom."""
+    t0 = ph.get("t", 0.0); t1 = ph.get("t1", dur + 1)
+    if t < t0: return img
+    q = ease((t - t0) / 0.4) * (1 - ease((t - t1) / 0.3) if t > t1 else 1)
+    if q <= 0.01: return img
+    pw, phh = ph.get("w", 900), ph.get("h", 720)
+    cx, cy = ph.get("cx", W // 2), ph.get("cy", 800)
+    big = _photo(ph["src"], ph.get("crop"), pw, phh)
+    z = 1.0 + 0.07 * min(1, max(0, (t - t0) / max(1, dur - t0)))   # Ken Burns
+    cw, ch = int(big.width / z / 1.0), int(big.height / z)
+    cw = max(pw, min(big.width, int(pw * 1.08 / z))); ch = max(phh, min(big.height, int(phh * 1.08 / z)))
+    l = (big.width - cw) // 2; tp = (big.height - ch) // 2
+    pic = big.crop((l, tp, l + cw, tp + ch)).resize((pw, phh), Image.BILINEAR)
+    sc_ = 0.94 + 0.06 * q
+    w2, h2 = int(pw * sc_), int(phh * sc_)
+    pic = pic.resize((w2, h2), Image.BILINEAR)
+    r = 38
+    mask = Image.new("L", (w2, h2), 0); ImageDraw.Draw(mask).rounded_rectangle((0, 0, w2 - 1, h2 - 1), r, fill=255)
+    x0, y0 = int(cx - w2 / 2), int(cy - h2 / 2 + 30 * (1 - q))
+    # shadow
+    sh = Image.new("L", (W, H), 0)
+    ImageDraw.Draw(sh).rounded_rectangle((x0 + 10, y0 + 24, x0 + w2 + 10, y0 + h2 + 24), r, fill=int(170 * q))
+    sh = sh.resize((W // 4, H // 4)).filter(ImageFilter.GaussianBlur(8)).resize((W, H))
+    img = Image.composite(Image.new("RGB", (W, H), (0, 0, 0)), img, sh)
+    # border + photo
+    d = ImageDraw.Draw(img)
+    bc = colr(ph.get("col"), WHT)
+    lay = img.copy()
+    ImageDraw.Draw(lay).rounded_rectangle((x0 - 6, y0 - 6, x0 + w2 + 6, y0 + h2 + 6), r + 6, fill=bc)
+    lay.paste(pic, (x0, y0), mask)
+    img = Image.blend(img, lay, q)
+    d = ImageDraw.Draw(img)
+    if ph.get("label"):
+        f = font(F_BLACK, ph.get("fs", 50))
+        tw = d.textlength(ph["label"], font=f)
+        lx, ly = cx, y0 - 2
+        pad = 30
+        a = q
+        box = (lx - tw / 2 - pad, ly - 44, lx + tw / 2 + pad, ly + 44)
+        lay = img.copy(); ld = ImageDraw.Draw(lay)
+        ld.rounded_rectangle(box, 44, fill=bc)
+        ld.text((lx, ly), ph["label"], font=f, fill=(15, 18, 28), anchor="mm")
+        img = Image.blend(img, lay, a)
+        d = ImageDraw.Draw(img)
+    if ph.get("tag"):
+        f = font(F_BOLD, 30)
+        d.text((x0 + 26, y0 + h2 - 26), ph["tag"], font=f, fill=(255, 255, 255), anchor="ld", stroke_width=3, stroke_fill=(0, 0, 0))
+    return img
+
 def render_scene(sc, path):
     dur = sc["dur"]; n = int(round(dur * FPS))
     tmp = path[:-4] + ".tmp.mp4"
@@ -989,6 +1054,8 @@ def frame(sc, t):
         img = _vx().draw_art(img, t, v, dur)
     if not v.get("flat"):
         img = polish(img, base, t, dur, sc)
+    for ph in sc.get("photos", []):
+        img = draw_photo(img, t, ph, dur)
     brand(img)
     # captions
     for c in sc.get("captions", []):
