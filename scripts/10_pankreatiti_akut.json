@@ -1,0 +1,708 @@
+{
+ "title": "Pankreatiti akut – kujdes në festa",
+ "scenes": [
+  {
+   "dur": 4.562,
+   "visual": {
+    "type": "hook",
+    "bg": "red",
+    "art": "gallbladder",
+    "big": "KUJDES!",
+    "big_y": 1270,
+    "art_opts": {
+     "cx": 400,
+     "scale": 1.25,
+     "liver": true,
+     "cy": 700,
+     "stones": 0,
+     "inflamed": null,
+     "panc_fire": -1,
+     "enzymes": -3
+    }
+   },
+   "captions": [
+    {
+     "t0": 0.0,
+     "t1": 1.5,
+     "text": "Një *darkë* *e* *rëndë* dhe",
+     "y": 1480
+    },
+    {
+     "t0": 1.5,
+     "t1": 2.66,
+     "text": "shumë *alkool* në festa",
+     "y": 1480
+    },
+    {
+     "t0": 2.66,
+     "t1": 4.56,
+     "text": "mund ta !ndezë! !pankreasin! tënd.",
+     "y": 1480
+    }
+   ]
+  },
+  {
+   "dur": 6.385,
+   "visual": {
+    "type": "gallbladder",
+    "cx": 400,
+    "scale": 1.25,
+    "liver": true,
+    "cy": 760,
+    "stones": 0,
+    "enzymes": 3.61,
+    "panc_fire": 4.97,
+    "labels": [
+     [
+      "pankreasi",
+      760,
+      1170,
+      "orange",
+      0.3,
+      [
+       250,
+       230
+      ]
+     ],
+     [
+      "lëngjet e tretjes",
+      330,
+      1240,
+      "orange",
+      1.08,
+      [
+       120,
+       250
+      ]
+     ],
+     [
+      "tret veten",
+      860,
+      560,
+      "red",
+      4.97,
+      [
+       370,
+       175
+      ]
+     ]
+    ]
+   },
+   "captions": [
+    {
+     "t0": 0.2,
+     "t1": 1.5,
+     "text": "~Pankreasi~ prodhon *lëngje*",
+     "y": 1470
+    },
+    {
+     "t0": 1.5,
+     "t1": 2.43,
+     "text": "që tretin ushqimin.",
+     "y": 1470
+    },
+    {
+     "t0": 2.43,
+     "t1": 3.61,
+     "text": "Te ~pankreatiti~ ~akut,~",
+     "y": 1470
+    },
+    {
+     "t0": 3.61,
+     "t1": 4.89,
+     "text": "këto lëngje fillojnë",
+     "y": 1470
+    },
+    {
+     "t0": 4.89,
+     "t1": 5.61,
+     "text": "ta !tretin! !vetë!",
+     "y": 1470
+    },
+    {
+     "t0": 5.61,
+     "t1": 6.38,
+     "text": "!pankreasin.!",
+     "y": 1470
+    }
+   ]
+  },
+  {
+   "dur": 5.453,
+   "visual": {
+    "type": "artcards",
+    "title": "Shkaqet",
+    "title_col": "orange",
+    "title_y": 260,
+    "art": {
+     "type": "gallbladder",
+     "cx": 470,
+     "cy": 600,
+     "scale": 0.72,
+     "stones": 5,
+     "stones_t": -1,
+     "stone_cbd": 1.56,
+     "panc_fire": 1.99
+    },
+    "y": 950,
+    "h": 112,
+    "gap": 14,
+    "fs": 46,
+    "items": [
+     {
+      "text": "Gurët në tëmth",
+      "sub": "gur që bllokon daljen",
+      "icon": "warn",
+      "col": "orange",
+      "t": 1.56
+     },
+     {
+      "text": "Alkooli",
+      "icon": "glass",
+      "col": "red",
+      "t": 2.58
+     },
+     {
+      "text": "Më rrallë: yndyrna të larta",
+      "sub": "në gjak (trigliceride)",
+      "icon": "blood",
+      "col": "orange",
+      "t": 3.75
+     }
+    ]
+   },
+   "captions": [
+    {
+     "t0": 0.2,
+     "t1": 1.56,
+     "text": "*Shkaqet* *më* *të* *shpeshta:*",
+     "y": 1530
+    },
+    {
+     "t0": 1.56,
+     "t1": 2.58,
+     "text": "!gurët! !në! !tëmth! dhe",
+     "y": 1530
+    },
+    {
+     "t0": 2.58,
+     "t1": 3.02,
+     "text": "!alkooli.!",
+     "y": 1530
+    },
+    {
+     "t0": 3.02,
+     "t1": 4.63,
+     "text": "Më rrallë, *yndyrnat*",
+     "y": 1530
+    },
+    {
+     "t0": 4.63,
+     "t1": 5.45,
+     "text": "*shumë* *të* *larta* në gjak.",
+     "y": 1530
+    }
+   ]
+  },
+  {
+   "dur": 5.616,
+   "visual": {
+    "type": "torso",
+    "cy": 690,
+    "scale": 0.9,
+    "irritated": 0.2,
+    "glow": {
+     "t": 1.5,
+     "x": 20,
+     "y": 0,
+     "r": 150,
+     "strength": 1.0
+    },
+    "labels": [
+     {
+      "text": "dhimbje e fortë",
+      "x": 270,
+      "y": 300,
+      "pt": [
+       10,
+       10
+      ],
+      "t": 1.5,
+      "col": "red"
+     },
+     {
+      "text": "si brez në shpinë",
+      "x": 800,
+      "y": 560,
+      "pt": [
+       240,
+       20
+      ],
+      "t": 3.56,
+      "col": "red"
+     },
+     {
+      "text": "të vjella",
+      "x": 540,
+      "y": 1150,
+      "pt": [
+       0,
+       -300
+      ],
+      "t": 4.98,
+      "col": "orange"
+     }
+    ]
+   },
+   "captions": [
+    {
+     "t0": 0.2,
+     "t1": 1.5,
+     "text": "Shenja kryesore:",
+     "y": 1470
+    },
+    {
+     "t0": 1.5,
+     "t1": 2.63,
+     "text": "!dhimbje! !shumë! !e! !fortë!",
+     "y": 1470
+    },
+    {
+     "t0": 2.63,
+     "t1": 3.45,
+     "text": "lart në bark,",
+     "y": 1470
+    },
+    {
+     "t0": 3.45,
+     "t1": 4.98,
+     "text": "që shkon *si* *brez* *në* *shpinë,*",
+     "y": 1470
+    },
+    {
+     "t0": 4.98,
+     "t1": 5.62,
+     "text": "me *të* *vjella.*",
+     "y": 1470
+    }
+   ]
+  },
+  {
+   "dur": 4.004,
+   "visual": {
+    "type": "icongrid",
+    "title": "URGJENCË",
+    "title_col": "red",
+    "top": 380,
+    "cols": 2,
+    "size": 310,
+    "gap_x": 110,
+    "gap_y": 170,
+    "label_fs": 46,
+    "items": [
+     {
+      "icon": "alarm",
+      "label": "mos prit",
+      "sub": "në shtëpi",
+      "col": "red",
+      "t": 1.54
+     },
+     {
+      "icon": "doctor",
+      "label": "spital",
+      "sub": "menjëherë",
+      "col": "red",
+      "t": 2.63
+     }
+    ]
+   },
+   "captions": [
+    {
+     "t0": 0.2,
+     "t1": 1.54,
+     "text": "Kjo është !urgjencë.!",
+     "y": 1470
+    },
+    {
+     "t0": 1.54,
+     "t1": 2.63,
+     "text": "Mos prit në shtëpi:",
+     "y": 1470
+    },
+    {
+     "t0": 2.63,
+     "t1": 4.0,
+     "text": "shko !menjëherë! !në! !spital.!",
+     "y": 1470
+    }
+   ]
+  },
+  {
+   "dur": 4.372,
+   "visual": {
+    "type": "artcards",
+    "title": "Diagnoza",
+    "title_col": "blue",
+    "title_y": 260,
+    "art": {
+     "type": "gallbladder",
+     "cx": 560,
+     "cy": 610,
+     "scale": 0.72,
+     "stones": 5,
+     "stones_t": -1,
+     "probe": true,
+     "probe_s": 0.7
+    },
+    "y": 990,
+    "h": 120,
+    "gap": 16,
+    "fs": 46,
+    "items": [
+     {
+      "text": "Lipaza në gjak",
+      "sub": "shumë e rritur",
+      "icon": "blood",
+      "col": "blue",
+      "t": 1.18
+     },
+     {
+      "text": "Ekografi: a ka gurë?",
+      "icon": "probe",
+      "col": "blue",
+      "t": 3.11
+     }
+    ]
+   },
+   "captions": [
+    {
+     "t0": 0.2,
+     "t1": 1.18,
+     "text": "Diagnoza bëhet me",
+     "y": 1500
+    },
+    {
+     "t0": 1.18,
+     "t1": 2.67,
+     "text": "^analizën^ ^e^ ^lipazës^ në gjak",
+     "y": 1500
+    },
+    {
+     "t0": 2.67,
+     "t1": 4.37,
+     "text": "dhe me ^ekografi^ për gurë.",
+     "y": 1500
+    }
+   ]
+  },
+  {
+   "dur": 10.321,
+   "visual": {
+    "type": "pills",
+    "title": "Ilaçet",
+    "top": 280,
+    "rowh": 220,
+    "name_fs": 60,
+    "note": {
+     "text": "asnjë ilaç nuk e shëron direkt",
+     "col": "orange",
+     "t": 0.82
+    },
+    "items": [
+     {
+      "kind": "sachet",
+      "name": "infuzion",
+      "sub": "lëngje në venë, në spital",
+      "col": "green",
+      "pill_col": [
+       150,
+       200,
+       240
+      ],
+      "t": 4.15
+     },
+     {
+      "kind": "tablet",
+      "name": "metamizol",
+      "sub": "kundër dhimbjes",
+      "col": "green",
+      "pill_col": [
+       240,
+       242,
+       248
+      ],
+      "t": 5.5
+     },
+     {
+      "kind": "capsule",
+      "name": "opioid",
+      "sub": "për dhimbje të fortë",
+      "sub2": "kapsllëk, përgjumje",
+      "sub2_col": "red",
+      "col": "green",
+      "pill_col": [
+       240,
+       160,
+       90
+      ],
+      "t": 6.45,
+      "sub2_t": 8.97
+     }
+    ]
+   },
+   "captions": [
+    {
+     "t0": 0.2,
+     "t1": 0.82,
+     "text": "Ilaçet:",
+     "y": 1530
+    },
+    {
+     "t0": 0.82,
+     "t1": 1.68,
+     "text": "*nuk* *ka* *ilaç* që",
+     "y": 1530
+    },
+    {
+     "t0": 1.68,
+     "t1": 3.07,
+     "text": "e shëron pankreasin direkt.",
+     "y": 1530
+    },
+    {
+     "t0": 3.07,
+     "t1": 4.15,
+     "text": "Në spital jepet",
+     "y": 1530
+    },
+    {
+     "t0": 4.15,
+     "t1": 5.09,
+     "text": "+infuzion+ në venë,",
+     "y": 1530
+    },
+    {
+     "t0": 5.09,
+     "t1": 7.55,
+     "text": "dhe +metamizol+ ose +opioid+ për dhimbjen.",
+     "y": 1530
+    },
+    {
+     "t0": 7.55,
+     "t1": 8.97,
+     "text": "~Opioidet~ mund të japin",
+     "y": 1530
+    },
+    {
+     "t0": 8.97,
+     "t1": 10.32,
+     "text": "!kapsllëk! dhe !përgjumje.!",
+     "y": 1530
+    }
+   ]
+  },
+  {
+   "dur": 6.251,
+   "visual": {
+    "type": "artcards",
+    "art": {
+     "type": "gallbladder",
+     "cx": 470,
+     "cy": 560,
+     "scale": 0.72,
+     "stones": 0,
+     "bile": true
+    },
+    "y": 930,
+    "h": 118,
+    "gap": 14,
+    "fs": 44,
+    "items": [
+     {
+      "text": "Antibiotikë vetëm me infeksion",
+      "icon": "pill",
+      "col": "orange",
+      "t": 0.2
+     },
+     {
+      "text": "Ushqim sa më shpejt",
+      "sub": "sa e toleron",
+      "icon": "plate",
+      "col": "green",
+      "t": 2.24
+     },
+     {
+      "text": "Vetëm me rekomandim të mjekut",
+      "icon": "doctor",
+      "col": "green",
+      "t": 4.56
+     }
+    ]
+   },
+   "captions": [
+    {
+     "t0": 0.2,
+     "t1": 2.24,
+     "text": "~Antibiotikë~ vetëm nëse ka *infeksion.*",
+     "y": 1560
+    },
+    {
+     "t0": 2.24,
+     "t1": 3.48,
+     "text": "+Ushqimi+ +fillon+ sa më",
+     "y": 1560
+    },
+    {
+     "t0": 3.48,
+     "t1": 4.56,
+     "text": "shpejt që e toleron.",
+     "y": 1560
+    },
+    {
+     "t0": 4.56,
+     "t1": 6.25,
+     "text": "+Vetëm+ +me+ +rekomandim+ +të+ +mjekut.+",
+     "y": 1560
+    }
+   ]
+  },
+  {
+   "dur": 4.637,
+   "visual": {
+    "type": "gallbladder",
+    "cx": 470,
+    "cy": 800,
+    "scale": 0.9,
+    "stones": 5,
+    "stones_t": -1,
+    "lap": 1.26,
+    "labels": [
+     [
+      "gurë → tëmthi hiqet",
+      540,
+      300,
+      "green",
+      0.67
+     ],
+     [
+      "alkool → ndalo plotësisht",
+      540,
+      1220,
+      "red",
+      2.94,
+      null,
+      46
+     ]
+    ]
+   },
+   "captions": [
+    {
+     "t0": 0.2,
+     "t1": 1.26,
+     "text": "Nëse shkak janë ~gurët,~",
+     "y": 1470
+    },
+    {
+     "t0": 1.26,
+     "t1": 2.08,
+     "text": "+tëmthi+ +hiqet.+",
+     "y": 1470
+    },
+    {
+     "t0": 2.08,
+     "t1": 3.42,
+     "text": "Nëse shkak është ~alkooli,~",
+     "y": 1470
+    },
+    {
+     "t0": 3.42,
+     "t1": 4.64,
+     "text": "!ndalo! !plotësisht.!",
+     "y": 1470
+    }
+   ]
+  },
+  {
+   "dur": 2.917,
+   "visual": {
+    "type": "icongrid",
+    "title": "Në festa",
+    "title_col": "green",
+    "top": 400,
+    "cols": 2,
+    "size": 310,
+    "gap_x": 110,
+    "gap_y": 170,
+    "label_fs": 46,
+    "items": [
+     {
+      "icon": "burger",
+      "cross": true,
+      "label": "më pak yndyrë",
+      "col": "orange",
+      "t": 0.6
+     },
+     {
+      "icon": "glass",
+      "label": "pi me masë",
+      "col": "orange",
+      "t": 2.08
+     }
+    ]
+   },
+   "captions": [
+    {
+     "t0": 0.2,
+     "t1": 0.6,
+     "text": "Në festa:",
+     "y": 1470
+    },
+    {
+     "t0": 0.6,
+     "t1": 1.74,
+     "text": "ha *më* *pak* *yndyrë*",
+     "y": 1470
+    },
+    {
+     "t0": 1.74,
+     "t1": 2.92,
+     "text": "dhe pi *me* *masë.*",
+     "y": 1470
+    }
+   ]
+  },
+  {
+   "dur": 4.982,
+   "visual": {
+    "type": "outro",
+    "send": true,
+    "l2": "Dërgoja dikujt",
+    "l1": "Ndiqe @digestive.explained",
+    "l2_t": 0.4,
+    "l1_t": 1.0,
+    "disc": "Informacion i përgjithshëm – nuk zëvendëson vizitën te mjeku."
+   },
+   "captions": [
+    {
+     "t0": 0.2,
+     "t1": 1.36,
+     "text": "Dikush në familjen tënde",
+     "y": 1380
+    },
+    {
+     "t0": 1.36,
+     "t1": 2.13,
+     "text": "e *tepron* *në* *festa?*",
+     "y": 1380
+    },
+    {
+     "t0": 2.13,
+     "t1": 4.98,
+     "text": "Dërgoja këtë video.",
+     "y": 1380
+    }
+   ]
+  }
+ ],
+ "voiceover": "../audio/10_pankreatiti_akut_vo.mp3"
+}

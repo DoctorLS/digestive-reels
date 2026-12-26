@@ -243,7 +243,8 @@ STONES = [(-170, 60, 26), (-130, 75, 22), (-190, 15, 20), (-150, 25, 18), (-200,
 def draw_gallbladder(img, t, v, dur=1.0):
     """v: cx, cy, scale; liver (bool, default True); stones n (0..8) + stones_t; bile (bool) flowing green dots;
     block (time: one stone moves into the neck -> pain glow); inflamed (time); probe (bool); lap (time: laparoscopy,
-    gallbladder lifted out); gone (bool: only the clip remains); badge {text, t, col, y}; labels [[text, x, y, col, t, [px,py]|None]]"""
+    gallbladder lifted out); gone (bool: only the clip remains); panc_fire (time: acute pancreatitis, red pulsing pancreas);
+    enzymes (time: digestive juices attacking the pancreas); belt (time: belt-like pain arrows); stone_cbd (time: stone blocks the papilla); badge {text, t, col, y}; labels [[text, x, y, col, t, [px,py]|None]]"""
     cx, cy, s = v.get("cx", W / 2), v.get("cy", 760), v.get("scale", 1.0)
     gb, duo, panc, gm, ox, oy = _gb_sprites(s)
     x0, y0 = int(cx - ox), int(cy - oy)
@@ -257,14 +258,47 @@ def draw_gallbladder(img, t, v, dur=1.0):
     if (blk is not None and t > blk + 0.8) or (inf is not None and t > inf):
         q = M.appear(t, (blk + 0.8) if blk is not None else inf, 0.6)
         img.paste(M.glow_circle(img, *P(-150, 20), int(230 * s), M.RED, 0.6 * q * (0.6 + 0.4 * math.sin(t * 6))))
+    pf = v.get("panc_fire")
+    if pf is not None and t > pf:
+        q = M.appear(t, pf, 0.8)
+        img.paste(M.glow_circle(img, *P(200, 225), int(270 * s), M.RED, 0.7 * q * (0.65 + 0.35 * math.sin(t * 5))))
     img.paste(panc, (x0, y0), panc)
+    if pf is not None and t > pf:  # inflamed pancreas: red, pulsing, swollen look
+        q = M.appear(t, pf, 0.8)
+        tint = Image.new("RGBA", panc.size, (235, 60, 50, 0))
+        tint.putalpha(Image.fromarray((np.asarray(panc.getchannel("A")) * 0.55 * q * (0.75 + 0.25 * math.sin(t * 5))).astype(np.uint8)))
+        img.paste(tint, (x0, y0), tint)
+    ez = v.get("enzymes")
+    if ez is not None and t > ez:  # digestive juices attacking the pancreas itself
+        d = ImageDraw.Draw(img)
+        rnd = random.Random(8)
+        for k in range(18):
+            q = M.appear(t, ez + k * 0.07, 0.3)
+            if q <= 0: continue
+            px0 = rnd.uniform(10, 380); py0 = 250 - (px0 - 20) * 0.22 + rnd.uniform(-34, 34)
+            x, y = P(px0 + 8 * math.sin(t * 3 + k), py0 + 8 * math.cos(t * 2.5 + k))
+            r = (11 + 4 * math.sin(t * 6 + k)) * s * q
+            k2 = min(1, (t - ez) / 2.5)
+            col = tuple(int(a_ + (b_ - a_) * k2) for a_, b_ in zip((255, 220, 80), (255, 80, 60)))
+            d.ellipse((x - r, y - r, x + r, y + r), fill=col, outline=(120, 30, 20), width=max(1, int(2 * s)))
     img.paste(duo, (x0, y0), duo)
+    bt = v.get("belt")
+    if bt is not None and t > bt:  # belt-like pain to the back
+        d = ImageDraw.Draw(img)
+        q = M.appear(t, bt, 0.5)
+        for sd in (-1, 1):
+            for k in range(3):
+                ph = (t * 0.8 + k / 3) % 1
+                bx, by = P(200, 225)
+                x = bx + sd * (300 + ph * 110) * s; y = by
+                c = tuple(int(v_ * q * (1 - 0.7 * ph)) for v_ in M.RED)
+                d.polygon([(x, y - 38 * s), (x + sd * 50 * s, y), (x, y + 38 * s)], fill=c)
     # liver on top
     if v.get("liver", True):
         ls = 0.78 * s
         rgb, lm, off, _ = M._liver_base(ls, "healthy")
         ly = int(cy - 240 * s - off)
-        lxo = int(-60 * s)
+        lxo = int(cx - W / 2 - 60 * s)
         img.paste(rgb, (lxo, ly), lm)
         hl = Image.new("L", img.size, 0)
         ImageDraw.Draw(hl).ellipse((W / 2 - 260 * ls + lxo, cy - 240 * s - 170 * ls, W / 2 - 20 * ls + lxo, cy - 240 * s - 110 * ls), fill=60)
@@ -278,6 +312,17 @@ def draw_gallbladder(img, t, v, dur=1.0):
         d.line(pts, fill=(60, 120, 70), width=int(26 * s), joint="curve")
         d.line(pts, fill=duct_col, width=int(16 * s), joint="curve")
         d.line([(x - 3 * s, y - 3 * s) for x, y in pts], fill=(170, 230, 170), width=max(2, int(4 * s)), joint="curve")
+    sc_ = v.get("stone_cbd")
+    if sc_ is not None and t > sc_:  # a gallstone travels down the bile duct and blocks the papilla
+        u = M.ease((t - sc_) / 1.4)
+        path = [P(x, y) for x, y, _ in _spline([(x, y, 0) for x, y in CBD], 4)]
+        x, y = path[min(len(path) - 1, int(u * (len(path) - 1)))]
+        X.paste_sprite(img, stone_sprite(int(17 * s), 11), x, y)
+        if u >= 1:
+            d = ImageDraw.Draw(img)
+            q = M.appear(t, sc_ + 1.4, 0.3)
+            r = (34 + 4 * math.sin(t * 7)) * s
+            d.ellipse((x - r, y - r, x + r, y + r), outline=M.RED, width=max(3, int(6 * s * q)))
     # gallbladder (lifted out during laparoscopy)
     if lq < 1:
         lift = lq * 420 * s
