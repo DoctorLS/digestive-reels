@@ -1,7 +1,7 @@
 """Upper-GI shaded visual types for make_reel.py (December 2026, reels 08-09):
 stomach      – shaded J-shaped stomach with oesophagus + duodenum: acid pool (waves), protective mucus layer
                (shield 0..1 or [a,b], weak = red flicker), ulcer that grows + bleeds, painkiller tablets falling in,
-               endoscope (gastroscopy) with light, PPI calming the acid, labels
+               endoscope (gastroscopy) with light, PPI calming the acid, tumour (tumor / tumor_size / tumor_remove), labels
 gallbladder  – liver + gallbladder (pear shape) + bile ducts + duodenum + pancreas: stones that pop in and jiggle,
                bile flowing (green dots), a stone that blocks the neck (pain glow), inflammation, ultrasound probe,
                laparoscopy (instruments + gallbladder lifted out), labels, badge
@@ -80,6 +80,7 @@ def _stomach_sprites(s):
     return _c[key]
 
 ULCER = (-150, 112)   # on the lesser curvature / antrum
+TUMOR = (-90, 120)
 def _tab_white(sz): return X.tablet_sprite(sz, (240, 242, 248))
 
 def draw_stomach(img, t, v, dur=1.0):
@@ -152,6 +153,31 @@ def draw_stomach(img, t, v, dur=1.0):
         d.ellipse((ux - rx, uy - ry, ux + rx, uy + ry), fill=(120, 24, 36))
         d.ellipse((ux - rx * 0.6, uy - ry * 0.5, ux + rx * 0.5, uy + ry * 0.55), fill=(236, 226, 200))
         d.ellipse((ux - rx * 0.3, uy - ry * 0.2, ux + rx * 0.2, uy + ry * 0.25), fill=(200, 60, 60))
+    tt = v.get("tumor")
+    if tt is not None and t > tt:  # irregular, ulcerated tumour on the lesser curvature / antrum
+        g = v.get("tumor_size", 1.0)
+        q = M.ease((t - tt) / v.get("tumor_grow", 1.5)) * g
+        rm = v.get("tumor_remove")
+        if rm is not None and t > rm: q *= 1 - M.ease((t - rm) / 1.2)
+        if q > 0.02:
+            ux, uy = P(*TUMOR)
+            img.paste(M.glow_circle(img, ux, uy, int(110 * s * max(q, 0.4)), (200, 40, 120), 0.6 * min(1, q * 1.5) * (0.6 + 0.4 * math.sin(t * 4))))
+            key_t = ("tum", int(90 * s * q))
+            if key_t not in _c:
+                rnd = random.Random(21); R = max(6, 90 * s * q)
+                pts = [(R * 1.2 + math.cos(2 * math.pi * k / 14) * R * rnd.uniform(0.7, 1.05), R * 1.2 + math.sin(2 * math.pi * k / 14) * R * 0.8 * rnd.uniform(0.7, 1.05)) for k in range(14)]
+                spr = X.shade_sprite(int(R * 2.4), int(R * 2.4), lambda d_, w, h: d_.polygon(G._chaikin(pts, 2), fill=255), (176, 70, 120), light=(0.35, 0.3))
+                dd = ImageDraw.Draw(spr)
+                for k in range(6):  # nodules
+                    a_ = k * 1.05; x_, y_ = R * 1.2 + math.cos(a_) * R * 0.6, R * 1.2 + math.sin(a_) * R * 0.45
+                    dd.ellipse((x_ - R * 0.22, y_ - R * 0.2, x_ + R * 0.22, y_ + R * 0.2), fill=(200, 96, 140, 255))
+                dd.ellipse((R * 0.85, R * 0.95, R * 1.55, R * 1.45), fill=(110, 30, 50, 255))   # ulcerated centre
+                dd.ellipse((R * 1.0, R * 1.05, R * 1.3, R * 1.25), fill=(230, 220, 190, 255))
+                _c[key_t] = spr
+            X.paste_sprite(img, _c[key_t], ux, uy + 3 * math.sin(t * 2))
+        if rm is not None and t > rm + 0.6:
+            ux, uy = P(*TUMOR)
+            img.paste(M.glow_circle(img, ux, uy, int(80 * s), M.GRN, 0.45 * M.appear(t, rm + 0.6, 0.6)))
     bt = v.get("bleed")
     if bt is not None and t > bt:
         ux, uy = P(*ULCER)

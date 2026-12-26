@@ -1,0 +1,640 @@
+{
+ "title": "Kanceri i stomakut",
+ "scenes": [
+  {
+   "dur": 5.413,
+   "visual": {
+    "type": "hook",
+    "bg": "red",
+    "art": "stomach",
+    "big": "KUJDES!",
+    "big_y": 1210,
+    "art_opts": {
+     "cy": 680,
+     "scale": 1.02,
+     "pills": [],
+     "ulcer": null,
+     "tumor": -2,
+     "tumor_size": 1.25,
+     "acid": 0.3
+    }
+   },
+   "captions": [
+    {
+     "t0": 0.0,
+     "t1": 1.72,
+     "text": "*Djegia* *e* *stomakut* që nuk kalon",
+     "y": 1440
+    },
+    {
+     "t0": 1.72,
+     "t1": 3.44,
+     "text": "mund të jetë më shumë se ~gastrit…~",
+     "y": 1440
+    },
+    {
+     "t0": 3.44,
+     "t1": 5.41,
+     "text": "sidomos pas të *pesëdhjetave.*",
+     "y": 1440
+    }
+   ]
+  },
+  {
+   "dur": 5.481,
+   "visual": {
+    "type": "stomach",
+    "cy": 800,
+    "scale": 1.0,
+    "acid": 0.3,
+    "tumor": 1.12,
+    "tumor_grow": 3.0,
+    "tumor_size": 1.15,
+    "labels": [
+     [
+      "muri i stomakut",
+      300,
+      320,
+      "teal",
+      2.18,
+      [
+       -60,
+       160
+      ]
+     ],
+     [
+      "tumor",
+      250,
+      1170,
+      "red",
+      1.57,
+      [
+       -90,
+       120
+      ]
+     ],
+     [
+      "shpesh pa shenja",
+      760,
+      1240,
+      "orange",
+      4.25
+     ]
+    ]
+   },
+   "captions": [
+    {
+     "t0": 0.2,
+     "t1": 1.12,
+     "text": "!Kanceri! !i! !stomakut!",
+     "y": 1440
+    },
+    {
+     "t0": 1.12,
+     "t1": 2.1,
+     "text": "rritet *ngadalë*",
+     "y": 1440
+    },
+    {
+     "t0": 2.1,
+     "t1": 3.05,
+     "text": "në murin e stomakut,",
+     "y": 1440
+    },
+    {
+     "t0": 3.05,
+     "t1": 4.25,
+     "text": "dhe në fillim shpesh",
+     "y": 1440
+    },
+    {
+     "t0": 4.25,
+     "t1": 5.48,
+     "text": "*nuk* *jep* *asnjë* *shenjë.*",
+     "y": 1440
+    }
+   ]
+  },
+  {
+   "dur": 7.858,
+   "visual": {
+    "type": "icongrid",
+    "title": "Rreziku",
+    "title_col": "orange",
+    "top": 290,
+    "cols": 3,
+    "size": 230,
+    "gap_y": 150,
+    "items": [
+     {
+      "num": "H.p.",
+      "label": "Helikobakter",
+      "col": "red",
+      "t": 1.93
+     },
+     {
+      "icon": "cig",
+      "label": "duhan",
+      "col": "red",
+      "t": 4.72
+     },
+     {
+      "icon": "sugar",
+      "label": "kripë",
+      "col": "orange",
+      "t": 5.65
+     },
+     {
+      "icon": "sausage",
+      "label": "mish",
+      "sub": "i tymosur",
+      "col": "orange",
+      "t": 6.2
+     },
+     {
+      "icon": "family",
+      "label": "familja",
+      "sub": "e ka pasur",
+      "col": "orange",
+      "t": 6.97
+     }
+    ]
+   },
+   "captions": [
+    {
+     "t0": 0.2,
+     "t1": 1.93,
+     "text": "Shkaku *më* *i* *rëndësishëm* është",
+     "y": 1500
+    },
+    {
+     "t0": 1.93,
+     "t1": 3.4,
+     "text": "bakteri ~Helikobakter.~",
+     "y": 1500
+    },
+    {
+     "t0": 3.4,
+     "t1": 5.19,
+     "text": "Rrezikun e rrisin edhe !duhani,!",
+     "y": 1500
+    },
+    {
+     "t0": 5.19,
+     "t1": 6.81,
+     "text": "ushqimi !i! !kripur! !e! !i! !tymosur,!",
+     "y": 1500
+    },
+    {
+     "t0": 6.81,
+     "t1": 7.86,
+     "text": "dhe *kanceri* *në* *familje.*",
+     "y": 1500
+    }
+   ]
+  },
+  {
+   "dur": 6.133,
+   "visual": {
+    "type": "torso",
+    "cy": 690,
+    "scale": 0.9,
+    "irritated": 0.1,
+    "glow": {
+     "t": 1.08,
+     "x": 20,
+     "y": -20,
+     "r": 120,
+     "strength": 0.8
+    },
+    "labels": [
+     {
+      "text": "ngopesh shpejt",
+      "x": 270,
+      "y": 300,
+      "pt": [
+       10,
+       -20
+      ],
+      "t": 1.08,
+      "col": "red"
+     },
+     {
+      "text": "humb peshë",
+      "x": 850,
+      "y": 520,
+      "pt": [
+       190,
+       60
+      ],
+      "t": 1.87,
+      "col": "red"
+     },
+     {
+      "text": "gëlltit me vështirësi",
+      "x": 740,
+      "y": 250,
+      "pt": [
+       0,
+       -225
+      ],
+      "t": 3.16,
+      "col": "red"
+     },
+     {
+      "text": "jashtëqitje e zezë",
+      "x": 540,
+      "y": 1150,
+      "pt": [
+       0,
+       300
+      ],
+      "t": 4.83,
+      "col": "red"
+     }
+    ]
+   },
+   "captions": [
+    {
+     "t0": 0.2,
+     "t1": 1.08,
+     "text": "Shko te *mjeku* nëse",
+     "y": 1470
+    },
+    {
+     "t0": 1.08,
+     "t1": 1.87,
+     "text": "!ngopesh! !shpejt,!",
+     "y": 1470
+    },
+    {
+     "t0": 1.87,
+     "t1": 3.16,
+     "text": "!humb! !peshë! pa arsye,",
+     "y": 1470
+    },
+    {
+     "t0": 3.16,
+     "t1": 4.32,
+     "text": "!gëlltit! !me! !vështirësi,!",
+     "y": 1470
+    },
+    {
+     "t0": 4.32,
+     "t1": 6.13,
+     "text": "ose ke !jashtëqitje! !të! !zezë.!",
+     "y": 1470
+    }
+   ]
+  },
+  {
+   "dur": 4.414,
+   "visual": {
+    "type": "stomach",
+    "cy": 800,
+    "scale": 1.0,
+    "acid": 0.25,
+    "tumor": -2,
+    "scope": 0.0,
+    "labels": [
+     [
+      "Gastroskopia",
+      540,
+      300,
+      "blue",
+      0.1
+     ],
+     [
+      "biopsi: copë e vogël indi",
+      560,
+      1190,
+      "blue",
+      2.22,
+      [
+       -90,
+       120
+      ],
+      44
+     ]
+    ]
+   },
+   "captions": [
+    {
+     "t0": 0.2,
+     "t1": 1.91,
+     "text": "^Diagnoza^ bëhet me ^gastroskopi,^",
+     "y": 1470
+    },
+    {
+     "t0": 1.91,
+     "t1": 2.85,
+     "text": "ku merret një copë",
+     "y": 1470
+    },
+    {
+     "t0": 2.85,
+     "t1": 4.41,
+     "text": "e vogël *indi* për analizë.",
+     "y": 1470
+    }
+   ]
+  },
+  {
+   "dur": 4.078,
+   "visual": {
+    "type": "stomach",
+    "cy": 800,
+    "scale": 1.0,
+    "acid": 0.25,
+    "tumor": -2,
+    "tumor_size": 0.55,
+    "scope": -2,
+    "tumor_remove": 1.77,
+    "labels": [
+     [
+      "Zbulim i hershëm",
+      540,
+      300,
+      "green",
+      0.1
+     ],
+     [
+      "hiqet me endoskopi",
+      560,
+      1190,
+      "green",
+      1.77,
+      [
+       -90,
+       120
+      ]
+     ]
+    ]
+   },
+   "captions": [
+    {
+     "t0": 0.2,
+     "t1": 1.03,
+     "text": "Kur zbulohet *herët,*",
+     "y": 1470
+    },
+    {
+     "t0": 1.03,
+     "t1": 3.34,
+     "text": "tumori mund të +hiqet+ +gjatë+ +endoskopisë,+",
+     "y": 1470
+    },
+    {
+     "t0": 3.34,
+     "t1": 4.08,
+     "text": "+pa+ +operacion.+",
+     "y": 1470
+    }
+   ]
+  },
+  {
+   "dur": 4.361,
+   "visual": {
+    "type": "artcards",
+    "art": {
+     "type": "stomach",
+     "cy": 560,
+     "scale": 0.72,
+     "acid": 0.25,
+     "tumor": -2,
+     "tumor_size": 1.2
+    },
+    "y": 990,
+    "h": 120,
+    "gap": 16,
+    "fs": 46,
+    "items": [
+     {
+      "text": "Operacion",
+      "sub": "hiqet pjesa e stomakut",
+      "icon": "doctor",
+      "col": "teal",
+      "t": 0.76
+     },
+     {
+      "text": "Kimioterapi",
+      "sub": "para dhe pas operacionit",
+      "icon": "syringe",
+      "col": "green",
+      "t": 2.49
+     }
+    ]
+   },
+   "captions": [
+    {
+     "t0": 0.2,
+     "t1": 1.94,
+     "text": "Më vonë duhet ~operacion,~",
+     "y": 1500
+    },
+    {
+     "t0": 1.94,
+     "t1": 3.49,
+     "text": "zakonisht me +kimioterapi+",
+     "y": 1500
+    },
+    {
+     "t0": 3.49,
+     "t1": 4.36,
+     "text": "+para+ +dhe+ +pas+ +tij.+",
+     "y": 1500
+    }
+   ]
+  },
+  {
+   "dur": 10.958,
+   "visual": {
+    "type": "pills",
+    "title": "Ilaçet",
+    "top": 280,
+    "rowh": 230,
+    "name_fs": 60,
+    "note": {
+     "text": "kimioterapi në venë, në cikle",
+     "col": "green",
+     "t": 0.64
+    },
+    "items": [
+     {
+      "kind": "sachet",
+      "name": "fluorouracil",
+      "sub": "infuzion, sipas skemës",
+      "col": "green",
+      "pill_col": [
+       150,
+       200,
+       240
+      ],
+      "t": 1.79
+     },
+     {
+      "kind": "sachet",
+      "name": "oksaliplatin",
+      "sub": "infuzion, në cikle",
+      "sub2": "të përziera, lodhje, infeksione",
+      "sub2_col": "red",
+      "col": "green",
+      "pill_col": [
+       240,
+       210,
+       150
+      ],
+      "t": 2.92,
+      "sub2_t": 6.36
+     }
+    ],
+    "chips": [
+     {
+      "text": "vetëm sipas onkologut",
+      "col": "green",
+      "t": 9.7
+     }
+    ]
+   },
+   "captions": [
+    {
+     "t0": 0.2,
+     "t1": 1.49,
+     "text": "Ilaçet: +kimioterapia,+",
+     "y": 1530
+    },
+    {
+     "t0": 1.49,
+     "t1": 3.88,
+     "text": "p.sh. me +fluorouracil+ dhe +oksaliplatin,+",
+     "y": 1530
+    },
+    {
+     "t0": 3.88,
+     "t1": 5.62,
+     "text": "jepet në venë, në *cikle.*",
+     "y": 1530
+    },
+    {
+     "t0": 5.62,
+     "t1": 6.94,
+     "text": "Mund të japë !të! !përziera,!",
+     "y": 1530
+    },
+    {
+     "t0": 6.94,
+     "t1": 9.7,
+     "text": "!lodhje,! dhe ul mbrojtjen nga !infeksionet.!",
+     "y": 1530
+    },
+    {
+     "t0": 9.7,
+     "t1": 10.96,
+     "text": "+Vetëm+ +sipas+ +onkologut.+",
+     "y": 1530
+    }
+   ]
+  },
+  {
+   "dur": 4.987,
+   "visual": {
+    "type": "icongrid",
+    "title": "Mbrohu",
+    "title_col": "green",
+    "top": 330,
+    "cols": 2,
+    "size": 270,
+    "gap_x": 120,
+    "gap_y": 170,
+    "items": [
+     {
+      "num": "H.p.",
+      "label": "trajto Helikobakterin",
+      "col": "green",
+      "t": 0.66
+     },
+     {
+      "icon": "cig",
+      "cross": true,
+      "label": "pa duhan",
+      "col": "red",
+      "t": 1.95
+     },
+     {
+      "icon": "sugar",
+      "cross": true,
+      "label": "më pak kripë",
+      "col": "red",
+      "t": 3.46
+     },
+     {
+      "icon": "sausage",
+      "cross": true,
+      "label": "pa mish të tymosur",
+      "col": "red",
+      "t": 4.01
+     }
+    ]
+   },
+   "captions": [
+    {
+     "t0": 0.2,
+     "t1": 1.95,
+     "text": "Mbrohu: +trajto+ +Helikobakterin,+",
+     "y": 1560
+    },
+    {
+     "t0": 1.95,
+     "t1": 2.76,
+     "text": "!mos! !pi! !duhan,!",
+     "y": 1560
+    },
+    {
+     "t0": 2.76,
+     "t1": 4.01,
+     "text": "ha më pak *kripë* e",
+     "y": 1560
+    },
+    {
+     "t0": 4.01,
+     "t1": 4.99,
+     "text": "*mish* *të* *tymosur.*",
+     "y": 1560
+    }
+   ]
+  },
+  {
+   "dur": 5.817,
+   "visual": {
+    "type": "outro",
+    "send": true,
+    "l2": "Dërgoja dikujt",
+    "l1": "Ndiqe @digestive.explained",
+    "l2_t": 0.4,
+    "l1_t": 1.0,
+    "disc": "Informacion i përgjithshëm – nuk zëvendëson vizitën te mjeku."
+   },
+   "captions": [
+    {
+     "t0": 0.2,
+     "t1": 1.38,
+     "text": "Dikush në familjen tënde",
+     "y": 1380
+    },
+    {
+     "t0": 1.38,
+     "t1": 3.05,
+     "text": "ankohet *prej* *muajsh* për stomakun?",
+     "y": 1380
+    },
+    {
+     "t0": 3.05,
+     "t1": 5.82,
+     "text": "Dërgoja këtë video.",
+     "y": 1380
+    }
+   ]
+  }
+ ],
+ "voiceover": "../audio/11_kanceri_stomakut_vo.mp3"
+}

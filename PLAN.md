@@ -1,5 +1,7 @@
 # Plani i temave – @digestive.explained
 
+Para një teme të re: kontrollo edhe postimet e vjetra në Instagram (para tabelës): ascit, pankreatiti akut, gur në kanalin e tëmthit/zverdhje, hepatiti B, fryrja e barkut, gjakderdhja gastrointestinale, anemia (rasti i Anës) janë publikuar tashmë.
+
 Postim: E diel & e mërkurë, 18:00 (Europe/Berlin), përmes Metricool. Gjuha: shqip.
 Stili: hook që frikëson në fillim, titra me ngjyra, zgjidhje/lajm i mirë në fund, disclaimer.
 
@@ -14,4 +16,5 @@ Stili: hook që frikëson në fillim, titra me ngjyra, zgjidhje/lajm i mirë në
 | 7 | Kontrolli për kancerin e zorrës | i krijuar – planifikuar 23.12.2026 18:00 |
 | 8 | Ilaçet për dhimbje dhe plaga e stomakut | i krijuar – planifikuar 03.01.2027 18:00 |
 | 9 | Gurët në tëmth | i krijuar – planifikuar 30.12.2026 18:00 |
-| 10 | Pankreatiti akut – kujdes në festa | i krijuar – planifikuar 27.12.2026 18:00 |
+| 10 | Pankreatiti akut – kujdes në festa | i krijuar – nuk publikohet (pankreatiti u publikua më parë në Instagram) |
+| 11 | Kanceri i stomakut | i krijuar – planifikuar 27.12.2026 18:00 |
