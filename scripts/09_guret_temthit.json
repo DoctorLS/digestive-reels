@@ -1,0 +1,679 @@
+{
+ "title": "Gurët në tëmth",
+ "scenes": [
+  {
+   "dur": 3.145,
+   "visual": {
+    "type": "hook",
+    "bg": "red",
+    "art": "gallbladder",
+    "big": "1 NË 10",
+    "big_y": 1170
+   },
+   "captions": [
+    {
+     "t0": 0.0,
+     "t1": 1.81,
+     "text": "Mund të kesh *gurë* *në* *tëmth…*",
+     "y": 1400
+    },
+    {
+     "t0": 1.81,
+     "t1": 3.15,
+     "text": "dhe !të! !mos! !e! !dish! për vite.",
+     "y": 1400
+    }
+   ]
+  },
+  {
+   "dur": 4.336,
+   "visual": {
+    "type": "gallbladder",
+    "cy": 820,
+    "scale": 1.0,
+    "stones": 5,
+    "stones_t": 0.6,
+    "bile": true,
+    "badge": {
+     "text": "1 në 10 të rritur",
+     "t": 0.47,
+     "col": "orange",
+     "y": 290
+    },
+    "labels": [
+     [
+      "mëlçia",
+      830,
+      470,
+      "teal",
+      1.9,
+      [
+       160,
+       -290
+      ]
+     ],
+     [
+      "tëmthi",
+      230,
+      1130,
+      "green",
+      1.9,
+      [
+       -175,
+       70
+      ]
+     ],
+     [
+      "lëngu i verdhë",
+      790,
+      1180,
+      "orange",
+      2.66,
+      [
+       40,
+       80
+      ]
+     ]
+    ]
+   },
+   "captions": [
+    {
+     "t0": 0.2,
+     "t1": 1.08,
+     "text": "*Rreth* *një* *në* *dhjetë*",
+     "y": 1440
+    },
+    {
+     "t0": 1.08,
+     "t1": 1.9,
+     "text": "të rritur i ka.",
+     "y": 1440
+    },
+    {
+     "t0": 1.9,
+     "t1": 3.04,
+     "text": "~Tëmthi~ ruan *lëngun* *e*",
+     "y": 1440
+    },
+    {
+     "t0": 3.04,
+     "t1": 4.34,
+     "text": "*verdhë* që tret yndyrën.",
+     "y": 1440
+    }
+   ]
+  },
+  {
+   "dur": 6.3,
+   "visual": {
+    "type": "icongrid",
+    "title": "Më shpesh",
+    "title_col": "orange",
+    "top": 300,
+    "cols": 2,
+    "size": 250,
+    "gap_x": 110,
+    "gap_y": 160,
+    "items": [
+     {
+      "icon": "woman",
+      "label": "gratë",
+      "col": "orange",
+      "t": 2.65
+     },
+     {
+      "num": "40+",
+      "label": "mosha",
+      "col": "orange",
+      "t": 3.3
+     },
+     {
+      "icon": "scale",
+      "label": "mbipeshë",
+      "col": "red",
+      "t": 4.23
+     },
+     {
+      "icon": "scale",
+      "label": "dobësim",
+      "sub": "i shpejtë",
+      "col": "red",
+      "t": 5.21
+     }
+    ]
+   },
+   "captions": [
+    {
+     "t0": 0.2,
+     "t1": 1.2,
+     "text": "~Gurët~ krijohen kur",
+     "y": 1500
+    },
+    {
+     "t0": 1.2,
+     "t1": 2.01,
+     "text": "ky lëng *trashet:*",
+     "y": 1500
+    },
+    {
+     "t0": 2.01,
+     "t1": 3.19,
+     "text": "më shpesh te *gratë,*",
+     "y": 1500
+    },
+    {
+     "t0": 3.19,
+     "t1": 4.05,
+     "text": "pas *dyzet* *vjeç,*",
+     "y": 1500
+    },
+    {
+     "t0": 4.05,
+     "t1": 4.83,
+     "text": "me *mbipeshë,*",
+     "y": 1500
+    },
+    {
+     "t0": 4.83,
+     "t1": 6.3,
+     "text": "ose pas *dobësimit* *të* *shpejtë.*",
+     "y": 1500
+    }
+   ]
+  },
+  {
+   "dur": 7.169,
+   "visual": {
+    "type": "gallbladder",
+    "cy": 800,
+    "scale": 1.05,
+    "stones": 6,
+    "stones_t": -1,
+    "block": 2.61,
+    "labels": [
+     [
+      "shumica: asgjë",
+      540,
+      290,
+      "teal",
+      0.1
+     ],
+     [
+      "gur",
+      830,
+      520,
+      "red",
+      3.41,
+      [
+       -62,
+       -150
+      ]
+     ],
+     [
+      "dhimbje djathtas nën brinjë",
+      540,
+      1210,
+      "red",
+      3.75,
+      [
+       -160,
+       40
+      ],
+      44
+     ]
+    ]
+   },
+   "captions": [
+    {
+     "t0": 0.2,
+     "t1": 1.9,
+     "text": "*Shumica* *nuk* *ndiejnë* *asgjë.*",
+     "y": 1470
+    },
+    {
+     "t0": 1.9,
+     "t1": 3.59,
+     "text": "Por kur një ~gur~ !bllokon! !daljen,!",
+     "y": 1470
+    },
+    {
+     "t0": 3.59,
+     "t1": 4.55,
+     "text": "vjen !dhimbje! !e! !fortë!",
+     "y": 1470
+    },
+    {
+     "t0": 4.55,
+     "t1": 5.86,
+     "text": "!djathtas! !nën! !brinjë,!",
+     "y": 1470
+    },
+    {
+     "t0": 5.86,
+     "t1": 7.17,
+     "text": "shpesh pas ushqimit me *yndyrë.*",
+     "y": 1470
+    }
+   ]
+  },
+  {
+   "dur": 4.9,
+   "visual": {
+    "type": "icongrid",
+    "title": "Shko menjëherë te mjeku",
+    "title_col": "red",
+    "top": 380,
+    "cols": 3,
+    "size": 270,
+    "gap_x": 50,
+    "gap_y": 170,
+    "items": [
+     {
+      "icon": "thermo",
+      "label": "ethe",
+      "col": "red",
+      "t": 0.2
+     },
+     {
+      "icon": "eye",
+      "label": "sy të verdhë",
+      "col": "orange",
+      "t": 0.51
+     },
+     {
+      "icon": "alarm",
+      "label": "dhimbje",
+      "sub": "që nuk kalon",
+      "col": "red",
+      "t": 2.44
+     }
+    ]
+   },
+   "captions": [
+    {
+     "t0": 0.2,
+     "t1": 2.28,
+     "text": "!Ethe,! *sy* *ose* *lëkurë* *e* *verdhë,*",
+     "y": 1440
+    },
+    {
+     "t0": 2.28,
+     "t1": 3.37,
+     "text": "ose !dhimbje! që nuk kalon:",
+     "y": 1440
+    },
+    {
+     "t0": 3.37,
+     "t1": 4.9,
+     "text": "shko !menjëherë! te mjeku.",
+     "y": 1440
+    }
+   ]
+  },
+  {
+   "dur": 2.351,
+   "visual": {
+    "type": "gallbladder",
+    "cy": 820,
+    "scale": 1.0,
+    "stones": 6,
+    "stones_t": -1,
+    "probe": true,
+    "probe_s": 0.8,
+    "labels": [
+     [
+      "Ekografia",
+      540,
+      290,
+      "blue",
+      0.1
+     ],
+     [
+      "gurët",
+      250,
+      1180,
+      "orange",
+      0.6,
+      [
+       -160,
+       60
+      ]
+     ]
+    ]
+   },
+   "captions": [
+    {
+     "t0": 0.2,
+     "t1": 1.31,
+     "text": "~Gurët~ shihen lehtë me",
+     "y": 1470
+    },
+    {
+     "t0": 1.31,
+     "t1": 2.35,
+     "text": "^ekografi^ ^të^ ^barkut.^",
+     "y": 1470
+    }
+   ]
+  },
+  {
+   "dur": 6.742,
+   "visual": {
+    "type": "gallbladder",
+    "cy": 820,
+    "scale": 1.0,
+    "stones": 5,
+    "stones_t": -1,
+    "lap": 3.78,
+    "labels": [
+     [
+      "pa simptoma: zakonisht pa trajtim",
+      540,
+      290,
+      "teal",
+      0.54,
+      null,
+      42
+     ],
+     [
+      "laparoskopi",
+      800,
+      1180,
+      "green",
+      4.3,
+      [
+       330,
+       470
+      ]
+     ]
+    ]
+   },
+   "captions": [
+    {
+     "t0": 0.2,
+     "t1": 1.26,
+     "text": "Gurët *pa* *simptoma*",
+     "y": 1530
+    },
+    {
+     "t0": 1.26,
+     "t1": 2.73,
+     "text": "zakonisht *nuk* *trajtohen.*",
+     "y": 1530
+    },
+    {
+     "t0": 2.73,
+     "t1": 3.78,
+     "text": "Nëse japin dhimbje,",
+     "y": 1530
+    },
+    {
+     "t0": 3.78,
+     "t1": 5.26,
+     "text": "~tëmthi~ +hiqet+ +me+ +laparoskopi.+",
+     "y": 1530
+    },
+    {
+     "t0": 5.26,
+     "t1": 6.74,
+     "text": "+Pa+ +tëmth+ +jeton+ +normalisht.+",
+     "y": 1530
+    }
+   ]
+  },
+  {
+   "dur": 8.047,
+   "visual": {
+    "type": "pills",
+    "title": "Ilaçet",
+    "top": 290,
+    "rowh": 230,
+    "name_fs": 62,
+    "items": [
+     {
+      "kind": "tablet",
+      "name": "diklofenak",
+      "sub": "kundër dhimbjes, pak ditë",
+      "sub2": "mund të irritojë stomakun",
+      "sub2_col": "red",
+      "col": "green",
+      "pill_col": [
+       250,
+       214,
+       120
+      ],
+      "t": 1.99,
+      "sub2_t": 4.51
+     },
+     {
+      "kind": "tablet",
+      "name": "metamizol",
+      "sub": "kundër dhimbjes, pak ditë",
+      "col": "green",
+      "pill_col": [
+       240,
+       242,
+       248
+      ],
+      "t": 3.01
+     },
+     {
+      "kind": "capsule",
+      "name": "antibiotikë",
+      "sub": "kur tëmthi inflamohet",
+      "col": "green",
+      "pill_col": [
+       120,
+       190,
+       240
+      ],
+      "t": 6.64
+     }
+    ]
+   },
+   "captions": [
+    {
+     "t0": 0.2,
+     "t1": 1.52,
+     "text": "Ilaçet: për dhimbjen,",
+     "y": 1530
+    },
+    {
+     "t0": 1.52,
+     "t1": 1.99,
+     "text": "mjeku jep",
+     "y": 1530
+    },
+    {
+     "t0": 1.99,
+     "t1": 3.82,
+     "text": "+diklofenak+ ose +metamizol,+",
+     "y": 1530
+    },
+    {
+     "t0": 3.82,
+     "t1": 4.51,
+     "text": "për *pak* *ditë.*",
+     "y": 1530
+    },
+    {
+     "t0": 4.51,
+     "t1": 6.64,
+     "text": "~Diklofenaku~ mund ta !irritojë! !stomakun.!",
+     "y": 1530
+    },
+    {
+     "t0": 6.64,
+     "t1": 8.05,
+     "text": "Për inflamacion, +antibiotikë.+",
+     "y": 1530
+    }
+   ]
+  },
+  {
+   "dur": 7.654,
+   "visual": {
+    "type": "artcards",
+    "title": "Shkrirja e gurëve?",
+    "title_col": "orange",
+    "title_y": 270,
+    "art": {
+     "type": "gallbladder",
+     "cy": 640,
+     "scale": 0.62,
+     "stones": 4,
+     "stones_t": -1,
+     "bile": true
+    },
+    "y": 900,
+    "h": 108,
+    "gap": 12,
+    "fs": 42,
+    "items": [
+     {
+      "text": "acid ursodeoksikolik",
+      "sub": "vetëm gurë të vegjël, rrallë",
+      "icon": "pill",
+      "col": "green",
+      "t": 0.39
+     },
+     {
+      "text": "Gurët shpesh kthehen",
+      "icon": "warn",
+      "col": "orange",
+      "t": 3.88
+     },
+     {
+      "text": "Asnjë çaj nuk i shkrin gurët",
+      "icon": "tea",
+      "cross": true,
+      "col": "red",
+      "t": 4.58
+     },
+     {
+      "text": "Vetëm me rekomandim të mjekut",
+      "icon": "doctor",
+      "col": "green",
+      "t": 6.16
+     }
+    ]
+   },
+   "captions": [
+    {
+     "t0": 0.2,
+     "t1": 1.44,
+     "text": "+Acidi+ +ursodeoksikolik+",
+     "y": 1560
+    },
+    {
+     "t0": 1.44,
+     "t1": 2.89,
+     "text": "tret *vetëm* *gurë* *të* *vegjël,*",
+     "y": 1560
+    },
+    {
+     "t0": 2.89,
+     "t1": 4.58,
+     "text": "*rrallë,* dhe ata !kthehen.!",
+     "y": 1560
+    },
+    {
+     "t0": 4.58,
+     "t1": 6.16,
+     "text": "!Asnjë! !çaj! nuk i shkrin gurët.",
+     "y": 1560
+    },
+    {
+     "t0": 6.16,
+     "t1": 7.65,
+     "text": "+Vetëm+ +me+ +rekomandim+ +të+ +mjekut.+",
+     "y": 1560
+    }
+   ]
+  },
+  {
+   "dur": 3.129,
+   "visual": {
+    "type": "icongrid",
+    "title": "Shmang",
+    "title_col": "red",
+    "top": 400,
+    "cols": 2,
+    "size": 310,
+    "gap_x": 110,
+    "gap_y": 170,
+    "label_fs": 46,
+    "items": [
+     {
+      "icon": "burger",
+      "cross": true,
+      "label": "vakte të mëdha",
+      "sub": "me yndyrë",
+      "col": "red",
+      "t": 0.52
+     },
+     {
+      "icon": "scale",
+      "cross": true,
+      "label": "dieta drastike",
+      "col": "red",
+      "t": 1.98
+     }
+    ]
+   },
+   "captions": [
+    {
+     "t0": 0.2,
+     "t1": 0.91,
+     "text": "!Shmang! vaktet e",
+     "y": 1440
+    },
+    {
+     "t0": 0.91,
+     "t1": 1.73,
+     "text": "!mëdha! !me! !yndyrë!",
+     "y": 1440
+    },
+    {
+     "t0": 1.73,
+     "t1": 3.13,
+     "text": "dhe !dietat! !drastike.!",
+     "y": 1440
+    }
+   ]
+  },
+  {
+   "dur": 5.727,
+   "visual": {
+    "type": "outro",
+    "send": true,
+    "l2": "Dërgoja dikujt",
+    "l1": "Ndiqe @digestive.explained",
+    "l2_t": 0.4,
+    "l1_t": 1.0,
+    "disc": "Informacion i përgjithshëm – nuk zëvendëson vizitën te mjeku."
+   },
+   "captions": [
+    {
+     "t0": 0.2,
+     "t1": 1.29,
+     "text": "Dikush në familjen tënde",
+     "y": 1380
+    },
+    {
+     "t0": 1.29,
+     "t1": 2.98,
+     "text": "ka *dhimbje* *nën* *brinjë* pas *ngrënies?*",
+     "y": 1380
+    },
+    {
+     "t0": 2.98,
+     "t1": 5.73,
+     "text": "Dërgoja këtë video.",
+     "y": 1380
+    }
+   ]
+  }
+ ],
+ "voiceover": "../audio/09_guret_temthit_vo.mp3"
+}

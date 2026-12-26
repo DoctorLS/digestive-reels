@@ -4,7 +4,8 @@ Usage: python3 make_reel.py script.json out.mp4
 Captions: *word* = orange keyword, ~word~ = teal term, !word! = red danger, +word+ = green treatment, ^word^ = blue test.
 Visual types: hook (art: flame|colon|torso|liver|bread), organs, cells, list, outro (send:true), colon, wall, cards, bignum, cups, torso,
 gutbrain, liver (stages/probe), people, pills (medication), villi, artcards (art + cards), bigicons, versus  (new ones in visuals_extra.py),
-rectum, bloodtypes, polypseq, fit, icongrid (visuals_gi.py); hook art also rectum.
+rectum, bloodtypes, polypseq, fit, icongrid (visuals_gi.py); hook art also rectum;
+stomach, gallbladder (visuals_upper.py); hook art also stomach, gallbladder (options via "art_opts").
 Still: python3 make_reel.py --still script.json SCENE TIME out.png
 """
 import json, math, os, subprocess, sys, random
@@ -896,6 +897,13 @@ def frame(sc, t):
         elif art == "rectum":
             import visuals_gi
             img = visuals_gi.draw_rectum(img, t, {"cy": 560, "scale": 0.8, "swell": 0.9, "bleed": 0.0, "pulse": 0.1}, dur)
+        elif art == "stomach":
+            import visuals_upper
+            img = visuals_upper.draw_stomach(img, t, {"cy": 640, "scale": 0.92, "acid": 0.45, "ulcer": -1.0, "ulcer_grow": 0.01, "glow": True,
+                                                      "pills": [-0.9, -0.2, 0.5, 1.2, 1.9, 2.6], **v.get("art_opts", {})}, dur)
+        elif art == "gallbladder":
+            import visuals_upper
+            img = visuals_upper.draw_gallbladder(img, t, {"cy": 640, "scale": 1.0, "stones": 8, "stones_t": -1, "inflamed": 0.0, **v.get("art_opts", {})}, dur)
         elif art == "torso":
             img = draw_torso(img, t, {"cy": 600, "scale": 0.82, "glow": {"y": 150, "r": 150, "strength": 0.9}, "bloat": True, "irritated": 0.6})
         else:
@@ -977,7 +985,7 @@ def frame(sc, t):
         img = _vx().draw_versus(img, t, v)
     elif kind == "bread":
         img = _vx().draw_bread(img, t, v)
-    elif kind in ("rectum", "bloodtypes", "polypseq", "fit", "icongrid"):
+    elif kind in ("rectum", "bloodtypes", "polypseq", "fit", "icongrid", "stomach", "gallbladder"):
         img = _vx().draw_art(img, t, v, dur)
     if not v.get("flat"):
         img = polish(img, base, t, dur, sc)
