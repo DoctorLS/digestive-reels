@@ -14,7 +14,8 @@ Stili: hook që frikëson në fillim, titra me ngjyra, zgjidhje/lajm i mirë në
 | 5 | Celiakia vs. intoleranca ndaj glutenit | i krijuar – planifikuar 16.12.2026 18:00 |
 | 6 | Gjak në jashtëqitje – hemorroide apo më shumë? | i krijuar – planifikuar 20.12.2026 18:00 |
 | 7 | Kontrolli për kancerin e zorrës | i krijuar – planifikuar 23.12.2026 18:00 |
-| 8 | Ilaçet për dhimbje dhe plaga e stomakut | i krijuar – planifikuar 03.01.2027 18:00 |
-| 9 | Gurët në tëmth | i krijuar – planifikuar 30.12.2026 18:00 |
+| 8 | Ilaçet për dhimbje dhe plaga e stomakut | i krijuar – planifikuar 06.01.2027 18:00 |
+| 9 | Gurët në tëmth | i krijuar – planifikuar 03.01.2027 18:00 |
 | 10 | Pankreatiti akut – kujdes në festa | i krijuar – nuk publikohet (pankreatiti u publikua më parë në Instagram) |
 | 11 | Kanceri i stomakut | i krijuar – planifikuar 27.12.2026 18:00 |
+| 12 | Crohn – 5 shenja alarmi (3D, zëri Brian) | i krijuar – planifikuar 30.12.2026 18:00 |
