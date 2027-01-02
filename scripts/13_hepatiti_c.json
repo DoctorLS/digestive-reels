@@ -1,0 +1,588 @@
+{
+ "title": "Hepatiti C",
+ "scenes": [
+  {
+   "dur": 4.551,
+   "visual": {
+    "type": "hook",
+    "bg": "red",
+    "art": "virusliver",
+    "big": "PA SIMPTOMA?",
+    "big_y": 1060,
+    "art_opts": {
+     "cy": 620,
+     "scale": 1.05,
+     "viruses": 12
+    }
+   },
+   "captions": [
+    {
+     "t0": 0.0,
+     "t1": 1.24,
+     "text": "Një *virus* mund ta !dëmtojë!",
+     "y": 1430
+    },
+    {
+     "t0": 1.24,
+     "t1": 3.01,
+     "text": "*mëlçinë* tënde për njëzet vjet…",
+     "y": 1430
+    },
+    {
+     "t0": 3.01,
+     "t1": 4.55,
+     "text": "dhe ti nuk ndien asgjë.",
+     "y": 1430
+    }
+   ]
+  },
+  {
+   "dur": 7.111,
+   "visual": {
+    "type": "icongrid",
+    "title": "Hepatiti C",
+    "title_col": "teal",
+    "top": 290,
+    "cols": 2,
+    "size": 260,
+    "gap_x": 110,
+    "gap_y": 170,
+    "items": [
+     {
+      "icon": "bloodbag",
+      "label": "transfuzione",
+      "sub": "të vjetra",
+      "col": "red",
+      "t": 2.47
+     },
+     {
+      "icon": "syringe",
+      "label": "gjilpëra",
+      "col": "red",
+      "t": 3.63
+     },
+     {
+      "icon": "tattoo",
+      "label": "tatuazhe",
+      "col": "orange",
+      "t": 4.31
+     },
+     {
+      "icon": "tools",
+      "label": "instrumente",
+      "sub": "të pasterilizuara",
+      "col": "orange",
+      "t": 5.42
+     }
+    ]
+   },
+   "captions": [
+    {
+     "t0": 0.2,
+     "t1": 1.06,
+     "text": "Quhet ~hepatiti~ ~C.~",
+     "y": 1500
+    },
+    {
+     "t0": 1.06,
+     "t1": 2.14,
+     "text": "Kalon përmes !gjakut:!",
+     "y": 1500
+    },
+    {
+     "t0": 2.14,
+     "t1": 3.63,
+     "text": "nga *transfuzionet* e vjetra,",
+     "y": 1500
+    },
+    {
+     "t0": 3.63,
+     "t1": 5.07,
+     "text": "*gjilpërat,* *tatuazhet,*",
+     "y": 1500
+    },
+    {
+     "t0": 5.07,
+     "t1": 7.11,
+     "text": "ose instrumentet e !pasterilizuara.!",
+     "y": 1500
+    }
+   ]
+  },
+  {
+   "dur": 5.666,
+   "visual": {
+    "type": "virusliver",
+    "cy": 760,
+    "scale": 1.1,
+    "stage": "inflamed",
+    "stages": [
+     [
+      3.54,
+      "cirrhosis"
+     ]
+    ],
+    "virus_t": -3,
+    "viruses": 12,
+    "vessel": true,
+    "labels": [
+     {
+      "text": "inflamacion",
+      "x": 300,
+      "y": 400,
+      "col": "orange",
+      "t": 0.67
+     },
+     {
+      "text": "cirrozë",
+      "x": 800,
+      "y": 400,
+      "col": "red",
+      "t": 3.54
+     },
+     {
+      "text": "kancer i mëlçisë",
+      "x": 540,
+      "y": 1210,
+      "col": "red",
+      "t": 4.71
+     }
+    ]
+   },
+   "captions": [
+    {
+     "t0": 0.2,
+     "t1": 2.18,
+     "text": "Virusi e !inflamon! mëlçinë *ngadalë.*",
+     "y": 1470
+    },
+    {
+     "t0": 2.18,
+     "t1": 3.54,
+     "text": "Me vite krijohen !plagë:!",
+     "y": 1470
+    },
+    {
+     "t0": 3.54,
+     "t1": 4.16,
+     "text": "!cirrozë,!",
+     "y": 1470
+    },
+    {
+     "t0": 4.16,
+     "t1": 5.67,
+     "text": "madje edhe !kancer! i mëlçisë.",
+     "y": 1470
+    }
+   ]
+  },
+  {
+   "dur": 6.662,
+   "visual": {
+    "type": "labtest",
+    "title": "Si zbulohet?",
+    "title_col": "blue",
+    "top": 290,
+    "fill_t": 1.87,
+    "mag_t": 2.22,
+    "ab_t": 4.01,
+    "rna_t": 5.09,
+    "labels": [
+     {
+      "text": "shumica: pa shenja",
+      "x": 600,
+      "y": 955,
+      "col": "orange",
+      "t": 0.1,
+      "fs": 42
+     }
+    ],
+    "cards_y": 1020,
+    "h": 125,
+    "gap": 20,
+    "fs": 48,
+    "items": [
+     {
+      "text": "Antitrupat anti-HCV",
+      "icon": "blood",
+      "col": "blue",
+      "t": 4.01
+     },
+     {
+      "text": "Virusi në gjak",
+      "sub": "HCV-RNA",
+      "icon": "virus",
+      "col": "blue",
+      "t": 5.09
+     }
+    ]
+   },
+   "captions": [
+    {
+     "t0": 0.2,
+     "t1": 1.87,
+     "text": "Shumica nuk kanë *asnjë* *shenjë.*",
+     "y": 1500
+    },
+    {
+     "t0": 1.87,
+     "t1": 3.46,
+     "text": "Vetëm një ^analizë^ ^gjaku^ e zbulon:",
+     "y": 1500
+    },
+    {
+     "t0": 3.46,
+     "t1": 4.62,
+     "text": "së pari ^antitrupat,^",
+     "y": 1500
+    },
+    {
+     "t0": 4.62,
+     "t1": 6.66,
+     "text": "pastaj ^testi^ që mat vetë virusin.",
+     "y": 1500
+    }
+   ]
+  },
+  {
+   "dur": 6.693,
+   "visual": {
+    "type": "virusliver",
+    "cy": 700,
+    "scale": 1.05,
+    "stage": "inflamed",
+    "stages": [
+     [
+      1.82,
+      "healthy"
+     ]
+    ],
+    "virus_t": -3,
+    "viruses": 12,
+    "cure_t": 1.44,
+    "labels": [
+     {
+      "text": "8–12 javë tableta",
+      "x": 540,
+      "y": 380,
+      "col": "green",
+      "t": 2.56,
+      "fs": 52
+     }
+    ],
+    "badge": {
+     "text": "> 95% shërohen",
+     "y": 1070,
+     "t": 4.65,
+     "col": "green",
+     "fs": 80
+    }
+   },
+   "captions": [
+    {
+     "t0": 0.2,
+     "t1": 0.97,
+     "text": "+Lajmi+ +i+ +mirë:+",
+     "y": 1470
+    },
+    {
+     "t0": 0.97,
+     "t1": 2.45,
+     "text": "hepatiti C sot +shërohet.+",
+     "y": 1470
+    },
+    {
+     "t0": 2.45,
+     "t1": 3.47,
+     "text": "Me *tableta* për tetë",
+     "y": 1470
+    },
+    {
+     "t0": 3.47,
+     "t1": 4.65,
+     "text": "deri në *dymbëdhjetë* *javë,*",
+     "y": 1470
+    },
+    {
+     "t0": 4.65,
+     "t1": 5.98,
+     "text": "shërohen +mbi+ +nëntëdhjetë+",
+     "y": 1470
+    },
+    {
+     "t0": 5.98,
+     "t1": 6.69,
+     "text": "+e+ +pesë+ +për+ +qind.+",
+     "y": 1470
+    }
+   ]
+  },
+  {
+   "dur": 13.599,
+   "visual": {
+    "type": "pills",
+    "title": "Ilaçet",
+    "top": 290,
+    "rowh": 210,
+    "name_fs": 62,
+    "note": {
+     "text": "antivirale – tableta",
+     "col": "green",
+     "t": 0.58
+    },
+    "items": [
+     {
+      "kind": "tablet",
+      "name": "sofosbuvir",
+      "sub": "+ velpatasvir · 12 javë",
+      "col": "green",
+      "pill_col": [
+       236,
+       150,
+       170
+      ],
+      "t": 1.68
+     },
+     {
+      "kind": "tablet",
+      "name": "glekaprevir",
+      "sub": "+ pibrentasvir · 8 javë",
+      "col": "green",
+      "pill_col": [
+       250,
+       200,
+       120
+      ],
+      "t": 3.57
+     }
+    ],
+    "chips": [
+     {
+      "text": "kujdes: amiodaroni, kantarioni",
+      "col": "red",
+      "t": 8.39
+     },
+     {
+      "text": "ilaçet për acidin – pyet mjekun",
+      "col": "red",
+      "t": 9.04
+     },
+     {
+      "text": "vetëm me rekomandim të mjekut",
+      "col": "green",
+      "t": 10.83
+     },
+     {
+      "text": "mos e ndërprit vetë",
+      "col": "orange",
+      "t": 12.6
+     }
+    ]
+   },
+   "captions": [
+    {
+     "t0": 0.2,
+     "t1": 1.68,
+     "text": "Ilaçet janë +antivirale:+",
+     "y": 1500
+    },
+    {
+     "t0": 1.68,
+     "t1": 3.36,
+     "text": "+sofosbuvir+ me +velpatasvir,+",
+     "y": 1500
+    },
+    {
+     "t0": 3.36,
+     "t1": 5.48,
+     "text": "ose +glekaprevir+ me +pibrentasvir.+",
+     "y": 1500
+    },
+    {
+     "t0": 5.48,
+     "t1": 6.91,
+     "text": "Zakonisht tolerohen *mirë,*",
+     "y": 1500
+    },
+    {
+     "t0": 6.91,
+     "t1": 8.39,
+     "text": "por kujdes nga !ndërveprimet:!",
+     "y": 1500
+    },
+    {
+     "t0": 8.39,
+     "t1": 9.04,
+     "text": "!amiodaroni,!",
+     "y": 1500
+    },
+    {
+     "t0": 9.04,
+     "t1": 10.83,
+     "text": "ilaçet për acidin dhe ~kantarioni.~",
+     "y": 1500
+    },
+    {
+     "t0": 10.83,
+     "t1": 12.5,
+     "text": "+Vetëm+ +me+ +rekomandim+ +të+ +mjekut,+",
+     "y": 1500
+    },
+    {
+     "t0": 12.5,
+     "t1": 13.6,
+     "text": "dhe !mos! !e! !ndërprit! vetë.",
+     "y": 1500
+    }
+   ]
+  },
+  {
+   "dur": 4.136,
+   "visual": {
+    "type": "icongrid",
+    "title": "Gjatë terapisë",
+    "title_col": "orange",
+    "top": 290,
+    "cols": 2,
+    "size": 270,
+    "gap_x": 120,
+    "gap_y": 170,
+    "items": [
+     {
+      "icon": "glass",
+      "cross": true,
+      "label": "pa alkool",
+      "col": "red",
+      "t": 0.94
+     },
+     {
+      "icon": "razor",
+      "cross": true,
+      "label": "mos e nda briskun",
+      "col": "red",
+      "t": 2.47
+     },
+     {
+      "icon": "toothbrush",
+      "cross": true,
+      "label": "as furçën e dhëmbëve",
+      "col": "red",
+      "t": 3.15
+     }
+    ]
+   },
+   "captions": [
+    {
+     "t0": 0.2,
+     "t1": 1.85,
+     "text": "Gjatë terapisë mos pi !alkool,!",
+     "y": 1500
+    },
+    {
+     "t0": 1.85,
+     "t1": 2.91,
+     "text": "dhe *mos* *e* *nda* !briskun!",
+     "y": 1500
+    },
+    {
+     "t0": 2.91,
+     "t1": 4.14,
+     "text": "ose !furçën! e dhëmbëve.",
+     "y": 1500
+    }
+   ]
+  },
+  {
+   "dur": 5.348,
+   "visual": {
+    "type": "artcards",
+    "art": {
+     "type": "liver",
+     "cy": 640,
+     "scale": 0.8,
+     "stage": "healthy",
+     "probe": true,
+     "probe_s": 0.75
+    },
+    "y": 930,
+    "h": 150,
+    "gap": 30,
+    "items": [
+     {
+      "text": "Testi i virusit",
+      "sub": "12 javë pas terapisë",
+      "icon": "virus",
+      "col": "blue",
+      "t": 0.2
+     },
+     {
+      "text": "Ekografi çdo 6 muaj",
+      "sub": "nëse ke cirrozë",
+      "icon": "probe",
+      "col": "blue",
+      "t": 3.89
+     }
+    ]
+   },
+   "captions": [
+    {
+     "t0": 0.2,
+     "t1": 1.91,
+     "text": "*Dymbëdhjetë* *javë* pas terapisë,",
+     "y": 1500
+    },
+    {
+     "t0": 1.91,
+     "t1": 2.89,
+     "text": "^testohu^ ^përsëri.^",
+     "y": 1500
+    },
+    {
+     "t0": 2.89,
+     "t1": 3.89,
+     "text": "Nëse ke !cirrozë,!",
+     "y": 1500
+    },
+    {
+     "t0": 3.89,
+     "t1": 5.35,
+     "text": "bëj ^ekografi^ çdo gjashtë muaj.",
+     "y": 1500
+    }
+   ]
+  },
+  {
+   "dur": 5.734,
+   "visual": {
+    "type": "outro",
+    "send": true,
+    "l2": "Dërgoja dikujt",
+    "l1": "Ndiqe @digestive.explained",
+    "l2_t": 0.4,
+    "l1_t": 1.0,
+    "disc": "Informacion i përgjithshëm – nuk zëvendëson vizitën te mjeku."
+   },
+   "captions": [
+    {
+     "t0": 0.2,
+     "t1": 1.19,
+     "text": "Dikush në familjen tënde",
+     "y": 1380
+    },
+    {
+     "t0": 1.19,
+     "t1": 3.09,
+     "text": "ka bërë *transfuzion* para shumë vitesh?",
+     "y": 1380
+    },
+    {
+     "t0": 3.09,
+     "t1": 5.73,
+     "text": "Dërgoja këtë video.",
+     "y": 1380
+    }
+   ]
+  }
+ ],
+ "voiceover": "../audio/13_hepatiti_c_vo.mp3"
+}

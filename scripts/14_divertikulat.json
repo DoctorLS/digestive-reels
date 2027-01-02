@@ -1,0 +1,680 @@
+{
+ "title": "Divertikulat",
+ "scenes": [
+  {
+   "dur": 5.646,
+   "visual": {
+    "type": "hook",
+    "bg": "red",
+    "art": "diverticula",
+    "big": "1 NË 2",
+    "big_y": 1150,
+    "art_opts": {
+     "cy": 600,
+     "s": 0.9
+    }
+   },
+   "captions": [
+    {
+     "t0": 0.0,
+     "t1": 2.08,
+     "text": "Pas moshës *gjashtëdhjetë,* gati *gjysma*",
+     "y": 1440
+    },
+    {
+     "t0": 2.08,
+     "t1": 3.2,
+     "text": "e njerëzve kanë !xhepa!",
+     "y": 1440
+    },
+    {
+     "t0": 3.2,
+     "t1": 4.17,
+     "text": "të vegjël në zorrë…",
+     "y": 1440
+    },
+    {
+     "t0": 4.17,
+     "t1": 5.65,
+     "text": "dhe shumica nuk e dinë.",
+     "y": 1440
+    }
+   ]
+  },
+  {
+   "dur": 5.107,
+   "visual": {
+    "type": "diverticula",
+    "cy": 730,
+    "s": 0.95,
+    "pouch_t": 0.56,
+    "pouch_gap": 0.2,
+    "labels": [
+     {
+      "text": "divertikula",
+      "x": 820,
+      "y": 330,
+      "col": "orange",
+      "t": 1.1600000000000001,
+      "pouch": 2
+     },
+     {
+      "text": "zorra e trashë",
+      "x": 280,
+      "y": 330,
+      "col": "teal",
+      "t": 2.71,
+      "pt": [
+       330,
+       540
+      ]
+     },
+     {
+      "text": "ana e majtë",
+      "x": 820,
+      "y": 1230,
+      "col": "orange",
+      "t": 4.35,
+      "pouch": 6
+     }
+    ]
+   },
+   "captions": [
+    {
+     "t0": 0.2,
+     "t1": 1.49,
+     "text": "Quhen ~divertikula:~",
+     "y": 1470
+    },
+    {
+     "t0": 1.49,
+     "t1": 2.21,
+     "text": "*fryrje* *të* *vogla*",
+     "y": 1470
+    },
+    {
+     "t0": 2.21,
+     "t1": 3.75,
+     "text": "në murin e zorrës së trashë,",
+     "y": 1470
+    },
+    {
+     "t0": 3.75,
+     "t1": 5.11,
+     "text": "më shpesh në *anën* *e* *majtë.*",
+     "y": 1470
+    }
+   ]
+  },
+  {
+   "dur": 3.966,
+   "visual": {
+    "type": "pouchwall",
+    "title": "Pse krijohen?",
+    "top": 330,
+    "grow": [
+     0.15,
+     1.0
+    ],
+    "grow_t": 0.75,
+    "grow_d": 3.0,
+    "pressure_t": 0.75,
+    "labels": [
+     {
+      "text": "pak fibra",
+      "x": 330,
+      "y": 430,
+      "col": "orange",
+      "t": 2.79
+     },
+     {
+      "text": "kapsllëk",
+      "x": 760,
+      "y": 430,
+      "col": "orange",
+      "t": 3.48
+     },
+     {
+      "text": "presion",
+      "x": 230,
+      "y": 960,
+      "col": "orange",
+      "t": 0.75
+     },
+     {
+      "text": "divertikul",
+      "x": 850,
+      "y": 1010,
+      "col": "teal",
+      "t": 1.85,
+      "pt": [
+       650,
+       900
+      ]
+     }
+    ]
+   },
+   "captions": [
+    {
+     "t0": 0.2,
+     "t1": 1.85,
+     "text": "Krijohen nga !presioni! në zorrë,",
+     "y": 1470
+    },
+    {
+     "t0": 1.85,
+     "t1": 3.22,
+     "text": "sidomos kur ha pak *fibra*",
+     "y": 1470
+    },
+    {
+     "t0": 3.22,
+     "t1": 3.97,
+     "text": "dhe ke *kapsllëk.*",
+     "y": 1470
+    }
+   ]
+  },
+  {
+   "dur": 6.914,
+   "visual": {
+    "type": "torso",
+    "cy": 690,
+    "scale": 0.9,
+    "irritated": 0.3,
+    "glow": {
+     "t": 2.76,
+     "x": 130,
+     "y": 250,
+     "r": 110,
+     "strength": 0.9
+    },
+    "labels": [
+     {
+      "text": "ethe",
+      "x": 230,
+      "y": 250,
+      "pt": [
+       -60,
+       -420
+      ],
+      "t": 6.44,
+      "col": "red"
+     },
+     {
+      "text": "të përziera",
+      "x": 840,
+      "y": 250,
+      "pt": [
+       40,
+       -330
+      ],
+      "t": 6.68,
+      "col": "red"
+     },
+     {
+      "text": "dhimbje poshtë majtas",
+      "x": 540,
+      "y": 1110,
+      "pt": [
+       130,
+       250
+      ],
+      "t": 4.85,
+      "col": "red"
+     }
+    ]
+   },
+   "captions": [
+    {
+     "t0": 0.2,
+     "t1": 1.99,
+     "text": "Shumica nuk ndiejnë *asgjë.*",
+     "y": 1480
+    },
+    {
+     "t0": 1.99,
+     "t1": 3.54,
+     "text": "Por kur një xhep !inflamohet,!",
+     "y": 1480
+    },
+    {
+     "t0": 3.54,
+     "t1": 4.85,
+     "text": "vjen ~divertikuliti:~",
+     "y": 1480
+    },
+    {
+     "t0": 4.85,
+     "t1": 6.44,
+     "text": "!dhimbje! !poshtë! !majtas,!",
+     "y": 1480
+    },
+    {
+     "t0": 6.44,
+     "t1": 6.91,
+     "text": "!ethe,! të përziera.",
+     "y": 1480
+    }
+   ]
+  },
+  {
+   "dur": 4.49,
+   "visual": {
+    "type": "pouchwall",
+    "title": "Pa trajtim",
+    "title_col": "red",
+    "top": 330,
+    "grow": 1.0,
+    "inflame_t": -1,
+    "perf_t": 1.12,
+    "labels": [
+     {
+      "text": "absces",
+      "x": 830,
+      "y": 1160,
+      "col": "orange",
+      "t": 1.48,
+      "pt": [
+       760,
+       1020
+      ]
+     },
+     {
+      "text": "çarje",
+      "x": 250,
+      "y": 960,
+      "col": "red",
+      "t": 2.68,
+      "pt": [
+       640,
+       880
+      ]
+     },
+     {
+      "text": "URGJENCA",
+      "x": 540,
+      "y": 1270,
+      "col": "red",
+      "t": 3.12,
+      "fs": 64
+     }
+    ]
+   },
+   "captions": [
+    {
+     "t0": 0.2,
+     "t1": 1.48,
+     "text": "Pa trajtim mund të krijohet",
+     "y": 1480
+    },
+    {
+     "t0": 1.48,
+     "t1": 2.15,
+     "text": "!absces,!",
+     "y": 1480
+    },
+    {
+     "t0": 2.15,
+     "t1": 3.12,
+     "text": "ose zorra të !çahet.!",
+     "y": 1480
+    },
+    {
+     "t0": 3.12,
+     "t1": 4.49,
+     "text": "Kjo është !urgjencë.!",
+     "y": 1480
+    }
+   ]
+  },
+  {
+   "dur": 5.839,
+   "visual": {
+    "type": "artcards",
+    "title": "Si zbulohet?",
+    "title_col": "blue",
+    "title_y": 270,
+    "art": {
+     "type": "diverticula",
+     "cy": 560,
+     "s": 0.6,
+     "pouch_t": -5,
+     "inflamed": 3,
+     "inflame_t": -2,
+     "scope": 0.0
+    },
+    "y": 930,
+    "h": 125,
+    "gap": 18,
+    "fs": 48,
+    "items": [
+     {
+      "text": "Analiza gjaku",
+      "icon": "blood",
+      "col": "blue",
+      "t": 1.03
+     },
+     {
+      "text": "Skaner i barkut (CT)",
+      "icon": "ct",
+      "col": "blue",
+      "t": 2.14
+     },
+     {
+      "text": "Kolonoskopi",
+      "sub": "më vonë, kur qetësohet",
+      "icon": "scope",
+      "col": "blue",
+      "t": 3.1
+     }
+    ]
+   },
+   "captions": [
+    {
+     "t0": 0.2,
+     "t1": 1.75,
+     "text": "Diagnoza bëhet me ^analiza^ ^gjaku^",
+     "y": 1520
+    },
+    {
+     "t0": 1.75,
+     "t1": 3.1,
+     "text": "dhe ^skaner^ ^të^ ^barkut.^",
+     "y": 1520
+    },
+    {
+     "t0": 3.1,
+     "t1": 4.62,
+     "text": "^Kolonoskopia^ bëhet më *vonë,*",
+     "y": 1520
+    },
+    {
+     "t0": 4.62,
+     "t1": 5.84,
+     "text": "kur qetësohet inflamacioni.",
+     "y": 1520
+    }
+   ]
+  },
+  {
+   "dur": 12.041,
+   "visual": {
+    "type": "pills",
+    "title": "Ilaçet",
+    "top": 290,
+    "rowh": 230,
+    "name_fs": 60,
+    "note": {
+     "text": "raste të lehta: ushqim i lehtë",
+     "col": "green",
+     "t": 0.64
+    },
+    "items": [
+     {
+      "kind": "tablet",
+      "name": "paracetamol",
+      "sub": "për dhimbjen",
+      "col": "green",
+      "pill_col": [
+       240,
+       242,
+       248
+      ],
+      "t": 3.2
+     },
+     {
+      "kind": "capsule",
+      "name": "amoksicilinë",
+      "sub": "+ klavulanat · 5–7 ditë",
+      "sub2": "mund të japë diarre",
+      "sub2_col": "red",
+      "col": "green",
+      "pill_col": [
+       236,
+       200,
+       110
+      ],
+      "t": 4.98,
+      "sub2_t": 9.65
+     }
+    ],
+    "chips": [
+     {
+      "text": "antibiotik vetëm kur duhet",
+      "col": "orange",
+      "t": 6.54
+     },
+     {
+      "text": "vetëm me rekomandim të mjekut",
+      "col": "green",
+      "t": 10.86
+     }
+    ]
+   },
+   "captions": [
+    {
+     "t0": 0.2,
+     "t1": 0.64,
+     "text": "Ilaçet:",
+     "y": 1500
+    },
+    {
+     "t0": 0.64,
+     "t1": 2.07,
+     "text": "në raste të *lehta* mjafton",
+     "y": 1500
+    },
+    {
+     "t0": 2.07,
+     "t1": 4.07,
+     "text": "+ushqimi+ +i+ +lehtë+ dhe +paracetamoli.+",
+     "y": 1500
+    },
+    {
+     "t0": 4.07,
+     "t1": 4.98,
+     "text": "~Antibiotikët,~ si",
+     "y": 1500
+    },
+    {
+     "t0": 4.98,
+     "t1": 6.54,
+     "text": "+amoksicilinë+ me +klavulanat,+",
+     "y": 1500
+    },
+    {
+     "t0": 6.54,
+     "t1": 7.84,
+     "text": "jepen *vetëm* *kur* *duhen,*",
+     "y": 1500
+    },
+    {
+     "t0": 7.84,
+     "t1": 9.65,
+     "text": "zakonisht pesë deri në shtatë ditë.",
+     "y": 1500
+    },
+    {
+     "t0": 9.65,
+     "t1": 10.86,
+     "text": "Mund të japin !diarre.!",
+     "y": 1500
+    },
+    {
+     "t0": 10.86,
+     "t1": 12.04,
+     "text": "+Vetëm+ +me+ +rekomandim+ +të+ +mjekut.+",
+     "y": 1500
+    }
+   ]
+  },
+  {
+   "dur": 4.806,
+   "visual": {
+    "type": "artcards",
+    "art": {
+     "type": "icongrid",
+     "title": "Gjatë inflamacionit",
+     "title_col": "red",
+     "top": 290,
+     "cols": 2,
+     "size": 290,
+     "gap_x": 120,
+     "items": [
+      {
+       "icon": "pill",
+       "cross": true,
+       "label": "ibuprofen",
+       "col": "red",
+       "t": 1.57
+      },
+      {
+       "icon": "pill",
+       "cross": true,
+       "label": "diklofenak",
+       "col": "red",
+       "t": 2.44
+      }
+     ]
+    },
+    "y": 940,
+    "h": 150,
+    "gap": 24,
+    "items": [
+     {
+      "text": "Rrisin rrezikun e komplikimeve",
+      "icon": "warn",
+      "col": "red",
+      "t": 3.07
+     }
+    ]
+   },
+   "captions": [
+    {
+     "t0": 0.2,
+     "t1": 1.57,
+     "text": "Gjatë inflamacionit !shmang!",
+     "y": 1480
+    },
+    {
+     "t0": 1.57,
+     "t1": 3.07,
+     "text": "!ibuprofenin! dhe !diklofenakun:!",
+     "y": 1480
+    },
+    {
+     "t0": 3.07,
+     "t1": 4.81,
+     "text": "rrisin rrezikun e !komplikimeve.!",
+     "y": 1480
+    }
+   ]
+  },
+  {
+   "dur": 5.109,
+   "visual": {
+    "type": "icongrid",
+    "title": "Pastaj",
+    "title_col": "green",
+    "top": 290,
+    "cols": 3,
+    "size": 230,
+    "gap_x": 70,
+    "gap_y": 160,
+    "items": [
+     {
+      "icon": "leaf",
+      "label": "fibra",
+      "col": "green",
+      "t": 0.93
+     },
+     {
+      "icon": "broccoli",
+      "label": "perime",
+      "col": "green",
+      "t": 1.29
+     },
+     {
+      "icon": "bottle",
+      "label": "ujë",
+      "col": "green",
+      "t": 1.76
+     },
+     {
+      "icon": "walk",
+      "label": "lëvizje",
+      "col": "green",
+      "t": 2.54
+     },
+     {
+      "icon": "nuts",
+      "label": "farat, arrat",
+      "sub": "lejohen",
+      "col": "teal",
+      "t": 2.94
+     }
+    ]
+   },
+   "captions": [
+    {
+     "t0": 0.2,
+     "t1": 1.29,
+     "text": "Pastaj: shumë +fibra,+",
+     "y": 1480
+    },
+    {
+     "t0": 1.29,
+     "t1": 2.94,
+     "text": "+perime,+ +ujë+ dhe +lëvizje.+",
+     "y": 1480
+    },
+    {
+     "t0": 2.94,
+     "t1": 3.98,
+     "text": "~Farat~ dhe ~arrat~",
+     "y": 1480
+    },
+    {
+     "t0": 3.98,
+     "t1": 5.11,
+     "text": "+nuk+ +janë+ +të+ +ndaluara.+",
+     "y": 1480
+    }
+   ]
+  },
+  {
+   "dur": 5.582,
+   "visual": {
+    "type": "outro",
+    "send": true,
+    "l2": "Dërgoja dikujt",
+    "l1": "Ndiqe @digestive.explained",
+    "l2_t": 0.4,
+    "l1_t": 1.0,
+    "disc": "Informacion i përgjithshëm – nuk zëvendëson vizitën te mjeku."
+   },
+   "captions": [
+    {
+     "t0": 0.2,
+     "t1": 1.26,
+     "text": "Dikush në familjen tënde",
+     "y": 1380
+    },
+    {
+     "t0": 1.26,
+     "t1": 3.04,
+     "text": "ankohet për !dhimbje! !poshtë! !majtas?!",
+     "y": 1380
+    },
+    {
+     "t0": 3.04,
+     "t1": 5.58,
+     "text": "Dërgoja këtë video.",
+     "y": 1380
+    }
+   ]
+  }
+ ],
+ "voiceover": "../audio/14_divertikulat_vo.mp3"
+}

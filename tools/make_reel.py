@@ -6,6 +6,7 @@ Visual types: hook (art: flame|colon|torso|liver|bread), organs, cells, list, ou
 gutbrain, liver (stages/probe), people, pills (medication), villi, artcards (art + cards), bigicons, versus  (new ones in visuals_extra.py),
 rectum, bloodtypes, polypseq, fit, icongrid (visuals_gi.py); hook art also rectum;
 stomach, gallbladder (visuals_upper.py); hook art also stomach, gallbladder (options via "art_opts").
+virusliver, labtest, diverticula, pouchwall (visuals_lower.py); hook art also virusliver, diverticula.
 Still: python3 make_reel.py --still script.json SCENE TIME out.png
 """
 import json, math, os, subprocess, sys, random
@@ -969,6 +970,12 @@ def frame(sc, t):
         elif art == "gallbladder":
             import visuals_upper
             img = visuals_upper.draw_gallbladder(img, t, {"cy": 640, "scale": 1.0, "stones": 8, "stones_t": -1, "inflamed": 0.0, **v.get("art_opts", {})}, dur)
+        elif art == "virusliver":
+            import visuals_lower
+            img = visuals_lower.draw_virusliver(img, t, {"cy": 640, "scale": 1.05, "stage": "inflamed", "virus_t": -3, "viruses": 12, **v.get("art_opts", {})}, dur)
+        elif art == "diverticula":
+            import visuals_lower
+            img = visuals_lower.draw_diverticula(img, t, {"cy": 620, "s": 0.9, "pouch_t": -5, "inflamed": 3, "inflame_t": -1, **v.get("art_opts", {})}, dur)
         elif art == "torso":
             img = draw_torso(img, t, {"cy": 600, "scale": 0.82, "glow": {"y": 150, "r": 150, "strength": 0.9}, "bloat": True, "irritated": 0.6})
         else:
@@ -1050,7 +1057,7 @@ def frame(sc, t):
         img = _vx().draw_versus(img, t, v)
     elif kind == "bread":
         img = _vx().draw_bread(img, t, v)
-    elif kind in ("rectum", "bloodtypes", "polypseq", "fit", "icongrid", "stomach", "gallbladder"):
+    elif kind in ("rectum", "bloodtypes", "polypseq", "fit", "icongrid", "stomach", "gallbladder", "virusliver", "labtest", "diverticula", "pouchwall"):
         img = _vx().draw_art(img, t, v, dur)
     if not v.get("flat"):
         img = polish(img, base, t, dur, sc)

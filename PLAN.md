@@ -19,3 +19,5 @@ Stili: hook që frikëson në fillim, titra me ngjyra, zgjidhje/lajm i mirë në
 | 10 | Pankreatiti akut – kujdes në festa | i krijuar – nuk publikohet (pankreatiti u publikua më parë në Instagram) |
 | 11 | Kanceri i stomakut | i krijuar – planifikuar 27.12.2026 18:00 |
 | 12 | Crohn – 5 shenja alarmi (3D, zëri Brian) | i krijuar – planifikuar 30.12.2026 17:00 |
+| 13 | Hepatiti C – virusi i fshehtë i mëlçisë | i krijuar – planifikuar 10.01.2027 18:00 |
+| 14 | Divertikulat dhe divertikuliti | i krijuar – planifikuar 13.01.2027 18:00 |

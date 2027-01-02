@@ -1,0 +1,1049 @@
+{
+"words": [
+{
+"text": "Pas",
+"type": "word",
+"start": 0.0,
+"end": 0.214
+},
+{
+"text": "moshës",
+"type": "word",
+"start": 0.214,
+"end": 0.641
+},
+{
+"text": "gjashtëdhjetë,",
+"type": "word",
+"start": 0.641,
+"end": 1.809
+},
+{
+"text": "gati",
+"type": "word",
+"start": 1.809,
+"end": 2.047
+},
+{
+"text": "gjysma",
+"type": "word",
+"start": 2.047,
+"end": 2.537
+},
+{
+"text": "e",
+"type": "word",
+"start": 2.537,
+"end": 2.617
+},
+{
+"text": "njerëzve",
+"type": "word",
+"start": 2.617,
+"end": 3.129
+},
+{
+"text": "kanë",
+"type": "word",
+"start": 3.129,
+"end": 3.462
+},
+{
+"text": "xhepa",
+"type": "word",
+"start": 3.462,
+"end": 3.859
+},
+{
+"text": "të",
+"type": "word",
+"start": 3.859,
+"end": 3.959
+},
+{
+"text": "vegjël",
+"type": "word",
+"start": 3.959,
+"end": 4.304
+},
+{
+"text": "në",
+"type": "word",
+"start": 4.304,
+"end": 4.443
+},
+{
+"text": "zorrë…",
+"type": "word",
+"start": 4.443,
+"end": 5.245
+},
+{
+"text": "dhe",
+"type": "word",
+"start": 5.245,
+"end": 5.483
+},
+{
+"text": "shumica",
+"type": "word",
+"start": 5.483,
+"end": 6.032
+},
+{
+"text": "nuk",
+"type": "word",
+"start": 6.032,
+"end": 6.33
+},
+{
+"text": "e",
+"type": "word",
+"start": 6.33,
+"end": 6.432
+},
+{
+"text": "dinë.",
+"type": "word",
+"start": 6.432,
+"end": 6.915
+},
+{
+"text": "[pause]",
+"type": "word",
+"start": 7.545,
+"end": 7.545
+},
+{
+"text": "Quhen",
+"type": "word",
+"start": 7.545,
+"end": 7.972
+},
+{
+"text": "divertikula:",
+"type": "word",
+"start": 7.972,
+"end": 9.351
+},
+{
+"text": "fryrje",
+"type": "word",
+"start": 9.351,
+"end": 9.688
+},
+{
+"text": "të",
+"type": "word",
+"start": 9.688,
+"end": 9.83
+},
+{
+"text": "vogla",
+"type": "word",
+"start": 9.83,
+"end": 10.201
+},
+{
+"text": "në",
+"type": "word",
+"start": 10.201,
+"end": 10.349
+},
+{
+"text": "murin",
+"type": "word",
+"start": 10.349,
+"end": 10.719
+},
+{
+"text": "e",
+"type": "word",
+"start": 10.719,
+"end": 10.797
+},
+{
+"text": "zorrës",
+"type": "word",
+"start": 10.797,
+"end": 11.167
+},
+{
+"text": "së",
+"type": "word",
+"start": 11.167,
+"end": 11.388
+},
+{
+"text": "trashë,",
+"type": "word",
+"start": 11.388,
+"end": 12.139
+},
+{
+"text": "më",
+"type": "word",
+"start": 12.139,
+"end": 12.275
+},
+{
+"text": "shpesh",
+"type": "word",
+"start": 12.275,
+"end": 12.754
+},
+{
+"text": "në",
+"type": "word",
+"start": 12.754,
+"end": 12.846
+},
+{
+"text": "anën",
+"type": "word",
+"start": 12.846,
+"end": 13.126
+},
+{
+"text": "e",
+"type": "word",
+"start": 13.126,
+"end": 13.208
+},
+{
+"text": "majtë.",
+"type": "word",
+"start": 13.208,
+"end": 13.658
+},
+{
+"text": "[pause]",
+"type": "word",
+"start": 14.312,
+"end": 14.312
+},
+{
+"text": "Krijohen",
+"type": "word",
+"start": 14.32,
+"end": 14.745
+},
+{
+"text": "nga",
+"type": "word",
+"start": 14.745,
+"end": 14.976
+},
+{
+"text": "presioni",
+"type": "word",
+"start": 14.976,
+"end": 15.437
+},
+{
+"text": "në",
+"type": "word",
+"start": 15.437,
+"end": 15.638
+},
+{
+"text": "zorrë,",
+"type": "word",
+"start": 15.638,
+"end": 16.347
+},
+{
+"text": "sidomos",
+"type": "word",
+"start": 16.347,
+"end": 16.786
+},
+{
+"text": "kur",
+"type": "word",
+"start": 16.786,
+"end": 17.041
+},
+{
+"text": "ha",
+"type": "word",
+"start": 17.041,
+"end": 17.186
+},
+{
+"text": "pak",
+"type": "word",
+"start": 17.186,
+"end": 17.454
+},
+{
+"text": "fibra",
+"type": "word",
+"start": 17.454,
+"end": 17.964
+},
+{
+"text": "dhe",
+"type": "word",
+"start": 17.964,
+"end": 18.174
+},
+{
+"text": "ke",
+"type": "word",
+"start": 18.174,
+"end": 18.276
+},
+{
+"text": "kapsllëk.",
+"type": "word",
+"start": 18.276,
+"end": 18.772
+},
+{
+"text": "[pause]",
+"type": "word",
+"start": 19.338,
+"end": 19.338
+},
+{
+"text": "Shumica",
+"type": "word",
+"start": 19.338,
+"end": 19.8
+},
+{
+"text": "nuk",
+"type": "word",
+"start": 19.8,
+"end": 20.082
+},
+{
+"text": "ndiejnë",
+"type": "word",
+"start": 20.082,
+"end": 20.784
+},
+{
+"text": "asgjë.",
+"type": "word",
+"start": 20.784,
+"end": 21.709
+},
+{
+"text": "Por",
+"type": "word",
+"start": 21.709,
+"end": 21.889
+},
+{
+"text": "kur",
+"type": "word",
+"start": 21.889,
+"end": 22.102
+},
+{
+"text": "një",
+"type": "word",
+"start": 22.102,
+"end": 22.319
+},
+{
+"text": "xhep",
+"type": "word",
+"start": 22.319,
+"end": 22.624
+},
+{
+"text": "inflamohet,",
+"type": "word",
+"start": 22.624,
+"end": 23.593
+},
+{
+"text": "vjen",
+"type": "word",
+"start": 23.593,
+"end": 23.917
+},
+{
+"text": "divertikuliti:",
+"type": "word",
+"start": 23.917,
+"end": 25.269
+},
+{
+"text": "dhimbje",
+"type": "word",
+"start": 25.269,
+"end": 25.722
+},
+{
+"text": "poshtë",
+"type": "word",
+"start": 25.722,
+"end": 26.656
+},
+{
+"text": "majtas,",
+"type": "word",
+"start": 26.656,
+"end": 27.247
+},
+{
+"text": "ethe,",
+"type": "word",
+"start": 27.247,
+"end": 27.53
+},
+{
+"text": "të",
+"type": "word",
+"start": 27.53,
+"end": 27.629
+},
+{
+"text": "përziera.",
+"type": "word",
+"start": 27.629,
+"end": 27.729
+},
+{
+"text": "[pause]",
+"type": "word",
+"start": 28.223,
+"end": 28.223
+},
+{
+"text": "Pa",
+"type": "word",
+"start": 28.223,
+"end": 28.336
+},
+{
+"text": "trajtim",
+"type": "word",
+"start": 28.336,
+"end": 28.733
+},
+{
+"text": "mund",
+"type": "word",
+"start": 28.733,
+"end": 29.22
+},
+{
+"text": "të",
+"type": "word",
+"start": 29.22,
+"end": 29.32
+},
+{
+"text": "krijohet",
+"type": "word",
+"start": 29.32,
+"end": 29.738
+},
+{
+"text": "absces,",
+"type": "word",
+"start": 29.738,
+"end": 30.618
+},
+{
+"text": "ose",
+"type": "word",
+"start": 30.618,
+"end": 30.863
+},
+{
+"text": "zorra",
+"type": "word",
+"start": 30.863,
+"end": 31.241
+},
+{
+"text": "të",
+"type": "word",
+"start": 31.241,
+"end": 31.393
+},
+{
+"text": "çahet.",
+"type": "word",
+"start": 31.393,
+"end": 31.765
+},
+{
+"text": "Kjo",
+"type": "word",
+"start": 31.765,
+"end": 32.312
+},
+{
+"text": "është",
+"type": "word",
+"start": 32.312,
+"end": 32.773
+},
+{
+"text": "urgjencë.",
+"type": "word",
+"start": 32.773,
+"end": 33.49
+},
+{
+"text": "[pause]",
+"type": "word",
+"start": 34.094,
+"end": 34.094
+},
+{
+"text": "Diagnoza",
+"type": "word",
+"start": 34.094,
+"end": 34.603
+},
+{
+"text": "bëhet",
+"type": "word",
+"start": 34.603,
+"end": 34.967
+},
+{
+"text": "me",
+"type": "word",
+"start": 34.967,
+"end": 35.075
+},
+{
+"text": "analiza",
+"type": "word",
+"start": 35.075,
+"end": 35.494
+},
+{
+"text": "gjaku",
+"type": "word",
+"start": 35.494,
+"end": 35.935
+},
+{
+"text": "dhe",
+"type": "word",
+"start": 35.935,
+"end": 36.396
+},
+{
+"text": "skaner",
+"type": "word",
+"start": 36.396,
+"end": 36.831
+},
+{
+"text": "të",
+"type": "word",
+"start": 36.831,
+"end": 36.977
+},
+{
+"text": "barkut.",
+"type": "word",
+"start": 36.977,
+"end": 37.717
+},
+{
+"text": "Kolonoskopia",
+"type": "word",
+"start": 37.717,
+"end": 38.491
+},
+{
+"text": "bëhet",
+"type": "word",
+"start": 38.491,
+"end": 38.839
+},
+{
+"text": "më",
+"type": "word",
+"start": 38.839,
+"end": 39.002
+},
+{
+"text": "vonë,",
+"type": "word",
+"start": 39.002,
+"end": 39.541
+},
+{
+"text": "kur",
+"type": "word",
+"start": 39.541,
+"end": 39.662
+},
+{
+"text": "qetësohet",
+"type": "word",
+"start": 39.662,
+"end": 40.226
+},
+{
+"text": "inflamacioni.",
+"type": "word",
+"start": 40.226,
+"end": 40.938
+},
+{
+"text": "[pause]",
+"type": "word",
+"start": 41.38,
+"end": 41.38
+},
+{
+"text": "Ilaçet:",
+"type": "word",
+"start": 41.38,
+"end": 41.905
+},
+{
+"text": "në",
+"type": "word",
+"start": 41.905,
+"end": 42.467
+},
+{
+"text": "raste",
+"type": "word",
+"start": 42.467,
+"end": 42.772
+},
+{
+"text": "të",
+"type": "word",
+"start": 42.772,
+"end": 42.894
+},
+{
+"text": "lehta",
+"type": "word",
+"start": 42.894,
+"end": 43.312
+},
+{
+"text": "mjafton",
+"type": "word",
+"start": 43.312,
+"end": 43.871
+},
+{
+"text": "ushqimi",
+"type": "word",
+"start": 43.871,
+"end": 44.269
+},
+{
+"text": "i",
+"type": "word",
+"start": 44.269,
+"end": 44.4
+},
+{
+"text": "lehtë",
+"type": "word",
+"start": 44.4,
+"end": 45.009
+},
+{
+"text": "dhe",
+"type": "word",
+"start": 45.009,
+"end": 45.213
+},
+{
+"text": "paracetamoli.",
+"type": "word",
+"start": 45.213,
+"end": 46.45
+},
+{
+"text": "Antibiotikët,",
+"type": "word",
+"start": 46.45,
+"end": 47.355
+},
+{
+"text": "si",
+"type": "word",
+"start": 47.355,
+"end": 47.534
+},
+{
+"text": "amoksicilinë",
+"type": "word",
+"start": 47.534,
+"end": 48.504
+},
+{
+"text": "me",
+"type": "word",
+"start": 48.504,
+"end": 48.64
+},
+{
+"text": "klavulanat,",
+"type": "word",
+"start": 48.64,
+"end": 49.425
+},
+{
+"text": "jepen",
+"type": "word",
+"start": 49.425,
+"end": 49.858
+},
+{
+"text": "vetëm",
+"type": "word",
+"start": 49.858,
+"end": 50.174
+},
+{
+"text": "kur",
+"type": "word",
+"start": 50.174,
+"end": 50.407
+},
+{
+"text": "duhen,",
+"type": "word",
+"start": 50.407,
+"end": 51.03
+},
+{
+"text": "zakonisht",
+"type": "word",
+"start": 51.03,
+"end": 51.69
+},
+{
+"text": "pesë",
+"type": "word",
+"start": 51.69,
+"end": 51.976
+},
+{
+"text": "deri",
+"type": "word",
+"start": 51.976,
+"end": 52.209
+},
+{
+"text": "në",
+"type": "word",
+"start": 52.209,
+"end": 52.326
+},
+{
+"text": "shtatë",
+"type": "word",
+"start": 52.326,
+"end": 53.178
+},
+{
+"text": "ditë.",
+"type": "word",
+"start": 53.178,
+"end": 53.442
+},
+{
+"text": "Mund",
+"type": "word",
+"start": 53.442,
+"end": 53.707
+},
+{
+"text": "të",
+"type": "word",
+"start": 53.707,
+"end": 53.839
+},
+{
+"text": "japin",
+"type": "word",
+"start": 53.839,
+"end": 54.341
+},
+{
+"text": "diarre.",
+"type": "word",
+"start": 54.341,
+"end": 55.071
+},
+{
+"text": "Vetëm",
+"type": "word",
+"start": 55.071,
+"end": 55.383
+},
+{
+"text": "me",
+"type": "word",
+"start": 55.383,
+"end": 55.492
+},
+{
+"text": "rekomandim",
+"type": "word",
+"start": 55.492,
+"end": 56.133
+},
+{
+"text": "të",
+"type": "word",
+"start": 56.133,
+"end": 56.25
+},
+{
+"text": "mjekut.",
+"type": "word",
+"start": 56.25,
+"end": 56.392
+},
+{
+"text": "[pause]",
+"type": "word",
+"start": 56.892,
+"end": 56.892
+},
+{
+"text": "Gjatë",
+"type": "word",
+"start": 56.892,
+"end": 57.152
+},
+{
+"text": "inflamacionit",
+"type": "word",
+"start": 57.152,
+"end": 57.968
+},
+{
+"text": "shmang",
+"type": "word",
+"start": 57.968,
+"end": 58.514
+},
+{
+"text": "ibuprofenin",
+"type": "word",
+"start": 58.514,
+"end": 59.335
+},
+{
+"text": "dhe",
+"type": "word",
+"start": 59.335,
+"end": 59.545
+},
+{
+"text": "diklofenakun:",
+"type": "word",
+"start": 59.545,
+"end": 60.298
+},
+{
+"text": "rrisin",
+"type": "word",
+"start": 60.298,
+"end": 61.025
+},
+{
+"text": "rrezikun",
+"type": "word",
+"start": 61.025,
+"end": 61.57
+},
+{
+"text": "e",
+"type": "word",
+"start": 61.57,
+"end": 61.629
+},
+{
+"text": "komplikimeve.",
+"type": "word",
+"start": 61.629,
+"end": 62.395
+},
+{
+"text": "[pause]",
+"type": "word",
+"start": 62.853,
+"end": 62.853
+},
+{
+"text": "Pastaj:",
+"type": "word",
+"start": 62.853,
+"end": 63.22
+},
+{
+"text": "shumë",
+"type": "word",
+"start": 63.22,
+"end": 63.854
+},
+{
+"text": "fibra,",
+"type": "word",
+"start": 63.854,
+"end": 64.279
+},
+{
+"text": "perime,",
+"type": "word",
+"start": 64.279,
+"end": 64.894
+},
+{
+"text": "ujë",
+"type": "word",
+"start": 64.894,
+"end": 65.628
+},
+{
+"text": "dhe",
+"type": "word",
+"start": 65.628,
+"end": 65.905
+},
+{
+"text": "lëvizje.",
+"type": "word",
+"start": 65.905,
+"end": 66.371
+},
+{
+"text": "Farat",
+"type": "word",
+"start": 66.371,
+"end": 67.133
+},
+{
+"text": "dhe",
+"type": "word",
+"start": 67.133,
+"end": 67.302
+},
+{
+"text": "arrat",
+"type": "word",
+"start": 67.302,
+"end": 67.744
+},
+{
+"text": "nuk",
+"type": "word",
+"start": 67.744,
+"end": 67.961
+},
+{
+"text": "janë",
+"type": "word",
+"start": 67.961,
+"end": 68.249
+},
+{
+"text": "të",
+"type": "word",
+"start": 68.249,
+"end": 68.394
+},
+{
+"text": "ndaluara.",
+"type": "word",
+"start": 68.394,
+"end": 69.003
+},
+{
+"text": "[pause]",
+"type": "word",
+"start": 69.498,
+"end": 69.498
+},
+{
+"text": "Dikush",
+"type": "word",
+"start": 69.498,
+"end": 69.863
+},
+{
+"text": "në",
+"type": "word",
+"start": 69.863,
+"end": 69.985
+},
+{
+"text": "familjen",
+"type": "word",
+"start": 69.985,
+"end": 70.451
+},
+{
+"text": "tënde",
+"type": "word",
+"start": 70.451,
+"end": 70.759
+},
+{
+"text": "ankohet",
+"type": "word",
+"start": 70.759,
+"end": 71.31
+},
+{
+"text": "për",
+"type": "word",
+"start": 71.31,
+"end": 71.559
+},
+{
+"text": "dhimbje",
+"type": "word",
+"start": 71.559,
+"end": 71.857
+},
+{
+"text": "poshtë",
+"type": "word",
+"start": 71.857,
+"end": 72.217
+},
+{
+"text": "majtas?",
+"type": "word",
+"start": 72.217,
+"end": 73.024
+},
+{
+"text": "Dërgoja",
+"type": "word",
+"start": 73.024,
+"end": 73.436
+},
+{
+"text": "këtë",
+"type": "word",
+"start": 73.436,
+"end": 73.687
+},
+{
+"text": "video.",
+"type": "word",
+"start": 73.687,
+"end": 74.085
+}
+],
+"method": "retime"
+}

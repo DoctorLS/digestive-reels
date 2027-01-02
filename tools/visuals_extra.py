@@ -415,6 +415,8 @@ def extra_icon(img, name, cx, cy, s, t=0):
     import visuals_gi, visuals_upper
     if visuals_gi.gi_icon(img, name, cx, cy, s, t): return True
     if visuals_upper.up_icon(img, name, cx, cy, s, t): return True
+    import visuals_lower
+    if visuals_lower.low_icon(img, name, cx, cy, s, t): return True
     d = ImageDraw.Draw(img)
     if name == "glass":
         d.polygon([(cx - s * 0.5, cy - s * 0.75), (cx + s * 0.5, cy - s * 0.75), (cx + s * 0.1, cy + s * 0.05), (cx - s * 0.1, cy + s * 0.05)], fill=(230, 236, 248))
@@ -495,6 +497,9 @@ def draw_art(img, t, art, dur):
         import visuals_gi
         fn = getattr(visuals_gi, "draw_" + kind)
         img = fn(img, t, art, dur) if kind == "rectum" else fn(img, t, art)
+    elif kind in ("virusliver", "labtest", "diverticula", "pouchwall"):
+        import visuals_lower
+        img = getattr(visuals_lower, "draw_" + kind)(img, t, art, dur)
     elif kind in ("stomach", "gallbladder"):
         import visuals_upper
         img = getattr(visuals_upper, "draw_" + kind)(img, t, art, dur)
